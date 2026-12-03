@@ -711,7 +711,7 @@ void CTouchControls::Paint()
 
 				meshBuilder.Begin( m_pMesh, MATERIAL_QUADS, 1 );
 
-				int alpha = (btn->color.a > MIN_ALPHA_IN_CUTSCENE) ? max(MIN_ALPHA_IN_CUTSCENE, btn->color.a-m_AlphaDiff) : btn->color.a;
+				int alpha = (btn->color.a > MIN_ALPHA_IN_CUTSCENE) ? MAX(MIN_ALPHA_IN_CUTSCENE, btn->color.a-m_AlphaDiff) : btn->color.a;
 				rgba_t color(btn->color.r, btn->color.g, btn->color.b, alpha);
 
 				meshBuilder.Position3f( btn->x1*screen_w, btn->y1*screen_h, 0 );
@@ -757,7 +757,7 @@ void CTouchControls::Paint()
 		{
 			CTouchTexture *t = btn->texture;
 
-			int alpha = (btn->color.a > MIN_ALPHA_IN_CUTSCENE) ? max(MIN_ALPHA_IN_CUTSCENE, btn->color.a-m_AlphaDiff) : btn->color.a;
+			int alpha = (btn->color.a > MIN_ALPHA_IN_CUTSCENE) ? MAX(MIN_ALPHA_IN_CUTSCENE, btn->color.a-m_AlphaDiff) : btn->color.a;
 			rgba_t color(btn->color.r, btn->color.g, btn->color.b, alpha);
 
 			meshBuilder.Position3f( btn->x1*screen_w, btn->y1*screen_h, 0 );
