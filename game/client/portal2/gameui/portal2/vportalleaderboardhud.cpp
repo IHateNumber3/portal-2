@@ -317,7 +317,6 @@ void CPortalHUDLeaderboard::OnKeyCodePressed( KeyCode code )
 	// exit leaderboard / continue to next map
 	case KEY_ENTER:
 	case KEY_XBUTTON_A:
-	case STEAMCONTROLLER_A:
 		if ( m_leaderboardState == STATE_TRIGGERED || m_leaderboardState == STATE_START_OF_LEVEL )
 		{
 			GameUI().AllowEngineHideGameUI();
@@ -359,7 +358,6 @@ void CPortalHUDLeaderboard::OnKeyCodePressed( KeyCode code )
 
 	// exit to main menu or hub
 	case KEY_XBUTTON_B:
-	case STEAMCONTROLLER_B:
 		if ( m_leaderboardState == STATE_END_OF_LEVEL )
 		{
 			// check for exit to main menu
@@ -384,7 +382,6 @@ void CPortalHUDLeaderboard::OnKeyCodePressed( KeyCode code )
 
 	// restart map
 	case KEY_XBUTTON_X:
-	case STEAMCONTROLLER_X:
 		if ( m_leaderboardState == STATE_END_OF_LEVEL )
 		{
 			CUIGameData::Get()->GameStats_ReportAction( "challenge_retry", engine->GetLevelNameShort(), g_nTimeScoreTempUpdate );
@@ -406,7 +403,6 @@ void CPortalHUDLeaderboard::OnKeyCodePressed( KeyCode code )
 
 	// view gamertag on xbox, go to hub on PS3
 	case KEY_XBUTTON_Y:
-	case STEAMCONTROLLER_Y:
 		if ( IsX360() )
 		{
 			// get the selected item
