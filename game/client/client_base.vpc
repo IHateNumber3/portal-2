@@ -803,7 +803,7 @@ $Project
 		$File	"simple_keys.h"
 		$File	"smoke_fog_overlay.h"
 		$File	"splinepatch.h"
-		$File	"$SRCDIR\public\steam\steam_api.h"
+		$File	"$SRCDIR\public\steam\steam_api.h" [!$NO_STEAM]
 		$File	"teambitmapimage.h"
 		$File	"tempent.h"
 		$File	"text_message.h"
@@ -1153,7 +1153,7 @@ $Project
 		$File	"$SRCDIR\game\shared\soundenvelope.h"
 		$File	"$SRCDIR\game\shared\sprite.h"
 		$File	"$SRCDIR\game\shared\spritetrail.h"
-		$File	"$SRCDIR\game\shared\steamworks_gamestats.h"
+		$File	"$SRCDIR\game\shared\steamworks_gamestats.h" [!$NO_STEAM]
 		$File	"$SRCDIR\game\shared\sun_shared.h"
 		$File	"$SRCDIR\game\shared\takedamageinfo.h"
 		$File	"$SRCDIR\game\shared\teamplay_gamerules.h"
