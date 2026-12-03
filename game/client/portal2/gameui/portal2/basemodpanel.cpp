@@ -48,11 +48,15 @@
 #include "vcontrolleroptionssticks.h"
 #include "vdownloads.h"
 #include "vendingsplitscreen.h"
+#ifndef NO_STEAM
 #include "vfoundgames.h"
+#endif
 #ifndef NO_STEAM
 #include "vfoundgroupgames.h"
 #endif
+#ifndef NO_STEAM
 #include "vfoundpublicgames.h"
+#endif
 #include "vgamelobby.h"
 #include "vgameoptions.h"
 #include "vgamesettings.h"
@@ -805,17 +809,21 @@ CBaseModFrame* CBaseModPanel::OpenWindow( const WINDOW_TYPE & wt, CBaseModFrame 
 			m_Frames[ wt ] = new CStartCoopGame( this, "StartCoopGame" );
 			break;
 
+#ifndef NO_STEAM
 		case WT_ALLGAMESEARCHRESULTS:
 			m_Frames[ wt ] = new FoundGames( this, "FoundGames" );
 			break;
+#endif
 
 		case WT_PVP_LOBBY:
 			m_Frames[ wt ] = new PvpLobby( this, "pvplobby", pParameters );
 			break;
 
+#ifndef NO_STEAM
 		case WT_FOUNDPUBLICGAMES:
 			m_Frames[ wt ] = new FoundPublicGames( this, "FoundPublicGames" );
 			break;
+#endif
 
 		case WT_TRANSITIONSCREEN:
 			m_Frames[wt] = new CTransitionScreen( this, "TransitionScreen" );
