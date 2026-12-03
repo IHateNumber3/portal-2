@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -94,9 +94,7 @@ void SignInDialog::OnKeyCodePressed( vgui::KeyCode code )
 {
 	switch( GetBaseButtonCode( code ) )
 	{
-	case KEY_XBUTTON_B:
-	case STEAMCONTROLLER_B:
-		NavigateBack( 0 );
+	case KEY_XBUTTON_B:		NavigateBack( 0 );
 		break;
 	default:
 		BaseClass::OnKeyCodePressed( code );
