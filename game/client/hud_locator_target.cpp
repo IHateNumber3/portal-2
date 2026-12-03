@@ -514,7 +514,6 @@ void CLocatorTarget::SetBinding( const char *pszBinding )
 		return;
 
 	m_bWasControllerLast = bIsControllerNow;
-	m_bWasSteamControllerLast = false;
 	m_szBinding = pszBinding;
 	m_pIcon_onscreen = NULL;
 	m_pIcon_offscreen = NULL;
@@ -753,8 +752,8 @@ private:
 	CPanelAnimationVar( vgui::HFont, m_hKeysFontSmall, "font", "InstructorKeyBindingsSmall" );
 #endif
 #if !defined(_GAMECONSOLE)
-	CPanelAnimationVar( vgui::HFont, m_hButtonFontSC, "font", "InstructorButtonsSteamController" );
-	CPanelAnimationVar( vgui::HFont, m_hButtonFontSC_ss, "font", "InstructorButtonsSteamController_ss" );
+	CPanelAnimationVar( vgui::HFont, m_hButtonFontController, "font", "InstructorButtonsController" );
+	CPanelAnimationVar( vgui::HFont, m_hButtonFontController_ss, "font", "InstructorButtonsController_ss" );
 #endif
 	
 	CPanelAnimationVar( int, m_iShouldWrapStaticLocators, "WrapStaticLocators", "0" );
