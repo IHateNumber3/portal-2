@@ -1,5 +1,7 @@
 #if !defined( CLIENTSTEAMCONTEXT_H )
 #define CLIENTSTEAMCONTEXT_H
+
+#ifndef NO_STEAM
 #ifdef _WIN32
 #pragma once
 #endif
@@ -50,5 +52,7 @@ private:
 };
 
 CClientSteamContext &ClientSteamContext();			// singleton accessor
+
+#endif // NO_STEAM
 
 #endif // CLIENTSTEAMCONTEXT_H
