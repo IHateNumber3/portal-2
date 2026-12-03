@@ -55,7 +55,7 @@ jobs:
         run: |
           # Generate Portal 2 projects. VPC 2014 may return 1 after generation
           # because it cannot find Visual Studio file associations.
-          & ".\devtools\bin\vpc.exe" /portal2 /win32 /2013 /define:NO_CEG +gamedlls
+          & ".\devtools\bin\vpc.exe" /portal2 /win32 /2013 /define:NO_CEG /define:NO_STEAM +gamedlls
           $vpcExitCode = $LASTEXITCODE
 
           $requiredProjects = @(
