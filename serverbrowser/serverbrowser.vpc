@@ -13,7 +13,8 @@ $Configuration
 {
 	$Compiler
 	{
-		$PreprocessorDefinitions			"$BASE;VERSION_SAFE_STEAM_API_INTERFACES;SERVERBROWSER_EXPORTS;GAME_SRC;_USE_32BIT_TIME_T"
+		$PreprocessorDefinitions			"$BASE;SERVERBROWSER_EXPORTS;GAME_SRC;_USE_32BIT_TIME_T"
+		$PreprocessorDefinitions		"VERSION_SAFE_STEAM_API_INTERFACES" [!$NO_STEAM]
 	}
 
 	$Linker
@@ -26,7 +27,7 @@ $Configuration
 
 $Project "ServerBrowser"
 {
-	$Folder	"Source Files"
+	$Folder	"Source Files" [!$NO_STEAM]
 	{
 		$File	"basegamespage.cpp"
 		$File	"blacklistedservers.cpp"
@@ -61,7 +62,7 @@ $Project "ServerBrowser"
 		}
 	}
 
-	$Folder	"Header Files"
+	$Folder	"Header Files" [!$NO_STEAM]
 	{
 		$File	"basegamespage.h"
 		$File	"blacklistedservers.h"
@@ -93,7 +94,7 @@ $Project "ServerBrowser"
 
 	$Folder "Link Libraries"
 	{
-		$ImpLib steam_api [$WIN32||$POSIX]
+		$ImpLib steam_api [($WIN32||$POSIX) && !$NO_STEAM]
 		$Lib tier2
 		$Lib tier3
 		$Lib vgui_controls
