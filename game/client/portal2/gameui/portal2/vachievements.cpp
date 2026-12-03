@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -673,9 +673,7 @@ void Achievements::OnKeyCodePressed(KeyCode code)
 
 	switch( GetBaseButtonCode( code ) )
 	{
-	case KEY_XBUTTON_Y:
-	case STEAMCONTROLLER_Y:
-		ToggleDisplayType( !m_bShowingAssets );
+	case KEY_XBUTTON_Y:		ToggleDisplayType( !m_bShowingAssets );
 		break;
 	}
 
