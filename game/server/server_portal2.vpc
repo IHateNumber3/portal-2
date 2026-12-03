@@ -120,7 +120,7 @@ $Project "Server (Portal 2)"
 		$File	"$SRCDIR\game\shared\predicted_viewmodel.cpp"
 		$File	"$SRCDIR\game\shared\predicted_viewmodel.h"
 		
-		$Folder "Workshop"
+		$Folder "Workshop" [!$NO_STEAM]
 		{
 			$File	"$SRCDIR\game\shared\ugc_request_manager.cpp"
 			$File	"$SRCDIR\game\shared\ugc_request_manager.h"
