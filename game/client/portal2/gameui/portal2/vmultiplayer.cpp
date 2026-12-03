@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -318,7 +318,6 @@ void Multiplayer::OnKeyCodePressed(KeyCode code)
 	switch ( GetBaseButtonCode( code ) )
 	{
 	case KEY_XBUTTON_B:
-	case STEAMCONTROLLER_B:
 		// nav back
 		BaseClass::OnKeyCodePressed(code);
 		break;
