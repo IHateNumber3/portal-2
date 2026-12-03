@@ -354,6 +354,12 @@ public:
 	// Dispatches all joystick button events through the game's window procs
 	void ProcessEvent( UINT uMsg, WPARAM wParam, LPARAM lParam );
 
+#ifdef NO_STEAM
+	// Standalone build: Steam Controller support is intentionally unavailable.
+	bool InitializeSteamControllers( void ) { m_bSteamController = false; return false; }
+	uint32 GetNumSteamControllersConnected() { return 0; }
+	void PollSteamControllers( void ) {}
+#else
 	// Initializes SteamControllers - Returns true if steam is running and finds controllers, otherwise false
 	bool InitializeSteamControllers( void );
 
@@ -362,6 +368,7 @@ public:
 
 	// Update and sample steam controllers
 	void PollSteamControllers( void );
+#endif
 
 	steampad_t *GetSteamPadDevice( uint32 nIndex ) { return &m_Device[nIndex]; }
 
@@ -438,6 +445,15 @@ private:
 	void PostKeyEvent( int iIndex, sKey_t sKey, int nSample );
 	const int GetSteamPadDeadZone( ESteamPadAxis axis );
 	bool IsSteamControllerConnected( void ) { return m_bSteamController; }
+#ifdef NO_STEAM
+	bool IsSteamControllerActive( void ) { return false; }
+	void ActivateSteamControllerActionSetForSlot( uint64, GameActionSet_t ) {}
+	ControllerActionSetHandle_t GetActionSetHandle( GameActionSet_t ) { return 0; }
+	void PulseHapticOnSteamController( uint32, ESteamControllerPad, unsigned short ) {}
+	bool GetControllerStateForSlot( int ) { return false; }
+	int GetSteamControllerIndexForSlot( int ) { return -1; }
+	bool GetRadialMenuStickValues( int, float &fX, float &fY ) { fX = fY = 0.0f; return false; }
+#else
 	bool IsSteamControllerActive( void );
 	void ActivateSteamControllerActionSetForSlot( uint64 nSlot, GameActionSet_t eActionSet );
 	ControllerActionSetHandle_t GetActionSetHandle( GameActionSet_t eActionSet );
@@ -447,6 +463,7 @@ private:
 	bool GetControllerStateForSlot( int nSlot );
 	int GetSteamControllerIndexForSlot( int nSlot );
 	bool GetRadialMenuStickValues( int nSlot, float &fX, float &fY );
+#endif
 	
 	int GetControllerTypeForSlot( int nSlot ) { return m_nControllerType[nSlot]; }
 	
