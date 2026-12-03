@@ -14,7 +14,8 @@ $Configuration
 	$Compiler
 	{
 		$AdditionalIncludeDirectories	"$BASE,..\common,$SRCDIR\gcsdk\steamextra,$SRCDIR\game\shared"
-		$PreprocessorDefinitions		"$BASE;NO_STRING_T;VECTOR;VERSION_SAFE_STEAM_API_INTERFACES;PROTECTED_THINGS_ENABLE;NO_STEAM_GAMECOORDINATOR"
+		$PreprocessorDefinitions		"$BASE;NO_STRING_T;VECTOR;PROTECTED_THINGS_ENABLE;NO_STEAM_GAMECOORDINATOR"
+		$PreprocessorDefinitions		"VERSION_SAFE_STEAM_API_INTERFACES" [!$NO_STEAM]
 		$PreprocessorDefinitions		"$BASE;strncpy=use_Q_strncpy_instead;_snprintf=use_Q_snprintf_instead" [!$PS3]
 	}
 }
@@ -65,7 +66,7 @@ $Project
 		$File	"sys_session.cpp"
 	}
 
-	$Folder "Platform - Steam"
+	$Folder "Platform - Steam" [!$NO_STEAM]
 	{
 		$File	"steam_apihook.cpp"
 		$File	"steam_apihook.h"
