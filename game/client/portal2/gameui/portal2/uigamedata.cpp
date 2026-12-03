@@ -66,7 +66,9 @@
 
 #include "gameui_util.h"
 
+#ifndef NO_STEAM
 #include "steamcloudsync.h"
+#endif
 #include "transitionpanel.h"
 
 #if defined (PORTAL2_PUZZLEMAKER)
@@ -1955,8 +1957,10 @@ void CUIGameData::OnEvent( KeyValues *pEvent )
 {
 	char const *szEvent = pEvent->GetName();
 
+#ifndef NO_STEAM
 	if ( g_pGameSteamCloudSync )
 		g_pGameSteamCloudSync->OnEvent( pEvent );
+#endif
 
 	if ( !Q_stricmp( "OnSysXUIEvent", szEvent ) )
 	{
