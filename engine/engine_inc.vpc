@@ -87,7 +87,7 @@ $Project $EPROJ
 		$File	"$ESRCDIR\movieplayer_matchframework.cpp" [$X360 || $PS3]
 		$File	"$ESRCDIR\cl_rcon.cpp"
 		$File	"$ESRCDIR\rpt_engine.cpp"
-		$File	"$ESRCDIR\cl_steamauth.cpp" [!$DEDICATED && !$NO_STEAM]
+		$File	"$ESRCDIR\cl_steamauth.cpp" [!$DEDICATED && !$NO_STEAM] [!$NO_STEAM]
 		$File	"$ESRCDIR\clientframe.cpp"
 		$File	"$ESRCDIR\decal_clip.cpp"
 		$File	"$ESRCDIR\demofile.cpp"
@@ -396,7 +396,7 @@ $Project $EPROJ
 		$File	"$ESRCDIR\ps3\ps3_saveutil_v2_interface.cpp" [$PS3]
 		$File	"$ESRCDIR\ps3\ps3_saveutil_v2_load.cpp" [$PS3]
 		$File	"$ESRCDIR\ps3\ps3_saveutil_v2_save.cpp" [$PS3]
-		$File	"$ESRCDIR\ps3\ps3_saveutil_v2_save_steam.cpp" [$PS3]
+		$File	"$ESRCDIR\ps3\ps3_saveutil_v2_save_steam.cpp" [$PS3 && !$NO_STEAM] [!$NO_STEAM]
 		$File	"$ESRCDIR\ps3\ps3_saveutil_v2_thread.cpp" [$PS3]
 		$File	"$SRCDIR\public\scratchpad3d.cpp"
 		$File	"$ESRCDIR\servermsghandler.cpp"
@@ -727,7 +727,7 @@ $Project $EPROJ
 		$File	"$ESRCDIR\cl_pred.h"
 		$File	"$ESRCDIR\cl_splitscreen.h"
 		$File	"$ESRCDIR\cl_rcon.h"
-		$File	"$ESRCDIR\cl_steamauth.h"
+		$File	"$ESRCDIR\cl_steamauth.h" [!$NO_STEAM]
 		$File	"$ESRCDIR\cl_texturelistpanel.h"
 		$File	"$ESRCDIR\client.h"
 		$File	"$SRCDIR\public\client_render_handle.h"
@@ -836,7 +836,7 @@ $Project $EPROJ
 		$File	"$SRCDIR\public\engine\ishadowmgr.h"
 		$File	"$SRCDIR\public\ispatialpartition.h"
 		$File	"$ESRCDIR\ispatialpartitioninternal.h"
-		$File	"$SRCDIR\public\steam\isteamutils.h"
+		$File	"$SRCDIR\public\steam\isteamutils.h" [!$NO_STEAM]
 		$File	"$SRCDIR\public\istudiorender.h"
 		$File	"$SRCDIR\public\ivoicetweak.h"
 		$File	"$ESRCDIR\keys.h"
@@ -902,9 +902,9 @@ $Project $EPROJ
 		$File	"$SRCDIR\public\engine\sndinfo.h"
 		$File	"$SRCDIR\public\soundinfo.h"
 		$File	"$ESRCDIR\staticpropmgr.h"
-		$File	"$SRCDIR\public\steam\steam_api.h"
-		$File	"$SRCDIR\public\steam\steam_gameserver.h"
-		$File	"$SRCDIR\public\steam\steamtypes.h"
+		$File	"$SRCDIR\public\steam\steam_api.h" [!$NO_STEAM]
+		$File	"$SRCDIR\public\steam\steam_gameserver.h" [!$NO_STEAM]
+		$File	"$SRCDIR\public\steam\steamtypes.h" [!$NO_STEAM]
 		$File	"$ESRCDIR\studio_internal.h"
 		$File	"$ESRCDIR\surfacehandle.h"
 		$File	"$SRCDIR\public\surfinfo.h"
@@ -919,7 +919,7 @@ $Project $EPROJ
 		$File	"$ESRCDIR\sv_precache.h"
 		$File	"$ESRCDIR\sv_rcon.h"
 		$File	"$ESRCDIR\sv_remoteaccess.h"
-		$File	"$ESRCDIR\sv_steamauth.h"
+		$File	"$ESRCDIR\sv_steamauth.h" [!$NO_STEAM]
 		$File	"$ESRCDIR\sv_uploaddata.h"
 		$File	"$ESRCDIR\sv_uploadgamestats.h"
 		$File	"$ESRCDIR\sv_user.h"
@@ -975,15 +975,15 @@ $Project $EPROJ
 		$File	"$SRCDIR\common\ivguimodule.h"
 		$File	"$SRCDIR\common\ivprofexport.h"
 		$File	"$SRCDIR\common\qlimits.h"
-		$File	"$SRCDIR\common\steam.h"
-		$File	"$SRCDIR\common\steamcommon.h"
-		$File	"$SRCDIR\common\steamuseridvalidation.h"
+		$File	"$SRCDIR\common\steam.h" [!$NO_STEAM]
+		$File	"$SRCDIR\common\steamcommon.h" [!$NO_STEAM]
+		$File	"$SRCDIR\common\steamuseridvalidation.h" [!$NO_STEAM]
 		$File	"$SRCDIR\common\engine_launcher_api.h"
-		$File	"$SRCDIR\common\findsteamservers.h"
+		$File	"$SRCDIR\common\findsteamservers.h" [!$NO_STEAM]
 		$File	"$SRCDIR\common\igameserverdata.h"
 		$File	"$SRCDIR\common\netmessages.h"
 		$File	"$SRCDIR\common\protocol.h"
-		$File	"$SRCDIR\common\steamwriteminidump.h"
+		$File	"$SRCDIR\common\steamwriteminidump.h" [!$NO_STEAM]
 		$File	"$SRCDIR\common\userid.h"
 		$File	"$SRCDIR\common\proto_oob.h"
 		$File	"$SRCDIR\common\gameui\igameconsole.h"
@@ -1099,15 +1099,15 @@ $Project $EPROJ
 		$File	"$SRCDIR\public\iservernetworkable.h"
 		$File	"$SRCDIR\public\iserverunknown.h"
 		$File	"$SRCDIR\public\engine\istaticpropmgr.h"
-		$File	"$SRCDIR\public\steam\isteamclient.h"
-		$File	"$SRCDIR\public\steam\isteamgameserver.h"
-		$File	"$SRCDIR\public\steam\isteamuser.h"
-		$File	"$SRCDIR\public\steam\isteamuserstats.h"
-		$File	"$SRCDIR\public\steam\isteamfriends.h"
-		$File	"$SRCDIR\public\steam\isteammatchmaking.h"
-		$File	"$SRCDIR\public\steam\isteamnetworking.h"
-		$File	"$SRCDIR\public\steam\isteamremotestorage.h"
-		$File	"$SRCDIR\public\steam\matchmakingtypes.h"
+		$File	"$SRCDIR\public\steam\isteamclient.h" [!$NO_STEAM]
+		$File	"$SRCDIR\public\steam\isteamgameserver.h" [!$NO_STEAM]
+		$File	"$SRCDIR\public\steam\isteamuser.h" [!$NO_STEAM]
+		$File	"$SRCDIR\public\steam\isteamuserstats.h" [!$NO_STEAM]
+		$File	"$SRCDIR\public\steam\isteamfriends.h" [!$NO_STEAM]
+		$File	"$SRCDIR\public\steam\isteammatchmaking.h" [!$NO_STEAM]
+		$File	"$SRCDIR\public\steam\isteamnetworking.h" [!$NO_STEAM]
+		$File	"$SRCDIR\public\steam\isteamremotestorage.h" [!$NO_STEAM]
+		$File	"$SRCDIR\public\steam\matchmakingtypes.h" [!$NO_STEAM]
 		$File	"$SRCDIR\public\vgui\isurface.h"
 		$File	"$SRCDIR\public\vgui\isystem.h"
 		$File	"$SRCDIR\public\materialsystem\itexture.h"
@@ -1172,7 +1172,7 @@ $Project $EPROJ
 		$File	"$SRCDIR\public\soundchars.h"
 		$File	"$SRCDIR\public\soundflags.h"
 		$File	"$SRCDIR\public\stdstring.h"
-		$File	"$SRCDIR\public\steam\steamclientpublic.h"
+		$File	"$SRCDIR\public\steam\steamclientpublic.h" [!$NO_STEAM]
 		$File	"$SRCDIR\public\string_t.h"
 		$File	"$SRCDIR\public\tier1\strtools.h"
 		$File	"$SRCDIR\public\studio.h"
