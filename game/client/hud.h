@@ -229,4 +229,6 @@ void LoadHudTextures( CUtlDict< CHudTexture *, int >& list, char *szFilenameWith
 
 void GetHudSize( int& w, int &h );
 
+extern CHud gHUD;
+
 #endif // HUD_H
