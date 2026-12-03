@@ -142,7 +142,7 @@ $Project "Client (Portal 2)"
 		-$File	"hud_vehicle.cpp"
 		-$File	"c_mod_lesson_stubs.cpp"
 		
-		$Folder "Workshop"
+		$Folder "Workshop" [!$NO_STEAM]
 		{
 			$File	"$SRCDIR\game\shared\ugc_request_manager.cpp"
 			$File	"$SRCDIR\game\shared\ugc_request_manager.h"
@@ -693,7 +693,7 @@ $Project "Client (Portal 2)"
 					$File	"$SRCDIR\game\shared\portal2\portal2_leaderboard_bucketizer.cpp"
 				}
 
-				$Folder "community"
+				$Folder "community" [!$NO_STEAM]
 				{
 					$File	"portal2\c_community_coop.h"
 					$File	"portal2\c_community_coop.cpp"
