@@ -103,7 +103,7 @@ void CInput::TouchMove( CUserCmd *cmd )
 	TouchScale( dx, dy );
 
 	// Let the client mode at the mouse input before it's used
-	g_pClientMode->OverrideMouseInput( &dx, &dy );
+	GetClientMode()->OverrideMouseInput( &dx, &dy );
 
 	// Add mouse X/Y movement to cmd
 	ApplyTouch( viewangles, cmd, dx, dy );
