@@ -85,18 +85,18 @@ jobs:
             Write-Warning "VPC returned $vpcExitCode, but all four Portal 2 project files exist. Continuing with direct MSBuild."
           }
 
-      - name: Ensure Visual Studio 2017 toolset
+      - name: Ensure legacy MSVC toolset
         shell: pwsh
         run: |
+          # GitHub-hosted Windows images block the out-of-support VS2017 14.16
+          # package. Use the VS2019 14.29 toolset as the closest installable
+          # legacy compiler on the VS2022 image.
           $installerDir = Join-Path "${env:ProgramFiles(x86)}" "Microsoft Visual Studio\Installer"
           $vswhere = Join-Path $installerDir "vswhere.exe"
           $setup = Join-Path $installerDir "setup.exe"
 
-          if (!(Test-Path $vswhere)) {
-            throw "vswhere.exe was not found: $vswhere"
-          }
-          if (!(Test-Path $setup)) {
-            throw "Visual Studio setup.exe was not found: $setup"
+          if (!(Test-Path $vswhere) -or !(Test-Path $setup)) {
+            throw "Visual Studio Installer or vswhere.exe is missing."
           }
 
           $vsPath = (& $vswhere -latest -products * -property installationPath | Select-Object -First 1).Trim()
@@ -107,27 +107,33 @@ jobs:
           $msvcRoot = Join-Path $vsPath "VC\Tools\MSVC"
           $toolsets = @()
           if (Test-Path $msvcRoot) {
-            $toolsets = @(Get-ChildItem $msvcRoot -Directory | Where-Object { $_.Name -like "14.16*" })
+            $toolsets = @(Get-ChildItem $msvcRoot -Directory | Where-Object { $_.Name -like "14.29*" })
           }
 
           if ($toolsets.Count -eq 0) {
-            Write-Host "Installing the VS2017 v141 x86/x64 compiler component into $vsPath..."
+            Write-Host "Installing the VS2019 v142 (14.29) compiler component..."
             $arguments = @(
               "modify",
               "--installPath", $vsPath,
-              "--add", "Microsoft.VisualStudio.Component.VC.v141.x86.x64",
-              "--quiet",
-              "--norestart",
-              "--nocache"
+              "--add", "Microsoft.VisualStudio.ComponentGroup.VC.Tools.142.x86.x64",
+              "--passive",
+              "--norestart"
             )
-            $process = Start-Process -FilePath $setup -ArgumentList $arguments -Wait -PassThru
+            $process = Start-Process -FilePath $setup -ArgumentList $arguments -WorkingDirectory $env:TEMP -Wait -PassThru
             if ($process.ExitCode -notin @(0, 3010)) {
+              $logs = Get-ChildItem $env:TEMP -Filter "dd_*.log" -File -ErrorAction SilentlyContinue |
+                Sort-Object LastWriteTime -Descending |
+                Select-Object -First 3
+              foreach ($log in $logs) {
+                Write-Host "Recent installer log: $($log.FullName)"
+                Get-Content $log.FullName -Tail 60
+              }
               throw "Visual Studio Installer failed with exit code $($process.ExitCode)"
             }
 
             $toolsets = @()
             if (Test-Path $msvcRoot) {
-              $toolsets = @(Get-ChildItem $msvcRoot -Directory | Where-Object { $_.Name -like "14.16*" })
+              $toolsets = @(Get-ChildItem $msvcRoot -Directory | Where-Object { $_.Name -like "14.29*" })
             }
           }
 
@@ -136,10 +142,10 @@ jobs:
               Write-Host "Installed MSVC toolsets:"
               Get-ChildItem $msvcRoot -Directory | ForEach-Object { Write-Host $_.Name }
             }
-            throw "The v141 toolset (14.16.x) is still unavailable after installation."
+            throw "The VS2019 v142 toolset (14.29.x) is unavailable."
           }
 
-          Write-Host "Using VS2017 compiler toolset: $($toolsets[0].FullName)"
+          Write-Host "Using legacy MSVC toolset: $($toolsets[0].FullName)"
 
       - name: Compile Portal 2 projects
         shell: pwsh
@@ -158,7 +164,7 @@ jobs:
             }
 
             Write-Host "::group::Building $project"
-            & msbuild $project /m /t:Build "/p:Configuration=$configuration" /p:Platform=Win32 /p:PlatformToolset=v141 /p:WindowsTargetPlatformVersion=10.0 /p:BuildProjectReferences=true /p:PreBuildEventUseInBuild=false /p:PostBuildEventUseInBuild=false /v:minimal /fl "/flp:logfile=windows-build.log;verbosity=normal"
+            & msbuild $project /m /t:Build "/p:Configuration=$configuration" /p:Platform=Win32 /p:PlatformToolset=v142 /p:WindowsTargetPlatformVersion=10.0 /p:BuildProjectReferences=true /p:PreBuildEventUseInBuild=false /p:PostBuildEventUseInBuild=false /v:minimal /fl "/flp:logfile=windows-build.log;verbosity=normal"
             $buildExitCode = $LASTEXITCODE
             Write-Host "::endgroup::"
 
