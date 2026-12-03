@@ -1682,7 +1682,7 @@ CEG_NOINLINE void CUIGameData::InitiateOnlineCoopPlay( CBaseModFrame *pCaller, c
 		confirmation->SetUsageData( data );
 	}
 	return;
-#endif
+#else
 
 	bool bShouldSetMapName = !V_stricmp( "coop_challenge", szGameMode ) || !V_stricmp( "coop_community", szGameMode );
 	if ( !Q_stricmp( szType, "quickmatch" ) )
@@ -1787,6 +1787,7 @@ CEG_NOINLINE void CUIGameData::InitiateOnlineCoopPlay( CBaseModFrame *pCaller, c
 #endif
 
 	g_pMatchFramework->CreateSession( pSettings );
+#endif // NO_STEAM
 }
 
 CEG_NOINLINE void CUIGameData::InitiateSinglePlayerPlay( const char *pMapName, const char *pSaveName, const char *szPlayType )
