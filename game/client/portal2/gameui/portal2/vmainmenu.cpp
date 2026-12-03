@@ -182,6 +182,7 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 
 		g_pMatchFramework->MatchSession( pSettings );
 	}
+#ifndef NO_STEAM
 	else if ( char const *szCustomMatch = StringAfterPrefix( command, "CustomMatch_" ) )
 	{
 		if ( CheckAndDisplayErrorIfNotLoggedIn() ||
@@ -229,7 +230,8 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 		pSettings->SetString( "game/mode", szFriendsMatch );
 
 		CBaseModPanel::GetSingleton().OpenWindow( WT_ALLGAMESEARCHRESULTS, this, true, pSettings );
-	}	
+	}	#endif
+
 #ifndef NO_STEAM
 	else if ( char const *szGroupServer = StringAfterPrefix( command, "GroupServer_" ) )
 	{
@@ -629,6 +631,7 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 		CBaseModPanel::GetSingleton().OpenWindow(WT_CLOUD, this, true );
 	}
 #endif
+#ifndef NO_STEAM
 	else if (!Q_strcmp(command, "SeeAll"))
 	{
 		if ( CheckAndDisplayErrorIfNotLoggedIn() )
@@ -644,7 +647,9 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 
 		CBaseModPanel::GetSingleton().OpenWindow( WT_ALLGAMESEARCHRESULTS, this, true, pSettings );
 		CBaseModPanel::GetSingleton().PlayUISound( UISOUND_ACCEPT );
-	}
+	}#endif
+
+#ifndef NO_STEAM
 	else if ( !Q_strcmp( command, "OpenServerBrowser" ) )
 	{
 		if ( CheckAndDisplayErrorIfNotLoggedIn() )
@@ -652,12 +657,15 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 
 		// on PC, bring up the server browser and switch it to the LAN tab (tab #5)
 		engine->ClientCmd( "openserverbrowser" );
-	}
+	}#endif
+
+#ifndef NO_STEAM
 	else if ( !Q_strcmp( command, "DemoConnect" ) )
 	{
 		g_pMatchFramework->GetMatchTitle()->PrepareClientForConnect( NULL );
 		engine->ClientCmd( CFmtStr( "connect %s", demo_connect_string.GetString() ) );
-	}
+	}#endif
+
 	else if (command && command[0] == '#')
 	{
 		// Pass it straight to the engine as a command
