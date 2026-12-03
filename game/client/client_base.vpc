@@ -50,7 +50,8 @@ $Configuration
 	$Compiler
 	{
 		$AdditionalIncludeDirectories	".\;$BASE;$SRCDIR\game\shared;.\game_controls;$(IntDir)"
-		$PreprocessorDefinitions		"$BASE;NO_STRING_T;CLIENT_DLL;VECTOR;VERSION_SAFE_STEAM_API_INTERFACES;PROTECTED_THINGS_ENABLE" 
+		$PreprocessorDefinitions		"$BASE;NO_STRING_T;CLIENT_DLL;VECTOR;PROTECTED_THINGS_ENABLE"
+		$PreprocessorDefinitions		"VERSION_SAFE_STEAM_API_INTERFACES" [!$NO_STEAM] 
 		$PreprocessorDefinitions		"$BASE;sprintf=use_Q_snprintf_instead_of_sprintf;strncpy=use_Q_strncpy_instead;_snprintf=use_Q_snprintf_instead" [!$POSIX && !$PS3]
 		$PreprocessorDefinitions		"$BASE;ENABLE_HTMLWINDOW;fopen=dont_use_fopen" [$WIN32]
 		$Create/UsePrecompiledHeader	"Use Precompiled Header (/Yu)"		[!$PS3]
@@ -223,8 +224,8 @@ $Project
 		$File	"clientshadowmgr.cpp"
 		$File	"clientsideeffects.cpp"
 		$File	"clientsideeffects_test.cpp"
-		$File	"clientsteamcontext.cpp"
-		$File	"clientsteamcontext.h"
+		$File	"clientsteamcontext.cpp" [!$NO_STEAM]
+		$File	"clientsteamcontext.h" [!$NO_STEAM]
 		$File	"colorcorrectionmgr.cpp"
 		$File	"commentary_modelviewer.cpp"
 		$File	"commentary_modelviewer.h"
@@ -386,7 +387,7 @@ $Project
 		$File	"$SRCDIR\game\shared\sprite.cpp"
 		$File	"spritemodel.cpp"
 		$File	"$SRCDIR\game\shared\spritetrail.cpp"
-		$File	"$SRCDIR\game\shared\steamworks_gamestats.cpp"
+		$File	"$SRCDIR\game\shared\steamworks_gamestats.cpp" [!$NO_STEAM]
 		$File	"$SRCDIR\game\shared\studio_shared.cpp"
 		$File	"$SRCDIR\game\shared\takedamageinfo.cpp"
 		$File	"$SRCDIR\game\shared\teamplay_gamerules.cpp"
@@ -476,7 +477,7 @@ $Project
 				"hud_lcd.cpp"										\
 				"in_mouse.cpp"										\
 				"in_trackir.cpp"									\
-				"in_steamcontroller.cpp"							\
+				"in_steamcontroller.cpp" [!$NO_STEAM]							\
 				"rendertexture.cpp"									
 				{
 					$Configuration
