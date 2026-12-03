@@ -100,7 +100,7 @@ jobs:
 
           $v141Path = Join-Path $vsPath "VC\Tools\MSVC\14.16.27023"
           if (!(Test-Path $v141Path)) {
-            $installer = Join-Path $env:ProgramFiles(x86) "Microsoft Visual Studio\Installer\vs_installer.exe"
+            $installer = Join-Path "${env:ProgramFiles(x86)}" "Microsoft Visual Studio\Installer\vs_installer.exe"
             if (!(Test-Path $installer)) {
               throw "Visual Studio Installer was not found; cannot add the VS2017 v141 toolset."
             }
