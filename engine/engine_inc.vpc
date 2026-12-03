@@ -87,7 +87,7 @@ $Project $EPROJ
 		$File	"$ESRCDIR\movieplayer_matchframework.cpp" [$X360 || $PS3]
 		$File	"$ESRCDIR\cl_rcon.cpp"
 		$File	"$ESRCDIR\rpt_engine.cpp"
-		$File	"$ESRCDIR\cl_steamauth.cpp" [!$DEDICATED]
+		$File	"$ESRCDIR\cl_steamauth.cpp" [!$DEDICATED && !$NO_STEAM]
 		$File	"$ESRCDIR\clientframe.cpp"
 		$File	"$ESRCDIR\decal_clip.cpp"
 		$File	"$ESRCDIR\demofile.cpp"
@@ -212,7 +212,7 @@ $Project $EPROJ
 
 		$File	"$ESRCDIR\sv_ipratelimit.cpp"
 		$File	"$ESRCDIR\sv_rcon.cpp"
-		$File	"$ESRCDIR\sv_steamauth.cpp"
+		$File	"$ESRCDIR\sv_steamauth.cpp" [!$NO_STEAM]
 		$File	"$ESRCDIR\sv_uploaddata.cpp"
 		$File	"$ESRCDIR\sv_uploadgamestats.cpp"
 
@@ -327,9 +327,9 @@ $Project $EPROJ
 		$File	"$ESRCDIR\net_synctags.cpp"
 		$File	"$ESRCDIR\net_ws.cpp"
 		$File	"$ESRCDIR\net_ws_queued_packet_sender.cpp"
-		$File	"$ESRCDIR\net_steamsocketmgr.cpp"
+		$File	"$ESRCDIR\net_steamsocketmgr.cpp" [!$NO_STEAM]
 		$File	"$SRCDIR\common\netmessages.cpp"
-		$File	"$SRCDIR\common\steamid.cpp"
+		$File	"$SRCDIR\common\steamid.cpp" [!$NO_STEAM]
 		$File	"$ESRCDIR\networkstringtable.cpp"
 		$File	"$ESRCDIR\networkstringtableitem.cpp"
 		$File	"$ESRCDIR\networkstringtableserver.cpp"
