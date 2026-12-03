@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -702,21 +702,16 @@ void FoundGameListItem::OnKeyCodePressed( KeyCode code )
 	switch( GetBaseButtonCode( code ) )
 	{
 	case KEY_XBUTTON_A:
-	case STEAMCONTROLLER_A:
 	case KEY_ENTER:
 		CmdJoinGame();
 		break;
 	case KEY_XBUTTON_Y:
-	case STEAMCONTROLLER_Y:
 		CmdViewGamercard();
 		break;
 
 	case KEY_XSTICK1_RIGHT:
 	case KEY_XSTICK2_RIGHT:
 	case KEY_XBUTTON_RIGHT:
-	case STEAMCONTROLLER_DPAD_RIGHT:
-	case STEAMCONTROLLER_LEFT_PAD_RIGHT:
-	case STEAMCONTROLLER_RIGHT_PAD_RIGHT:
 	case KEY_RIGHT:
 		if( m_pListCtrlr->NavigateRight() )
 		{
@@ -728,9 +723,6 @@ void FoundGameListItem::OnKeyCodePressed( KeyCode code )
 	case KEY_XSTICK1_LEFT:
 	case KEY_XSTICK2_LEFT:
 	case KEY_XBUTTON_LEFT:
-	case STEAMCONTROLLER_DPAD_LEFT:
-	case STEAMCONTROLLER_LEFT_PAD_LEFT:
-	case STEAMCONTROLLER_RIGHT_PAD_LEFT:
 	case KEY_LEFT:
 		if( m_pListCtrlr->NavigateLeft() )
 		{
@@ -1069,6 +1061,7 @@ void FoundGames::OnCommand( const char *command )
 			}
 		}
 	}
+#ifndef NO_STEAM
 	else if ( V_strcmp( command, "#L4D360UI_SendMessage" ) == 0 )
 	{
 		CBaseModPanel::GetSingleton().PlayUISound( UISOUND_ACCEPT );
@@ -1082,6 +1075,7 @@ void FoundGames::OnCommand( const char *command )
 		char steamCmd[64];
 		Q_snprintf( steamCmd, sizeof( steamCmd ), "steamid/%llu", m_SelectedGamePlayerID );
 		CUIGameData::Get()->ExecuteOverlayCommand( steamCmd );
+#endif
 	}
 }
 
@@ -1116,7 +1110,7 @@ void FoundGames::OnEvent( KeyValues *pEvent )
 void FoundGames::OpenPlayerFlyout( BaseModHybridButton *button, uint64 playerId, int x, int y )
 {
 #ifdef NO_STEAM
-	Error( "FoundGames::OpenPlayerFlyout does not exist on the Xbox 360." );
+	return;
 #else
 	if ( playerId == 0 )
 		return;
@@ -1170,7 +1164,6 @@ void FoundGames::OnKeyCodePressed( KeyCode code )
 	switch( GetBaseButtonCode( code ) )
 	{
 	case KEY_XBUTTON_X:
-	case STEAMCONTROLLER_X:
 		OnCommand( "CreateGame" );
 		break;
 
