@@ -70,7 +70,7 @@ $Project "GC (Portal2)"
 			}
 		}
 	}
-	$Folder	"Source Files"
+	$Folder	"Source Files" [!$NO_STEAM]
 	{
 		$Folder	"portal2"
 		{
@@ -83,7 +83,7 @@ $Project "GC (Portal2)"
 		}
 	}
 	
-	$Folder	"Header Files"
+	$Folder	"Header Files" [!$NO_STEAM]
 	{
 		$Folder	"portal2"
 		{
@@ -94,7 +94,7 @@ $Project "GC (Portal2)"
 		}
 	}
 
-	$Folder	"Shared Files"
+	$Folder	"Shared Files" [!$NO_STEAM]
 	{
 		$File	"$SRCDIR\game\shared\generic_gcmessages.h"
 
