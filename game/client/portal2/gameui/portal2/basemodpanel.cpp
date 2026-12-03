@@ -68,7 +68,9 @@
 #include "vingamechapterselect.h"
 #include "vingamekickplayerlist.h"
 #include "vkeyboardmouse.h"
+#ifndef NO_STEAM
 #include "vpvplobby.h"
+#endif
 #include "vvoteoptions.h"
 #include "vloadingprogress.h"
 #include "vmainmenu.h"
@@ -815,9 +817,11 @@ CBaseModFrame* CBaseModPanel::OpenWindow( const WINDOW_TYPE & wt, CBaseModFrame 
 			break;
 #endif
 
+#ifndef NO_STEAM
 		case WT_PVP_LOBBY:
 			m_Frames[ wt ] = new PvpLobby( this, "pvplobby", pParameters );
 			break;
+#endif
 
 #ifndef NO_STEAM
 		case WT_FOUNDPUBLICGAMES:
@@ -2402,7 +2406,9 @@ void CBaseModPanel::OnEvent( KeyValues *pEvent )
 				return;
 			}
 
+#ifndef NO_STEAM
 			OpenWindow( WT_PVP_LOBBY, NULL, true, pSettings ); // derive from session
+#endif
 
 			// Check for a special case when we lost connection to host and that's why we are going to lobby
 			if ( KeyValues *pOnEngineDisconnectReason = g_pMatchFramework->GetEventsSubscription()->GetEventData( "OnEngineDisconnectReason" ) )
