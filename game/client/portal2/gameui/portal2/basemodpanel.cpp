@@ -534,11 +534,13 @@ CBaseModPanel::~CBaseModPanel()
 		}
 	}
 
-	// Stop logging
+#ifndef NO_STEAM
+	// Stop Workshop logging
 	if ( filelogginglistener != NULL )
 	{
 		filelogginglistener->EndLoggingToFile( s_WorkshopLogHandle );
 	}
+#endif
 }
 
 //=============================================================================
@@ -1522,10 +1524,8 @@ void CBaseModPanel::OnGameUIHidden()
 #endif
 
 #ifndef NO_STEAM
-#ifndef NO_STEAM
 	if ( g_pGameSteamCloudSync )
 		g_pGameSteamCloudSync->AbortAll();
-#endif
 #endif
 
 // 	// We want to check here if we have any pending message boxes and
@@ -4338,7 +4338,8 @@ bool CBaseModPanel::GetSaveGameInfos( CUtlVector< SaveGameInfo_t > &saveGameInfo
 			saveGameInfos[i].m_nChapterNum = MapNameToChapter( mapName );
 			saveGameInfos[i].m_ScreenshotFilename = screenshotFilename;
 			saveGameInfos[i].m_bIsAutoSave = ( V_stristr( pFilename, "autosave" ) != NULL );
-			saveGameInfos[i].m_bIsCloudSave = ( V_stristr( pFilename, "cloudsave" ) != NULL );#ifndef NO_STEAM
+			saveGameInfos[i].m_bIsCloudSave = ( V_stristr( pFilename, "cloudsave" ) != NULL );
+#ifndef NO_STEAM
 			saveGameInfos[i].m_bIsInCloud = saveGameInfos[i].m_bIsCloudSave ||
 				( g_pGameSteamCloudSync && g_pGameSteamCloudSync->IsFileInCloud( ps3SaveInfos[i].m_InternalName.Get() ) );
 #else
