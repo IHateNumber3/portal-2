@@ -238,7 +238,9 @@ ConVar ui_lobby_noautostart( "ui_lobby_noautostart", "0", FCVAR_DEVELOPMENTONLY 
 ConVar ui_lobby_jointimeout( "ui_lobby_jointimeout", "75", FCVAR_DEVELOPMENTONLY );
 
 ConVar ui_fadexui_time( "ui_fadexui_time", "0.5", FCVAR_DEVELOPMENTONLY );
+#ifndef NO_STEAM
 ConVar ui_fadecloud_time( "ui_fadecloud_time", "1.5", FCVAR_DEVELOPMENTONLY );
+#endif
 
 ConVar ui_lastact_played( "ui_lastact_played", "0", FCVAR_HIDDEN | FCVAR_ARCHIVE, "", true, 0, true, 99 );
 
@@ -370,14 +372,18 @@ CBaseModPanel::CBaseModPanel(): BaseClass(0, "CBaseModPanel"),
 	m_iProductImageID = -1;
 	m_iAltProductImageID = -1;
 
+#ifndef NO_STEAM
 	for ( int jj = 0; jj < ARRAYSIZE( m_iCloudImageID ); ++ jj )
 		m_iCloudImageID[jj] = -1;
+#endif
 	
 	m_iBackgroundImageID = -1;
 
+#ifndef NO_STEAM
 	memset( m_iCloudPosition, 0, sizeof( m_iCloudPosition ) );
 	memset( m_iCloudProgressPosition, 0, sizeof( m_iCloudProgressPosition ) );
 	memset( m_iCloudTextPosition, 0, sizeof( m_iCloudTextPosition ) );
+#endif
 
 	m_flOverlayFadeOutTime = -1;
 	m_iFadeOutOverlayImageID = -1;
@@ -393,13 +399,17 @@ CBaseModPanel::CBaseModPanel(): BaseClass(0, "CBaseModPanel"),
 	m_nProductImageWide = 0;
 	m_nProductImageTall = 0;
 
+#ifndef NO_STEAM
 	m_clrCloudRemaining = Color( 0, 0, 0, 0 );
 	m_clrCloudDone = Color( 0, 0, 0, 0 );
 	m_clrCloudDoneFade = Color( 0, 0, 0, 0 );
 	m_clrSteamCloudText = Color( 255, 255, 255, 255 );
+#endif
 
 	m_hDefaultFont = vgui::INVALID_FONT;
+	#ifndef NO_STEAM
 	m_hSteamCloudFont = vgui::INVALID_FONT;
+	#endif
 
 	m_nCurrentActPresentation = 0;
 
@@ -520,6 +530,7 @@ CBaseModPanel::~CBaseModPanel()
 			m_iAltProductImageID = -1;
 		}
 
+#ifndef NO_STEAM
 		for ( int jj = 0; jj < ARRAYSIZE( m_iCloudImageID ); ++ jj )
 		{
 			if ( m_iCloudImageID[jj] != -1 )
@@ -528,6 +539,7 @@ CBaseModPanel::~CBaseModPanel()
 				m_iCloudImageID[jj] = -1;
 			}
 		}
+#endif
 
 		if ( m_iBackgroundImageID != -1 )
 		{
@@ -2817,16 +2829,19 @@ void CBaseModPanel::ApplySchemeSettings(IScheme *pScheme)
 	m_iAltProductImageID = surface()->CreateNewTextureID();
 	surface()->DrawSetTextureFile( m_iAltProductImageID, "logo/logo_aperture", true, false );
 
+#ifndef NO_STEAM
 	m_iCloudImageID[0] = surface()->CreateNewTextureID();
 	surface()->DrawSetTextureFile( m_iCloudImageID[0], "vgui/resource/icon_cloud_small", true, false );
 	m_iCloudImageID[1] = surface()->CreateNewTextureID();
 	surface()->DrawSetTextureFile( m_iCloudImageID[1], "vgui/resource/icon_cloud_small", true, false );
+#endif
 
 	m_nProductImageX = vgui::scheme()->GetProportionalScaledValue( atoi( pScheme->GetResourceString( "Logo.X" ) ) );
 	m_nProductImageY = vgui::scheme()->GetProportionalScaledValue( atoi( pScheme->GetResourceString( "Logo.Y" ) ) );
 	m_nProductImageWide = vgui::scheme()->GetProportionalScaledValue( atoi( pScheme->GetResourceString( "Logo.Width" ) ) );
 	m_nProductImageTall = vgui::scheme()->GetProportionalScaledValue( atoi( pScheme->GetResourceString( "Logo.Height" ) ) );
 
+#ifndef NO_STEAM
 	m_iCloudPosition[0] = vgui::scheme()->GetProportionalScaledValue( atoi( pScheme->GetResourceString( "SteamCloud.X" ) ) );
 	m_iCloudPosition[1] = vgui::scheme()->GetProportionalScaledValue( atoi( pScheme->GetResourceString( "SteamCloud.Y" ) ) );
 	m_iCloudPosition[2] = vgui::scheme()->GetProportionalScaledValue( atoi( pScheme->GetResourceString( "SteamCloud.Width" ) ) );
@@ -2845,6 +2860,7 @@ void CBaseModPanel::ApplySchemeSettings(IScheme *pScheme)
 	m_clrCloudRemaining = pScheme->GetColor( "SteamCloudProgress.ColorRemaining", m_clrCloudRemaining );
 	m_clrCloudDone = pScheme->GetColor( "SteamCloudProgress.ColorDone", m_clrCloudDone );
 	m_clrCloudDoneFade = pScheme->GetColor( "SteamCloudProgress.ColorDoneFade", m_clrCloudDoneFade );
+#endif
 
 	// preload the common images needed by other UI that needs to be done early
 	PrecacheCommonImages();
