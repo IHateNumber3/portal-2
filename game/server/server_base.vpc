@@ -652,7 +652,7 @@ $Project
 		$File	"sprite_perfmonitor.cpp"
 		$File	"$SRCDIR\game\shared\spritetrail.h"
 		$File	"$SRCDIR\public\vphysics\stats.h"
-		$File	"$SRCDIR\public\steam\steam_api.h"
+		$File	"$SRCDIR\public\steam\steam_api.h" [!$NO_STEAM]
 		$File	"$SRCDIR\game\shared\steamworks_gamestats.cpp" [!$NO_STEAM]
 		$File	"$SRCDIR\public\stringregistry.h"
 		$File	"$SRCDIR\game\shared\studio_shared.cpp"
@@ -1035,7 +1035,7 @@ $Project
 		$File	"$SRCDIR\game\shared\soundenvelope.h"
 		$File	"$SRCDIR\public\soundflags.h"
 		$File	"soundscape_system.h"
-		$File	"$SRCDIR\game\shared\steamworks_gamestats.h"
+		$File	"$SRCDIR\game\shared\steamworks_gamestats.h" [!$NO_STEAM]
 		$File	"$SRCDIR\public\stdstring.h"
 		$File	"$SRCDIR\public\string_t.h"
 		$File	"$SRCDIR\public\tier1\stringpool.h"
