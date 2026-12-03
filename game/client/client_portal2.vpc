@@ -423,10 +423,7 @@ $Project "Client (Portal 2)"
 								"portal2\gameui\portal2\vvideo.h" \
 								"portal2\gameui\portal2\vvoteoptions.h" \
 								"portal2\gameui\portal2\vsaveloadgamedialog.h" \
-								"portal2\gameui\portal2\vcommunitymapdialog.h" \
 								"portal2\gameui\portal2\vquickplay.h" \
-								"portal2\gameui\portal2\vplaytestdemosdialog.h" \								
-								"portal2\gameui\portal2\vratemapdialog.h" \								
 								"portal2\gameui\portal2\vmovieplayer.h" \
 								"portal2\gameui\portal2\transitionpanel.h" \
 								"portal2\gameui\portal2\vautosavenotice.h" \
@@ -439,7 +436,6 @@ $Project "Client (Portal 2)"
 								"portal2\gameui\portal2\vpuzzlemakerexitconfirmation.h" \
 								"portal2\gameui\portal2\vpuzzlemakersavedialog.h" \
 								"portal2\gameui\portal2\vpuzzlemakercompiledialog.h" \
-								"portal2\gameui\portal2\vpuzzlemakerpublishprogress.h" \
 								"portal2\gameui\portal2\vpuzzlemakeruilistitem.h" \
 								"portal2\gameui\portal2\vplaytestuploadwait.h" \
 								"portal2\gameui\portal2\vportalleaderboardhud.h" \
@@ -460,10 +456,7 @@ $Project "Client (Portal 2)"
 								"portal2\gameui\portal2\vdownloads.cpp" \
 								"portal2\gameui\portal2\vgetlegacydata.cpp" \
 								"portal2\gameui\portal2\vkeyboardmouse.cpp" \
-								"portal2\gameui\portal2\vcommunitymapdialog.cpp" \
 								"portal2\gameui\portal2\vquickplay.cpp"
-								"portal2\gameui\portal2\vplaytestdemosdialog.cpp" \
-								"portal2\gameui\portal2\vratemapdialog.cpp"
 						{
 							$Configuration
 							{
@@ -552,7 +545,6 @@ $Project "Client (Portal 2)"
 							"portal2\gameui\portal2\vpuzzlemakerexitconfirmation.cpp" \
 							"portal2\gameui\portal2\vpuzzlemakersavedialog.cpp" \
 							"portal2\gameui\portal2\vpuzzlemakercompiledialog.cpp" \
-							"portal2\gameui\portal2\vpuzzlemakerpublishprogress.cpp" \
 							"portal2\gameui\portal2\vpuzzlemakeruilistitem.cpp" \
 							"portal2\gameui\portal2\vplaytestuploadwait.cpp" \
 							"portal2\gameui\portal2\vportalleaderboardhud.cpp" \
