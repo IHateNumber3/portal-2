@@ -1,4 +1,4 @@
-//===== Copyright © 1996-2005, Valve Corporation, All rights reserved. ======//
+//===== Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ======//
 //
 // Purpose: 
 //
@@ -152,6 +152,9 @@ protected:
 	void		ScaleMouse( int nSlot, float *x, float *y );
 	virtual void		ApplyMouse( int nSlot, QAngle& viewangles, CUserCmd *cmd, float mouse_x, float mouse_y );
 	void		MouseMove ( int nSlot, CUserCmd *cmd );
+	void		TouchMove( CUserCmd *cmd );
+	void		TouchScale( float &dx, float &dy );
+	void		ApplyTouch( QAngle &viewangles, CUserCmd *cmd, float dx, float dy );
 
 	// Joystick  movement input helpers
 	void			ControllerMove( int nSlot, float frametime, CUserCmd *cmd );	
