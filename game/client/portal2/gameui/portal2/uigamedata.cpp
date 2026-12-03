@@ -784,7 +784,7 @@ void CUIGameData::UpdateWaitPanel( const wchar_t * messageText, float minDisplay
 	}
 }
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 void CUIGameData::UpdateWaitPanel( UGCHandle_t hFileHandle, float flCustomProgress /*= -1.f*/ )
 {
 	if ( UI_IsDebug() )
@@ -799,7 +799,7 @@ void CUIGameData::UpdateWaitPanel( UGCHandle_t hFileHandle, float flCustomProgre
 		waitScreen->SetTargetFileHandle( hFileHandle, flCustomProgress );
 	}
 }
-#endif // PORTAL2_PUZZLEMAKER
+#endif // PORTAL2_PUZZLEMAKER && !NO_STEAM
 
 bool CUIGameData::CloseWaitScreen( vgui::Panel * callbackPanel, const char * message )
 {
