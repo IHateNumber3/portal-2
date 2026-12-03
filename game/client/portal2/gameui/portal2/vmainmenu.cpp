@@ -681,6 +681,7 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 		CBaseModPanel::GetSingleton().OpenWindow( WT_FADEOUTTOECONUI, this, false );
 	}
 #if defined( PORTAL2_PUZZLEMAKER )
+#ifndef NO_STEAM
 	else if ( !V_stricmp( command, "CommunityPlay" ) )
 	{
 		m_szPreferredControlName = "BtnPlayCommunityMaps";
@@ -691,7 +692,8 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 		m_szPreferredControlName = "BtnPlaytestDemos";
 		CBaseModPanel::GetSingleton().OpenWindow( WT_PLAYTESTDEMOS, this, true );
 	}
-	else if ( !V_stricmp( command, "CreateChambers" ) )
+#endif
+		else if ( !V_stricmp( command, "CreateChambers" ) )
 	{
 		// Play a video
 		if ( cm_play_intro_video.GetBool() )
