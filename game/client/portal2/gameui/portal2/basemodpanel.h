@@ -20,7 +20,9 @@
 #include "ixboxsystem.h"
 #include "matchmaking/imatchframework.h"
 #include "utlmap.h"
+#if !defined( NO_STEAM )
 #include "ugc_workshop_manager.h"
+#endif
 
 #if defined( PORTAL2_PUZZLEMAKER )
 extern ConVar cm_current_community_map;
