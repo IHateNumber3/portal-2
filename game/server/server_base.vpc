@@ -49,7 +49,8 @@ $Configuration
 	$Compiler
 	{
 		$AdditionalIncludeDirectories	"$BASE;.\;$SRCDIR\game\shared;$SRCDIR\utils\common;$(IntDir)"
-		$PreprocessorDefinitions		"$BASE;GAME_DLL;VECTOR;VERSION_SAFE_STEAM_API_INTERFACES;PROTECTED_THINGS_ENABLE"
+		$PreprocessorDefinitions		"$BASE;GAME_DLL;VECTOR;PROTECTED_THINGS_ENABLE"
+		$PreprocessorDefinitions		"VERSION_SAFE_STEAM_API_INTERFACES" [!$NO_STEAM]
 		$PreprocessorDefinitions		"$BASE;sprintf=use_Q_snprintf_instead_of_sprintf;strncpy=use_Q_strncpy_instead;_snprintf=use_Q_snprintf_instead" [!$POSIX && !$PS3]
 		$Create/UsePrecompiledHeader	"Use Precompiled Header (/Yu)" [!$PS3]
 		$Create/UsePCHThroughFile		"cbase.h" [!$PS3]
@@ -652,7 +653,7 @@ $Project
 		$File	"$SRCDIR\game\shared\spritetrail.h"
 		$File	"$SRCDIR\public\vphysics\stats.h"
 		$File	"$SRCDIR\public\steam\steam_api.h"
-		$File	"$SRCDIR\game\shared\steamworks_gamestats.cpp"
+		$File	"$SRCDIR\game\shared\steamworks_gamestats.cpp" [!$NO_STEAM]
 		$File	"$SRCDIR\public\stringregistry.h"
 		$File	"$SRCDIR\game\shared\studio_shared.cpp"
 		$File	"subs.cpp"
