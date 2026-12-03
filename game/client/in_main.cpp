@@ -1217,7 +1217,9 @@ void CInput::ControllerMove( int nSlot, float frametime, CUserCmd *cmd )
 
 	JoyStickMove( frametime, cmd);
 
+#ifndef NO_STEAM
 	SteamControllerMove( nSlot, frametime, cmd );
+#endif
 
 	if ( IsPC() && nSlot == in_forceuser.GetInt() )
 	{
