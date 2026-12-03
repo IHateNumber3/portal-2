@@ -375,9 +375,6 @@ void CLeaderboardMapItem::OnKeyCodePressed( vgui::KeyCode code )
 	case KEY_XBUTTON_UP:
 	case KEY_XSTICK1_UP:
 	case KEY_XSTICK2_UP:
-	case STEAMCONTROLLER_DPAD_UP:
-	case STEAMCONTROLLER_LEFT_PAD_UP:
-	case STEAMCONTROLLER_RIGHT_PAD_UP:
 		// always clear the current selected stat
 		m_pLeaderboard->ClearAvatarSelection();
 		// if the top one, go to the chapter selection gizmo
@@ -392,9 +389,6 @@ void CLeaderboardMapItem::OnKeyCodePressed( vgui::KeyCode code )
 	case KEY_XBUTTON_DOWN:
 	case KEY_XSTICK1_DOWN:
 	case KEY_XSTICK2_DOWN:
-	case STEAMCONTROLLER_DPAD_DOWN:
-	case STEAMCONTROLLER_LEFT_PAD_DOWN:
-	case STEAMCONTROLLER_RIGHT_PAD_DOWN:
 		// always clear the current selected stat
 		m_pLeaderboard->ClearAvatarSelection();
 		// if not the bottom map, act normally
@@ -407,9 +401,6 @@ void CLeaderboardMapItem::OnKeyCodePressed( vgui::KeyCode code )
 	case KEY_XBUTTON_RIGHT:
 	case KEY_XSTICK1_RIGHT:
 	case KEY_XSTICK2_RIGHT:
-	case STEAMCONTROLLER_DPAD_RIGHT:
-	case STEAMCONTROLLER_LEFT_PAD_RIGHT:
-	case STEAMCONTROLLER_RIGHT_PAD_RIGHT:
 		if ( m_pLeaderboard && IsPC() )
 		{
 			m_pLeaderboard->SelectPanel( SELECT_LEADERBOARD );
@@ -422,7 +413,6 @@ void CLeaderboardMapItem::OnKeyCodePressed( vgui::KeyCode code )
 
 	case KEY_ENTER:
 	case KEY_XBUTTON_A:
-	case STEAMCONTROLLER_A:
 		if ( m_pLeaderboard )
 		{
 			m_pLeaderboard->OnKeyCodePressed( code );
@@ -839,7 +829,6 @@ void CPortalLeaderboardPanel::OnKeyCodePressed( KeyCode code )
 	switch ( GetBaseButtonCode( code ) )
 	{
 	case KEY_XBUTTON_B:
-	case STEAMCONTROLLER_B:
 		// sp/coop and pc/console all use B as main menu on EOL
 		if ( m_leaderboardState == STATE_END_OF_LEVEL || m_leaderboardState == STATE_START_OF_LEVEL )
 		{
@@ -864,8 +853,6 @@ void CPortalLeaderboardPanel::OnKeyCodePressed( KeyCode code )
 
 	case KEY_ENTER:
 	case KEY_XBUTTON_A:
-	case STEAMCONTROLLER_A:
-
 		// no matter what state, if an avatar is selected
 		// allow for viewing the ID
 		if ( m_currentSelection == SELECT_AVATAR )
@@ -957,9 +944,6 @@ void CPortalLeaderboardPanel::OnKeyCodePressed( KeyCode code )
 	case KEY_XBUTTON_UP:
 	case KEY_XSTICK1_UP:
 	case KEY_XSTICK2_UP:
-	case STEAMCONTROLLER_DPAD_UP:
-	case STEAMCONTROLLER_LEFT_PAD_UP:
-	case STEAMCONTROLLER_RIGHT_PAD_UP:
 #if defined( _X360 )
 		if ( m_pLeaderboardListButton->HasFocus() )
 		{
@@ -975,9 +959,6 @@ void CPortalLeaderboardPanel::OnKeyCodePressed( KeyCode code )
 	case KEY_XBUTTON_DOWN:
 	case KEY_XSTICK1_DOWN:
 	case KEY_XSTICK2_DOWN:
-	case STEAMCONTROLLER_DPAD_DOWN:
-	case STEAMCONTROLLER_LEFT_PAD_DOWN:
-	case STEAMCONTROLLER_RIGHT_PAD_DOWN:
 #if defined( _X360 )
 		if ( m_pLeaderboardListButton->HasFocus() )
 		{
@@ -1002,9 +983,6 @@ void CPortalLeaderboardPanel::OnKeyCodePressed( KeyCode code )
 	case KEY_XBUTTON_LEFT:
 	case KEY_XSTICK1_LEFT:
 	case KEY_XSTICK2_LEFT:
-	case STEAMCONTROLLER_DPAD_LEFT:
-	case STEAMCONTROLLER_LEFT_PAD_LEFT:
-	case STEAMCONTROLLER_RIGHT_PAD_LEFT:
 		if ( m_pChapterListButton->HasFocus() )
 		{
 			m_pMapList->SelectPanelItem(0);
@@ -1023,9 +1001,6 @@ void CPortalLeaderboardPanel::OnKeyCodePressed( KeyCode code )
 	case KEY_XBUTTON_RIGHT:
 	case KEY_XSTICK1_RIGHT:
 	case KEY_XSTICK2_RIGHT:
-	case STEAMCONTROLLER_DPAD_RIGHT:
-	case STEAMCONTROLLER_LEFT_PAD_RIGHT:
-	case STEAMCONTROLLER_RIGHT_PAD_RIGHT:
 		if ( m_pChapterListButton->HasFocus() )
 		{
 			m_pMapList->SelectPanelItem(0);
@@ -2685,7 +2660,6 @@ void CAvatarPanelItem::OnKeyCodePressed( vgui::KeyCode code )
 	switch( GetBaseButtonCode( code ) )
 	{
 	case KEY_XBUTTON_A:
-	case STEAMCONTROLLER_A:
 	case KEY_ENTER:
 		ActivateSelectedItem();
 		return;
@@ -2695,9 +2669,6 @@ void CAvatarPanelItem::OnKeyCodePressed( vgui::KeyCode code )
 	//case KEY_XBUTTON_B:
 	case KEY_XSTICK1_LEFT:
 	case KEY_XSTICK2_LEFT:
-	case STEAMCONTROLLER_DPAD_LEFT:
-	case STEAMCONTROLLER_LEFT_PAD_LEFT:
-	case STEAMCONTROLLER_RIGHT_PAD_LEFT:
 		if ( m_pLeaderboard )
 		{
 			m_pLeaderboard->SelectPanel( SELECT_MAP, true );
@@ -2710,9 +2681,6 @@ void CAvatarPanelItem::OnKeyCodePressed( vgui::KeyCode code )
 	case KEY_XBUTTON_UP:
 	case KEY_XSTICK1_UP:
 	case KEY_XSTICK2_UP:
-	case STEAMCONTROLLER_DPAD_UP:
-	case STEAMCONTROLLER_LEFT_PAD_UP:
-	case STEAMCONTROLLER_RIGHT_PAD_UP:
 		if ( m_nAvatarIndex == 0 )
 		{
 			// select the leaderboard button
@@ -2728,9 +2696,6 @@ void CAvatarPanelItem::OnKeyCodePressed( vgui::KeyCode code )
 	case KEY_XBUTTON_DOWN:
 	case KEY_XSTICK1_DOWN:
 	case KEY_XSTICK2_DOWN:
-	case STEAMCONTROLLER_DPAD_DOWN:
-	case STEAMCONTROLLER_LEFT_PAD_DOWN:
-	case STEAMCONTROLLER_RIGHT_PAD_DOWN:
 		if ( m_nAvatarIndex == m_pListCtrlr->GetPanelItemCount() - 1 )
 		{
 			m_pListCtrlr->SelectPanelItem( 0 );
