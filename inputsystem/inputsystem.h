@@ -80,15 +80,11 @@ typedef char xKey_t;
 
 
 // WARNING! always check if interfaces are available before using
-#if !defined(NO_STEAM)
-#include "steam/steam_api.h"	
-#endif
-
+#ifndef NO_STEAM
 #include "steam/steam_api.h"
 #include "steamcontroller.h"
-
-//class CSteamAPIContext *m_pSteamApiContext;
 extern class CSteamAPIContext *steamapicontext;
+#endif
 
 //-----------------------------------------------------------------------------
 // Implementation of the input system
@@ -289,6 +285,7 @@ private:
 		bool m_bDirty;
 	};
 
+#ifndef NO_STEAM
 	// Steam Controller
 	struct steampad_t
 	{
@@ -317,12 +314,15 @@ private:
 	steampad_t m_Device[MAX_STEAM_CONTROLLERS];
 	uint32 m_unNumConnected;
 
+#endif
 	bool	m_bControllerModeActive;
+#ifndef NO_STEAM
 
 	CSteamAPIContext *steamapicontext;
 
 	int m_nControllerType[MAX_JOYSTICKS+MAX_STEAM_CONTROLLERS];
 
+#endif
 public:
 	// Initializes all Xbox controllers
 	void InitializeXDevices( void );
@@ -354,12 +354,7 @@ public:
 	// Dispatches all joystick button events through the game's window procs
 	void ProcessEvent( UINT uMsg, WPARAM wParam, LPARAM lParam );
 
-#ifdef NO_STEAM
-	// Standalone build: Steam Controller support is intentionally unavailable.
-	bool InitializeSteamControllers( void ) { m_bSteamController = false; return false; }
-	uint32 GetNumSteamControllersConnected() { return 0; }
-	void PollSteamControllers( void ) {}
-#else
+#ifndef NO_STEAM
 	// Initializes SteamControllers - Returns true if steam is running and finds controllers, otherwise false
 	bool InitializeSteamControllers( void );
 
@@ -368,9 +363,8 @@ public:
 
 	// Update and sample steam controllers
 	void PollSteamControllers( void );
-#endif
-
 	steampad_t *GetSteamPadDevice( uint32 nIndex ) { return &m_Device[nIndex]; }
+#endif
 
 	// Initializes joysticks
 	void InitializeJoysticks( void );
@@ -429,8 +423,10 @@ private:
 	// Converts xbox keys to button codes
 	ButtonCode_t XKeyToButtonCode( int nUserId, int nXKey ) const;
 
+#ifndef NO_STEAM
 	// Converts SteamController keys to button codes
 	ButtonCode_t SKeyToButtonCode( int nUserId, int nXKey ) const;
+#endif
 	
 	
 	// Computes the sample tick
@@ -439,6 +435,7 @@ private:
 	// Clears the input state, doesn't generate key-up messages
 	void ClearInputState( bool bPurgeState );
 
+#ifndef NO_STEAM
 	// Steam Controller
 	void ReadSteamController( int iIndex );
 	void HandleSteamControllerAxis( int iIndex, int nAxisValue, sKey_t negativeKey, sKey_t positiveKey, ESteamPadAxis axisID );
@@ -467,6 +464,7 @@ private:
 	
 	int GetControllerTypeForSlot( int nSlot ) { return m_nControllerType[nSlot]; }
 	
+#endif
 	// Called for mouse move events. Sets the current x and y and posts events for the mouse moving.
 	void UpdateMousePositionState( InputState_t &state, short x, short y );
 
@@ -540,10 +538,11 @@ private:
 	int m_nJoystickCount;
 	int m_nJoystickBaseline;
 	bool m_bXController;
+#ifndef NO_STEAM
 	bool m_bSteamController;
 	float m_flLastSteamControllerInput;
-
 	float m_pRadialMenuStickVal[STEAM_CONTROLLER_MAX_COUNT][2];
+#endif
 
 public:
 	JoystickInfo_t m_pJoystickInfo[ MAX_JOYSTICKS ];
@@ -588,7 +587,9 @@ private:
 	BCellPadNoDataHook_t m_pPS3CellNoPadDataHook;
 #endif
 
+#ifndef NO_STEAM
 	class CSteamAPIContext *m_pSteamApiContext;
+#endif
 };
 
 
