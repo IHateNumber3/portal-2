@@ -250,7 +250,9 @@ CUIGameData::CUIGameData() :
 	g_pMatchFramework->GetEventsSubscription()->Subscribe( this );
 
 	m_bXUIOpen = false;
+	#ifndef NO_STEAM
 	m_bSteamOverlayActive = false;
+	#endif
 
 	m_bWaitingForStorageDeviceHandle = false;
 	m_iStorageID = XBX_INVALID_STORAGE_ID;
@@ -707,9 +709,13 @@ bool CUIGameData::IsXUIOpen()
 	return m_bXUIOpen;
 }
 
-bool CUIGameData::IsSteamOverlayActive()
+bool CUIGameData::IsOverlayActive()
 {
+#ifndef NO_STEAM
 	return m_bSteamOverlayActive;
+#else
+	return false;
+#endif
 }
 
 bool CUIGameData::OpenWaitScreen( const char * messageText, float minDisplayTime, KeyValues *pSettings )
