@@ -253,6 +253,7 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 		CBaseModPanel::GetSingleton().OpenWindow( WT_STEAMGROUPSERVERS, this, true, pSettings );
 	}
 #endif
+#ifndef NO_STEAM
 		else if ( char const *szLeaderboards = StringAfterPrefix( command, "Leaderboards_" ) )
 	{
 		if ( CheckAndDisplayErrorIfNotLoggedIn() ||
@@ -272,6 +273,7 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 
 		CBaseModPanel::GetSingleton().OpenWindow( WT_LEADERBOARD, this, true, pSettings );
 	}
+#endif
 	else if( !Q_strcmp( command, "VersusSoftLock" ) )
 	{
 		OnCommand( "FlmVersusFlyout" );
