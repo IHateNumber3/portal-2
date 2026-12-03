@@ -18,7 +18,9 @@
 #include "ehandle.h"
 #include "inputsystem/analogcode.h"
 #include "shareddefs.h"
+#ifndef NO_STEAM
 #include "steam/isteamcontroller.h"
+#endif
 #include "cbase.h"
 
 typedef unsigned long CRC32_t;
@@ -160,7 +162,9 @@ protected:
 	void			ControllerMove( int nSlot, float frametime, CUserCmd *cmd );	
 	float			ScaleAxisValue( const float axisValue, const float axisThreshold );
 	virtual void	JoyStickMove( float frametime, CUserCmd *cmd );
+#ifndef NO_STEAM
 	virtual void	SteamControllerMove( int nSlot, float frametime, CUserCmd *cmd );
+#endif
 
 	virtual void	SetControllerModeActive( bool bActive ) { m_bControllerMode = bActive; }
 	virtual bool	ControllerModeActive( void );
@@ -190,6 +194,7 @@ protected:
 	bool		m_fTrackIRAvailable;
 	// TrackIR
 
+#ifndef NO_STEAM
 	// SteamController
 	Vector2D	ScaleSteamControllerLook( int nSlot, Vector2D vecPosition );
 	void		PerformSteamControllerCameraHaptics( int nSlot, ESteamControllerPad ePad, float flDistance );
@@ -198,6 +203,7 @@ protected:
 	void		ApplySteamControllerCameraMove( int nSlot, QAngle& viewangles, CUserCmd *cmd, Vector2D vecPosition );
 
 	void		SteamControllerDebug( void );
+#endif
 
 protected:
 	typedef struct
