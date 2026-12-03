@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -133,6 +133,7 @@ public:
 	virtual float	GetBlurFade( void ) = 0;
 };	
 
+extern IClientMode *g_pClientMode;
 extern IClientMode *GetClientMode();
 extern IClientMode *GetFullscreenClientMode();
 
