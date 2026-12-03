@@ -49,7 +49,9 @@
 #include "vdownloads.h"
 #include "vendingsplitscreen.h"
 #include "vfoundgames.h"
+#ifndef NO_STEAM
 #include "vfoundgroupgames.h"
+#endif
 #include "vfoundpublicgames.h"
 #include "vgamelobby.h"
 #include "vgameoptions.h"
