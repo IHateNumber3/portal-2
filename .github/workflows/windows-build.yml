@@ -85,6 +85,40 @@ jobs:
             Write-Warning "VPC returned $vpcExitCode, but all four Portal 2 project files exist. Continuing with direct MSBuild."
           }
 
+      - name: Ensure Visual Studio 2017 toolset
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          if (!(Test-Path $vswhere)) {
+            throw "vswhere.exe was not found; cannot locate the Visual Studio installation."
+          }
+
+          $vsPath = & $vswhere -latest -products * -property installationPath
+          if ([string]::IsNullOrWhiteSpace($vsPath)) {
+            throw "No Visual Studio installation was found."
+          }
+
+          $v141Path = Join-Path $vsPath "VC\Tools\MSVC\14.16.27023"
+          if (!(Test-Path $v141Path)) {
+            $installer = Join-Path $env:ProgramFiles(x86) "Microsoft Visual Studio\Installer\vs_installer.exe"
+            if (!(Test-Path $installer)) {
+              throw "Visual Studio Installer was not found; cannot add the VS2017 v141 toolset."
+            }
+
+            Write-Host "Installing the VS2017 v141 x86/x64 compiler component..."
+            & $installer modify --installPath $vsPath --add Microsoft.VisualStudio.Component.VC.v141.x86.x64 --quiet --wait --norestart
+            if ($LASTEXITCODE -ne 0) {
+              throw "Installing the v141 toolset failed with exit code $LASTEXITCODE"
+            }
+          }
+
+          $toolsets = Get-ChildItem (Join-Path $vsPath "VC\Tools\MSVC") -Directory -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -like "14.16*" }
+          if (!$toolsets) {
+            throw "The v141 toolset (14.16.x) is still unavailable after installation."
+          }
+          Write-Host "Using VS2017 compiler toolset: $($toolsets[0].FullName)"
+
       - name: Compile Portal 2 projects
         shell: pwsh
         run: |
@@ -102,7 +136,7 @@ jobs:
             }
 
             Write-Host "::group::Building $project"
-            & msbuild $project /m /t:Build "/p:Configuration=$configuration" /p:Platform=Win32 /p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0 /p:BuildProjectReferences=true /p:PreBuildEventUseInBuild=false /p:PostBuildEventUseInBuild=false /v:minimal /fl "/flp:logfile=windows-build.log;verbosity=normal"
+            & msbuild $project /m /t:Build "/p:Configuration=$configuration" /p:Platform=Win32 /p:PlatformToolset=v141 /p:WindowsTargetPlatformVersion=10.0 /p:BuildProjectReferences=true /p:PreBuildEventUseInBuild=false /p:PostBuildEventUseInBuild=false /v:minimal /fl "/flp:logfile=windows-build.log;verbosity=normal"
             $buildExitCode = $LASTEXITCODE
             Write-Host "::endgroup::"
 
