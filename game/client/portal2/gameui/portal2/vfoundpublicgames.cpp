@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -407,7 +407,7 @@ void FoundPublicGames::OnCommand( const char *command )
 		// install the add-on support package
 #ifdef IS_WINDOWS_PC
 		// App ID for the legacy addon data is 564
-		ShellExecute ( 0, "open", "steam://install/564", NULL, 0, SW_SHOW );
+		Msg( "External support-package installation is not configured in this build.\n" );
 #endif		
 	}
 	else
