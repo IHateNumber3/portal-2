@@ -198,7 +198,7 @@ public:
 #if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	void UpdateWaitPanel( UGCHandle_t hFileHandle, float flCustomProgress = -1.f );
 #endif // PORTAL2_PUZZLEMAKER && !NO_STEAM
-bool CloseWaitScreen( vgui::Panel * callbackPanel, const char * messageName );
+	bool CloseWaitScreen( vgui::Panel * callbackPanel, const char * messageName );
 
 	void NeedConnectionProblemWaitScreen( void );
 	void ShowPasswordUI( char const *pchCurrentPW );
