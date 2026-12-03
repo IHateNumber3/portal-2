@@ -14,7 +14,8 @@ $Configuration
 {
 	$Compiler 
 	{
-		$PreprocessorDefinitions		"$BASE;NO_STRING_T;VERSION_SAFE_STEAM_API_INTERFACES;PROTECTED_THINGS_ENABLE" 
+		$PreprocessorDefinitions		"$BASE;NO_STRING_T;PROTECTED_THINGS_ENABLE"
+		$PreprocessorDefinitions		"VERSION_SAFE_STEAM_API_INTERFACES" [!$NO_STEAM] 
 	}
 	$Linker [!$PS3]
 	{
@@ -45,7 +46,7 @@ $Project "inputsystem"
 		$File	"key_translation.cpp"
 		$File	"key_translation.h"
 		$File	"xcontroller.cpp"		[!$POSIX]
-		$File	"steamcontroller.cpp"
+		$File	"steamcontroller.cpp" [!$NO_STEAM]
 	}
 
 	$Folder	"Public Headers"
