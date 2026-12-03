@@ -28,7 +28,9 @@
 #elif defined(_PS3)
 #include "ps3/saverestore_ps3_api_ui.h"
 #endif
+#ifndef NO_STEAM
 #include "steamoverlay/isteamoverlaymgr.h"
+#endif
 
 // BaseModUI High-level windows
 #include "vtransitionscreen.h"
@@ -38,7 +40,9 @@
 #include "vattractscreen.h"
 #include "vaudio.h"
 #include "vaudiovideo.h"
+#ifndef NO_STEAM
 #include "vcloud.h"
+#endif
 #include "vcontrolleroptions.h"
 #include "vcontrolleroptionsbuttons.h"
 #include "vcontrolleroptionssticks.h"
@@ -65,14 +69,20 @@
 #include "vmultiplayer.h"
 #include "voptions.h"
 #include "vxboxlive.h"
+#ifndef NO_STEAM
 #include "voptionscloud.h"
+#endif
 #include "vsignindialog.h"
+#ifndef NO_STEAM
 #include "vsteamlinkdialog.h"
+#endif
 #include "vstartcoopgame.h"
 #include "vfooterpanel.h"
 #include "vpasswordentry.h"
 #include "vvideo.h"
+#ifndef NO_STEAM
 #include "vsteamcloudconfirmation.h"
+#endif
 #include "vcustomcampaigns.h"
 #include "vdownloadcampaign.h"
 #include "vleaderboard.h"
@@ -97,7 +107,9 @@
 #include "vchallengemodedialog.h"
 #include "vsaveloadgamedialog.h"
 #include "vmovieplayer.h"
+#ifndef NO_STEAM
 #include "steamcloudsync.h"
+#endif
 #include "transitionpanel.h"
 #include "vautosavenotice.h"
 #include "vfadeoutstartgame.h"
@@ -616,11 +628,13 @@ CBaseModFrame* CBaseModPanel::OpenWindow( const WINDOW_TYPE & wt, CBaseModFrame 
 			m_Frames[wt] = new AudioVideo(this, "AudioVideo");
 			break;
 
+#ifndef NO_STEAM
 		case WT_CLOUD:
 #if defined( _GAMECONSOLE )
 			// not for xbox
 			Assert( 0 );
 			break;
+#endif
 #else
 			m_Frames[wt] = new Cloud(this, "Cloud");
 #endif
@@ -725,14 +739,17 @@ CBaseModFrame* CBaseModPanel::OpenWindow( const WINDOW_TYPE & wt, CBaseModFrame 
 			m_Frames[wt] = new XboxLiveOptions( this, "XboxLIVE" );
 			break;
 
+#ifndef NO_STEAM
 		case WT_OPTIONSCLOUD:
 			m_Frames[wt] = new OptionsCloud( this, "OptionsCloud" );
 			break;
+#endif
 
 		case WT_SIGNINDIALOG:
 			m_Frames[wt] = new SignInDialog(this, "SignInDialog");
 			break;
 
+#ifndef NO_STEAM
 		case WT_STEAMLINKDIALOG:
 #if defined( _PS3 )
 			m_Frames[wt] = new SteamLinkDialog(this, "steamlinkdialog");
@@ -740,6 +757,7 @@ CBaseModFrame* CBaseModPanel::OpenWindow( const WINDOW_TYPE & wt, CBaseModFrame 
 			Assert( 0 );
 #endif
 			break;
+#endif
 
 		case WT_GENERICWAITSCREEN:
 			m_Frames[ wt ] = new GenericWaitScreen( this, "GenericWaitScreen" );
@@ -786,19 +804,23 @@ CBaseModFrame* CBaseModPanel::OpenWindow( const WINDOW_TYPE & wt, CBaseModFrame 
 			m_Frames[wt] = new Video(this, "Video");
 			break;
 
+#ifndef NO_STEAM
 		case WT_STEAMCLOUDCONFIRM:
 #if defined( _GAMECONSOLE )
 			// not for xbox
 			Assert( 0 );
 			break;
+#endif
 #else
 			m_Frames[wt] = new SteamCloudConfirmation(this, "SteamCloudConfirmation");
 #endif
 			break;
 
+#ifndef NO_STEAM
 		case WT_STEAMGROUPSERVERS:
 			m_Frames[ wt ] = new FoundGroupGames( this, "FoundGames" );
 			break;
+#endif
 
 		case WT_CUSTOMCAMPAIGNS:
 #if defined( _GAMECONSOLE )
@@ -1399,7 +1421,8 @@ bool CBaseModPanel::ActivateBackgroundEffects()
 	}
 
 	// Activate cloud syncing
-	if ( g_pGameSteamCloudSync )
+	#ifndef NO_STEAM
+if ( g_pGameSteamCloudSync )
 		g_pGameSteamCloudSync->Sync();
 
 	// either the movie isn't there or it finished loading into memory
@@ -1408,6 +1431,7 @@ bool CBaseModPanel::ActivateBackgroundEffects()
 	{
 		m_flOverlayFadeOutTime = Plat_FloatTime() + TRANSITION_FROM_OVERLAY_DELAY_TIME;
 	}
+#endif
 
 	return bHasMovie;
 }
@@ -1495,7 +1519,8 @@ void CBaseModPanel::OnGameUIHidden()
 	g_pXboxInstaller->Stop();
 #endif
 
-	if ( g_pGameSteamCloudSync )
+	#ifndef NO_STEAM
+if ( g_pGameSteamCloudSync )
 		g_pGameSteamCloudSync->AbortAll();
 
 // 	// We want to check here if we have any pending message boxes and
@@ -1510,6 +1535,7 @@ void CBaseModPanel::OnGameUIHidden()
 // 			return;
 // 		}
 // 	}
+#endif
 
 	SetVisible( false );
 	
@@ -1888,7 +1914,8 @@ CEG_NOINLINE void CBaseModPanel::OnLevelLoadingStarted( char const *levelName, b
 	g_pXboxInstaller->Stop();
 #endif
 
-	if ( g_pGameSteamCloudSync )
+	#ifndef NO_STEAM
+if ( g_pGameSteamCloudSync )
 		g_pGameSteamCloudSync->AbortAll();
 
 	SpewInstallStatus();
@@ -1902,6 +1929,7 @@ CEG_NOINLINE void CBaseModPanel::OnLevelLoadingStarted( char const *levelName, b
 		// notify other systems who may have hooked absolute paths
 		engine->SearchPathsChangedAfterInstall();
 	}
+#endif
 #endif
 
 	CloseAllWindows();
@@ -2036,7 +2064,8 @@ CEG_NOINLINE void CBaseModPanel::OnLevelLoadingStarted( char const *levelName, b
 
 	m_LevelLoading = true;
 
-	if ( g_pISteamOverlayMgr )
+	#ifndef NO_STEAM
+if ( g_pISteamOverlayMgr )
 		g_pISteamOverlayMgr->SetEnhancedOverlayInput( true );
 
 #if defined( _PS3 ) && !defined( NO_STEAM )
@@ -2060,6 +2089,7 @@ CEG_NOINLINE void CBaseModPanel::OnLevelLoadingStarted( char const *levelName, b
 			confirmation->SetUsageData(data);
 		}
 	}
+#endif
 #endif
 }
 
@@ -2148,7 +2178,8 @@ CEG_NOINLINE void CBaseModPanel::OnLevelLoadingFinished( KeyValues *kvEvent )
 		}		
 	}
 
-	if ( g_pISteamOverlayMgr )
+	#ifndef NO_STEAM
+if ( g_pISteamOverlayMgr )
 		g_pISteamOverlayMgr->SetEnhancedOverlayInput( false );
 }
 
@@ -2170,6 +2201,7 @@ public:
 protected:
 	AsyncOperationState_t m_eState;
 }
+#endif
 g_MatchSessionCreationAsyncOperation;
 
 class CMatchSessionJoinRemoteHostCallbackInterface : public IWaitscreenCallbackInterface
@@ -2873,9 +2905,9 @@ void CBaseModPanel::PrecacheCommonImages()
 	m_CommonImages.AddToTail( GetImageId( IsPS3() ? "vgui/controller_layout_sticks_ps3" : "vgui/controller_layout_sticks" ) );
 	if ( IsPC() )
 	{
-		m_CommonImages.AddToTail( GetImageId( "vgui/controller_stick_callouts_steamcontroller" ) );
-		m_CommonImages.AddToTail( GetImageId( "vgui/controller_layout_sticks_steamcontroller" ) );
-		m_CommonImages.AddToTail( GetImageId( "vgui/controller_layout_buttons_steamcontroller" ) );		
+		
+		
+				
 	}
 	m_CommonImages.AddToTail( GetImageId( "vgui/controller_layout_sticks_look" ) );
 	m_CommonImages.AddToTail( GetImageId( "vgui/controller_layout_sticks_move" ) );
@@ -2883,7 +2915,7 @@ void CBaseModPanel::PrecacheCommonImages()
 	m_CommonImages.AddToTail( GetImageId( "vgui/loadbar_dots" ) );
 
 #if defined( _PS3 )
-	m_CommonImages.AddToTail( GetImageId( "vgui/steam_avatar_border_ingame" ) );
+	
 #endif
 }
 
@@ -3397,7 +3429,8 @@ void CBaseModPanel::PaintBackground()
 	}
 
 	// Draw cloud syncing progress
-	if ( g_pGameSteamCloudSync )
+	#ifndef NO_STEAM
+if ( g_pGameSteamCloudSync )
 	{
 		GameSteamCloudSyncInfo_t gscsi;
 		static GameSteamCloudSyncInfo_t s_LastTimeInfo;
@@ -3452,6 +3485,7 @@ void CBaseModPanel::PaintBackground()
 			}
 		}
 	}
+#endif
 
 #if defined( _X360 )
 	if ( !m_LevelLoading && !GameUI().IsInLevel() && xbox_install_status.GetBool() )
