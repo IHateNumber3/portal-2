@@ -408,7 +408,6 @@ $Project "Client (Portal 2)"
 								"portal2\gameui\portal2\vchallengemodedialog.h" \
 								"portal2\gameui\portal2\voptions.h" \
 								"portal2\gameui\portal2\vpasswordentry.h" \
-								"portal2\gameui\portal2\vpvplobby.h" \
 								"portal2\gameui\portal2\vquickjoin.h" \
 								"portal2\gameui\portal2\vquickjoingroups.h" \
 								"portal2\gameui\portal2\vsignindialog.h" \
@@ -512,7 +511,6 @@ $Project "Client (Portal 2)"
 							"portal2\gameui\portal2\vchallengemodedialog.cpp" \
 							"portal2\gameui\portal2\voptions.cpp" \
 							"portal2\gameui\portal2\vpasswordentry.cpp" \
-							"portal2\gameui\portal2\vpvplobby.cpp" \
 							"portal2\gameui\portal2\vquickjoin.cpp" \
 							"portal2\gameui\portal2\vquickjoingroups.cpp" \
 							"portal2\gameui\portal2\vsignindialog.cpp" \
