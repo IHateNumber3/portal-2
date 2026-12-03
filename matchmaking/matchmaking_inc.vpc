@@ -3,7 +3,8 @@ $Configuration
 {
 	$Compiler
 	{
-		$AdditionalIncludeDirectories	"$BASE,$SRCDIR\gcsdk\steamextra,..\common"
+		$AdditionalIncludeDirectories	"$BASE,..\common"
+		$AdditionalIncludeDirectories	"$SRCDIR\gcsdk\steamextra" [!$NO_STEAM]
 		$AdditionalIncludeDirectories	"$BASE,..\common\xlast_$GAMENAME"				[!$DEMO]
 		$AdditionalIncludeDirectories	"$BASE,..\common\xlast_$GAMENAME_demo"			[$DEMO]
 		$PreprocessorDefinitions		"$BASE;NO_STRING_T;VECTOR;PROTECTED_THINGS_ENABLE;NO_STEAM_GAMECOORDINATOR"
