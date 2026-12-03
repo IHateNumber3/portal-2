@@ -190,7 +190,7 @@ public:
 	float GetLookSensitivity();
 
 	bool IsXUIOpen();
-	bool IsSteamOverlayActive();
+	bool IsOverlayActive();
 
 	bool OpenWaitScreen( const char * messageText, float minDisplayTime = 3.0f, KeyValues *pSettings = NULL );
 	void UpdateWaitPanel( const char * messageText, float minDisplayTime = 3.0f );
@@ -286,7 +286,10 @@ protected:
 	CUtlMap< XUID, CUtlString > m_mapUserXuidToName;
 
 	//XUI info
-	bool m_bXUIOpen, m_bSteamOverlayActive;
+	bool m_bXUIOpen;
+#ifndef NO_STEAM
+	bool m_bSteamOverlayActive;
+#endif
 	char m_chNotificationMode[128];
 
 	bool			m_bPendingMapVoteRequest;
