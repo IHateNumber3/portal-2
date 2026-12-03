@@ -43,7 +43,8 @@ $Configuration
 	$Compiler
 	{
 		$AdditionalIncludeDirectories	".\;$BASE;$SRCDIR\game\shared;$SRCDIR\game\shared\items;.\game_controls;$SRCDIR;$SRCDIR\game\shared\econ"
-		$PreprocessorDefinitions		"$BASE;NO_STRING_T;GC_DLL;GC;VECTOR;VERSION_SAFE_STEAM_API_INTERFACES;PROTECTED_THINGS_ENABLE;fopen=dont_use_fopen;strncpy=use_Q_strncpy_instead;_snprintf=use_Q_snprintf_instead" 
+		$PreprocessorDefinitions		"$BASE;NO_STRING_T;GC_DLL;GC;VECTOR;PROTECTED_THINGS_ENABLE;fopen=dont_use_fopen;strncpy=use_Q_strncpy_instead;_snprintf=use_Q_snprintf_instead"
+		$PreprocessorDefinitions		"VERSION_SAFE_STEAM_API_INTERFACES" [!$NO_STEAM] 
 		$Create/UsePrecompiledHeader	"Use Precompiled Header (/Yu)"
 		$Create/UsePCHThroughFile		"cbase.h"
 		$PrecompiledHeaderFile			"$(IntDir)/gc.pch"
@@ -83,7 +84,7 @@ $Configuration
 
 $Project
 {
-	$Folder	"Source Files"
+	$Folder	"Source Files" [!$NO_STEAM]
 	{
 		$File	"$SRCDIR\game\gc\base_scheduledmessages.cpp"
 		$File	"$SRCDIR\game\gc\gcgamebase.cpp"
@@ -126,7 +127,7 @@ $Project
 		$File	"$SRCDIR\game\gc\replay_jobs.cpp"
 	}
 
-	$Folder	"Header Files"
+	$Folder	"Header Files" [!$NO_STEAM]
 	{
 		$File	"$SRCDIR\game\gc\base_scheduledmessages.h"
 		$File	"$SRCDIR\game\gc\cbase.h"
@@ -143,16 +144,16 @@ $Project
 		$File	"$SRCDIR\game\gc\lobbymanager.h"
 	}
 
-	$Folder	"Public Header Files"
+	$Folder	"Public Header Files" [!$NO_STEAM]
 	{
 	}
 
-	$Folder	"Game Shared Header Files"
+	$Folder	"Game Shared Header Files" [!$NO_STEAM]
 	{
 		$File	"$SRCDIR\common\language.h"
 	}
 
-	$Folder	"Link Libraries" [$WIN32]
+	$Folder	"Link Libraries" [!$NO_STEAM] [$WIN32]
 	{
 		$File	"$SRCDIR\lib\public\mathlib.lib"
 		$File	"$SRCDIR\lib\public\tier2.lib"
