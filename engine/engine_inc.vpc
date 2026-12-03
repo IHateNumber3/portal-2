@@ -87,7 +87,7 @@ $Project $EPROJ
 		$File	"$ESRCDIR\movieplayer_matchframework.cpp" [$X360 || $PS3]
 		$File	"$ESRCDIR\cl_rcon.cpp"
 		$File	"$ESRCDIR\rpt_engine.cpp"
-		$File	"$ESRCDIR\cl_steamauth.cpp" [!$DEDICATED && !$NO_STEAM] [!$NO_STEAM]
+		$File	"$ESRCDIR\cl_steamauth.cpp" [!$DEDICATED && !$NO_STEAM]
 		$File	"$ESRCDIR\clientframe.cpp"
 		$File	"$ESRCDIR\decal_clip.cpp"
 		$File	"$ESRCDIR\demofile.cpp"
@@ -396,7 +396,7 @@ $Project $EPROJ
 		$File	"$ESRCDIR\ps3\ps3_saveutil_v2_interface.cpp" [$PS3]
 		$File	"$ESRCDIR\ps3\ps3_saveutil_v2_load.cpp" [$PS3]
 		$File	"$ESRCDIR\ps3\ps3_saveutil_v2_save.cpp" [$PS3]
-		$File	"$ESRCDIR\ps3\ps3_saveutil_v2_save_steam.cpp" [$PS3 && !$NO_STEAM] [!$NO_STEAM]
+		$File	"$ESRCDIR\ps3\ps3_saveutil_v2_save_steam.cpp" [$PS3 && !$NO_STEAM]
 		$File	"$ESRCDIR\ps3\ps3_saveutil_v2_thread.cpp" [$PS3]
 		$File	"$SRCDIR\public\scratchpad3d.cpp"
 		$File	"$ESRCDIR\servermsghandler.cpp"
