@@ -452,8 +452,7 @@ void CTouchControls::CreateAtlasTexture()
 	stbrp_rect *rects = (stbrp_rect*)malloc(textureList.Count()*sizeof(stbrp_rect));
 	memset(rects, 0, sizeof(stbrp_node)*textureList.Count());
 
-	if( touchTextureID )
-		vgui::surface()->DeleteTextureByID( touchTextureID );
+	// Reuse the procedural texture ID; this ISurface version has no delete API.
 
 	int rectCount = 0;
 
@@ -560,7 +559,7 @@ void CTouchControls::CreateAtlasTexture()
 	}
 
 	touchTextureID = vgui::surface()->CreateNewTextureID( true );
-	vgui::surface()->DrawSetTextureRGBA( touchTextureID, dest, atlasHeight, atlasHeight, 1, true );
+	vgui::surface()->DrawSetTextureRGBA( touchTextureID, dest, atlasHeight, atlasHeight );
 
 	free(nodes);
 	free(rects);
@@ -580,10 +579,10 @@ void CTouchControls::RemoveButtons()
 
 void CTouchControls::ListButtons()
 {
-	CUtlLinkedList<CTouchButton*>::iterator it;
-	for( it = btns.begin(); it != btns.end(); it++ )
+	
+	for( int i = btns.Head(); i != btns.InvalidIndex(); i = btns.Next(i) )
 	{
-		CTouchButton *b = *it;
+		CTouchButton *b = btns[i];
 	
 		Msg( "%s %s %s %f %f %f %f %d %d %d %d %d\n",
 			b->name, b->texturefile, b->command,
@@ -657,7 +656,7 @@ void CTouchControls::Paint()
 	if (!initialized)
 		return;
 
-	CUtlLinkedList<CTouchButton*>::iterator it;
+	
 
 	const rgba_t buttonEditClr = rgba_t( 61, 153, 0, 40 );
 
@@ -672,9 +671,9 @@ void CTouchControls::Paint()
 		for( y = 0.0f; y < 1.0f; y += GRID_Y )
 			vgui::surface()->DrawLine( 0, screen_h*y, screen_w, screen_h*y );
 
-		for( it = btns.begin(); it != btns.end(); it++ )
+		for( int i = btns.Head(); i != btns.InvalidIndex(); i = btns.Next(i) )
 		{
-			CTouchButton *btn = *it;
+			CTouchButton *btn = btns[i];
 
 			if( !(btn->flags & TOUCH_FL_NOEDIT) )
 			{
@@ -697,9 +696,9 @@ void CTouchControls::Paint()
 	int meshCount = 0;
 
 	// Draw non-atlas touch textures
-	for( it = btns.begin(); it != btns.end(); it++ )
+	for( int i = btns.Head(); i != btns.InvalidIndex(); i = btns.Next(i) )
 	{
-		CTouchButton *btn = *it;
+		CTouchButton *btn = btns[i];
 
 		if( btn->texture != NULL && !(btn->flags & TOUCH_FL_HIDE) )
 		{
@@ -749,9 +748,9 @@ void CTouchControls::Paint()
 	m_pMesh = pRenderContext->GetDynamicMesh( true, NULL, NULL, g_pMatSystemSurface->DrawGetTextureMaterial(touchTextureID) );
 	meshBuilder.Begin( m_pMesh, MATERIAL_QUADS, meshCount );
 
-	for( it = btns.begin(); it != btns.end(); it++ )
+	for( int i = btns.Head(); i != btns.InvalidIndex(); i = btns.Next(i) )
 	{
-		CTouchButton *btn = *it;
+		CTouchButton *btn = btns[i];
 
 		if( btn->texture != NULL && !(btn->flags & TOUCH_FL_HIDE) && !btn->texture->textureID )
 		{
@@ -904,19 +903,26 @@ void CTouchControls::SetFlags(const char *name, int flags)
 
 void CTouchControls::RemoveButton( const char *name )
 {
-	for( int i = 0; i < btns.Count(); i++ )
+	for( int i = btns.Head(); i != btns.InvalidIndex(); )
 	{
-		if( Q_strncmp( btns[i]->name, name, sizeof(btns[i]->name)) == 0 )
-			btns.Free(i);
+		if( Q_strncmp( btns[i]->name, name, sizeof(btns[i]->name) ) == 0 )
+		{
+			int next = btns.Next(i);
+			delete btns[i];
+			btns.Remove(i);
+			i = next;
+		}
+		else
+			i = btns.Next(i);
 	}
 }
 
 CTouchButton *CTouchControls::FindButton( const char *name )
 {
-	CUtlLinkedList<CTouchButton*>::iterator it;
-	for( it = btns.begin(); it != btns.end(); it++ )
+	
+	for( int i = btns.Head(); i != btns.InvalidIndex(); i = btns.Next(i) )
 	{
-		CTouchButton *button = *it;
+		CTouchButton *button = btns[i];
 
 		if( Q_strncmp( button->name, name, sizeof(button->name)) == 0 )
 			return button;
@@ -946,12 +952,11 @@ void CTouchControls::EditEvent(touch_event_t *ev)
 	const float x = ev->x;
 	const float y = ev->y;
 
-	//CUtlLinkedList<CTouchButton*>::iterator it;
+	//
 	
 	if( ev->type == IE_FingerDown )
 	{		
-		//for( it = btns.end(); it != btns.begin(); it-- ) unexpected, doesn't work
-		for( int i = btns.Count()-1; i >= 0; i-- )
+		for( int i = btns.Tail(); i != btns.InvalidIndex(); i = btns.Previous(i) )
 		{
 			CTouchButton *btn = btns[i];
 			if( x > btn->x1 && x < btn->x2 && y > btn->y1 && y < btn->y2 )
@@ -1017,10 +1022,10 @@ void CTouchControls::FingerMotion(touch_event_t *ev) // finger in my ass
 
 	float f, s;
 
-	CUtlLinkedList<CTouchButton*>::iterator it;
-	for( it = btns.begin(); it != btns.end(); it++ )
+	
+	for( int i = btns.Head(); i != btns.InvalidIndex(); i = btns.Next(i) )
 	{
-		CTouchButton *btn = *it;
+		CTouchButton *btn = btns[i];
 		if( btn->finger == ev->fingerid )
 		{
 			if( btn->type == touch_move )
@@ -1044,13 +1049,13 @@ void CTouchControls::FingerPress(touch_event_t *ev)
 	const float x = ev->x;
 	const float y = ev->y;
 
-	CUtlLinkedList<CTouchButton*>::iterator it;
+	
 
 	if( ev->type == IE_FingerDown )
 	{
-		for( it = btns.begin(); it != btns.end(); it++ )
+		for( int i = btns.Head(); i != btns.InvalidIndex(); i = btns.Next(i) )
 		{
-			CTouchButton *btn = *it;
+			CTouchButton *btn = btns[i];
 			if(  x > btn->x1 && x < btn->x2 && y > btn->y1 && y < btn->y2 )
 			{
 				if( btn->flags & TOUCH_FL_HIDE )
@@ -1082,9 +1087,9 @@ void CTouchControls::FingerPress(touch_event_t *ev)
 	}
 	else if( ev->type == IE_FingerUp )
 	{
-		for( it = btns.begin(); it != btns.end(); it++ )
+		for( int i = btns.Head(); i != btns.InvalidIndex(); i = btns.Next(i) )
 		{
-			CTouchButton *btn = *it;
+			CTouchButton *btn = btns[i];
 
 			if( btn->flags & TOUCH_FL_HIDE )
 				continue;
@@ -1141,7 +1146,7 @@ void CTouchControls::WriteConfig()
 	char oldconfigfile[128];
 	char configfile[128];
 
-	if( btns.IsEmpty() )
+	if( btns.Count() == 0 )
 		return;
 
 	if( CommandLine()->FindParm("-nowriteconfig") )
@@ -1199,10 +1204,10 @@ void CTouchControls::WriteConfig()
 		filesystem->FPrintf( f, "\n// touch buttons\n" );
 		filesystem->FPrintf( f, "touch_removeall\n" );
 
-		CUtlLinkedList<CTouchButton*>::iterator it;
-		for( it = btns.begin(); it != btns.end(); it++ )
+		
+		for( int i = btns.Head(); i != btns.InvalidIndex(); i = btns.Next(i) )
 		{
-			CTouchButton *b = *it;
+			CTouchButton *b = btns[i];
 		
 			if( b->flags & TOUCH_FL_CLIENT )
 				continue; //skip temporary buttons
