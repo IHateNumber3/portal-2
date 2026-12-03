@@ -122,24 +122,24 @@
 #include "utlmap.h"
 
 #if defined( PORTAL2_PUZZLEMAKER )
-#include "gc_clientsystem.h"
-#include "econ_gcmessages.h"
-#include "vcommunitymapdialog.h"
-#include "vratemapdialog.h"
-#include "vplaytestdemosdialog.h"
 #include "vplaytestuploadwait.h"
-#ifndef NO_STEAM
-#include "../gcsdk/steamextra/rtime.h"
-#endif
 #include "vpuzzlemakermenu.h"
 #include "vpuzzlemakermychambers.h"
 #include "vpuzzlemakerexitconfirmation.h"
 #include "vpuzzlemakersavedialog.h"
 #include "vpuzzlemakercompiledialog.h"
-#include "vpuzzlemakerpublishprogress.h"
 #include "puzzlemaker/puzzlemaker.h"
 #include "vquickplay.h"
+#ifndef NO_STEAM
+#include "gc_clientsystem.h"
+#include "econ_gcmessages.h"
+#include "vcommunitymapdialog.h"
+#include "vratemapdialog.h"
+#include "vplaytestdemosdialog.h"
+#include "../gcsdk/steamextra/rtime.h"
+#include "vpuzzlemakerpublishprogress.h"
 #include "c_community_coop.h"
+#endif
 #endif // PORTAL2_PUZZLEMAKER
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -719,13 +719,13 @@ CBaseModFrame* CBaseModPanel::OpenWindow( const WINDOW_TYPE & wt, CBaseModFrame 
 		case WT_MAINMENU:
 			m_Frames[wt] = new MainMenu(this, "MainMenu");
 			SetupBackgroundPresentation();
-#ifdef PORTAL2_PUZZLEMAKER
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 			SetForceUseAlternateTileSet( false );
 			if ( !( m_bMoveToCommunityMapQueue || m_bMoveToEditorMainMenu ) )
 			{
 				SetCommunityMapQueueMode( QUEUEMODE_INVALID );
 			}
-#endif // PORTAL2_PUZZLEMAKER
+#endif // PORTAL2_PUZZLEMAKER && !NO_STEAM
 			break;
 
 		case WT_ENDINGSPLITSCREEN:
@@ -949,6 +949,7 @@ CBaseModFrame* CBaseModPanel::OpenWindow( const WINDOW_TYPE & wt, CBaseModFrame 
 			break;
 
 #if defined( PORTAL2_PUZZLEMAKER )
+#ifndef NO_STEAM
 		case WT_COMMUNITYMAP:
 			m_Frames[ wt ] = new CommunityMapDialog( this, "CommunityMapDialog" );
 			break;
@@ -958,6 +959,7 @@ CBaseModFrame* CBaseModPanel::OpenWindow( const WINDOW_TYPE & wt, CBaseModFrame 
 		case WT_PLAYTESTDEMOS:
 			m_Frames[ wt ] = new CPlaytestDemosDialog( this, "PlaytestDemosDialog" );
 			break;
+#endif
 		case WT_PLAYTESTUPLOADWAIT:
 			m_Frames[ wt ] = new CPlaytestUploadWait( this, "PlaytestUploadWait" );
 			break;
@@ -977,9 +979,11 @@ CBaseModFrame* CBaseModPanel::OpenWindow( const WINDOW_TYPE & wt, CBaseModFrame 
 		case WT_PUZZLEMAKERCOMPILEDIALOG:
 			m_Frames[ wt ] = new CPuzzleMakerCompileDialog( this, "PuzzleMakerCompileDialog" );
 			break;
+#ifndef NO_STEAM
 		case WT_PUZZLEMAKERPUBLISHPROGRESS:
 			m_Frames[ wt ] = new CPuzzleMakerPublishProgress( this, "PuzzleMakerPublishProgress" );
 			break;
+#endif
 		case WT_QUICKPLAY:
 			m_Frames[ wt ] = new CQuickPlay( this, "QuickPlay" );
 			break;
