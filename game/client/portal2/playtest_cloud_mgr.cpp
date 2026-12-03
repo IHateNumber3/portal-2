@@ -9,10 +9,12 @@
 
 #include "cbase.h"
 #include "playtest_cloud_mgr.h"
+#ifndef NO_STEAM
 #include "ugc_utils.h"
+#endif
 //#include "tier1/KeyValues.h"
 
-#if !defined( _X360 ) && !defined( _PS3 )
+#if !defined( NO_STEAM ) && !defined( _X360 ) && !defined( _PS3 )
 #include "gc_clientsystem.h"
 #include "econ_gcmessages.h"
 #endif
