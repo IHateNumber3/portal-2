@@ -50,20 +50,13 @@ jobs:
           }
           msbuild -version
 
-      - name: Generate Portal 2 Visual Studio solution
+      - name: Generate Portal 2 Visual Studio projects
         shell: pwsh
         run: |
-          # Select Portal 2 and generate VS2013 projects.
-          & ".\\devtools\\bin\\vpc.exe" /portal2 /win32 /2013 /define:NO_CEG +gamedlls /mksln portal2.sln
+          # Generate Portal 2 projects. VPC 2014 may return 1 after generation
+          # because it cannot find Visual Studio file associations.
+          & ".\devtools\bin\vpc.exe" /portal2 /win32 /2013 /define:NO_CEG +gamedlls
           $vpcExitCode = $LASTEXITCODE
-
-          # This 2014 VPC build can successfully write the solution/projects
-          # and then return 1 because the hosted runner has no .vcxproj
-          # association registry key. Validate the generated files instead
-          # of treating that post-generation registry warning as fatal.
-          if (!(Test-Path ".\\portal2.sln")) {
-            throw "VPC did not create portal2.sln (exit code $vpcExitCode)"
-          }
 
           $requiredProjects = @(
             "client_portal2.vcxproj",
@@ -72,32 +65,50 @@ jobs:
             "matchmaking_ds_portal2.vcxproj"
           )
 
-          $missingProjects = @()
+          $projectPaths = @{}
           foreach ($project in $requiredProjects) {
-            $found = Get-ChildItem -Path . -Filter $project -Recurse -File -ErrorAction SilentlyContinue |
+            $found = Get-ChildItem -Path $PWD -Filter $project -Recurse -File -ErrorAction SilentlyContinue |
               Select-Object -First 1
             if (!$found) {
-              $missingProjects += $project
-            } else {
-              Write-Host "Found generated project: $($found.FullName)"
+              throw "VPC did not generate required project: $project (VPC exit code $vpcExitCode)"
             }
+            $projectPaths[$project] = $found.FullName
+            Write-Host "Found generated project: $($found.FullName)"
           }
 
-          if ($missingProjects.Count -gt 0) {
-            throw "VPC did not generate required Portal 2 projects: $($missingProjects -join ', ')"
-          }
+          "CLIENT_PROJECT=$($projectPaths['client_portal2.vcxproj'])" >> $env:GITHUB_ENV
+          "SERVER_PROJECT=$($projectPaths['server_portal2.vcxproj'])" >> $env:GITHUB_ENV
+          "MATCHMAKING_PROJECT=$($projectPaths['matchmaking_portal2.vcxproj'])" >> $env:GITHUB_ENV
+          "MATCHMAKING_DS_PROJECT=$($projectPaths['matchmaking_ds_portal2.vcxproj'])" >> $env:GITHUB_ENV
 
           if ($vpcExitCode -ne 0) {
-            Write-Warning "VPC returned $vpcExitCode after writing a valid solution and all four required projects. Continuing to MSBuild."
+            Write-Warning "VPC returned $vpcExitCode, but all four Portal 2 project files exist. Continuing with direct MSBuild."
           }
 
-      - name: Compile Portal 2 client and server projects
+      - name: Compile Portal 2 projects
         shell: pwsh
         run: |
           $configuration = "${{ inputs.configuration }}"
-          msbuild ".\\portal2.sln" /m /t:Build /p:Configuration=$configuration /p:Platform=Win32 /p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0 /p:BuildProjectReferences=true /v:minimal /fl "/flp:logfile=windows-build.log;verbosity=normal"
-          if ($LASTEXITCODE -ne 0) {
-            throw "MSBuild failed with exit code $LASTEXITCODE"
+          $projects = @(
+            $env:CLIENT_PROJECT,
+            $env:SERVER_PROJECT,
+            $env:MATCHMAKING_PROJECT,
+            $env:MATCHMAKING_DS_PROJECT
+          )
+
+          foreach ($project in $projects) {
+            if ([string]::IsNullOrWhiteSpace($project) -or !(Test-Path -LiteralPath $project)) {
+              throw "Generated project path is missing or invalid: $project"
+            }
+
+            Write-Host "::group::Building $project"
+            & msbuild $project /m /t:Build "/p:Configuration=$configuration" /p:Platform=Win32 /p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0 /p:BuildProjectReferences=true /v:minimal /fl "/flp:logfile=windows-build.log;verbosity=normal"
+            $buildExitCode = $LASTEXITCODE
+            Write-Host "::endgroup::"
+
+            if ($buildExitCode -ne 0) {
+              throw "MSBuild failed for $project with exit code $buildExitCode"
+            }
           }
 
       - name: Upload Windows binaries and build logs
