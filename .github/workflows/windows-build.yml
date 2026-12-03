@@ -53,15 +53,42 @@ jobs:
       - name: Generate Portal 2 Visual Studio solution
         shell: pwsh
         run: |
-          # Select the Portal 2 game configuration explicitly. The /2013
-          # switch selects the VS2013 project format; /define:VS2013 is not
-          # a VPC generator switch and was silently ignored by this VPC build.
+          # Select Portal 2 and generate VS2013 projects.
           & ".\\devtools\\bin\\vpc.exe" /portal2 /win32 /2013 /define:NO_CEG +gamedlls /mksln portal2.sln
-          if ($LASTEXITCODE -ne 0) {
-            throw "VPC failed with exit code $LASTEXITCODE"
-          }
+          $vpcExitCode = $LASTEXITCODE
+
+          # This 2014 VPC build can successfully write the solution/projects
+          # and then return 1 because the hosted runner has no .vcxproj
+          # association registry key. Validate the generated files instead
+          # of treating that post-generation registry warning as fatal.
           if (!(Test-Path ".\\portal2.sln")) {
-            throw "VPC produced no solution. Check that /portal2 selected the Portal 2 conditional projects and that +gamedlls resolved."
+            throw "VPC did not create portal2.sln (exit code $vpcExitCode)"
+          }
+
+          $requiredProjects = @(
+            "client_portal2.vcxproj",
+            "server_portal2.vcxproj",
+            "matchmaking_portal2.vcxproj",
+            "matchmaking_ds_portal2.vcxproj"
+          )
+
+          $missingProjects = @()
+          foreach ($project in $requiredProjects) {
+            $found = Get-ChildItem -Path . -Filter $project -Recurse -File -ErrorAction SilentlyContinue |
+              Select-Object -First 1
+            if (!$found) {
+              $missingProjects += $project
+            } else {
+              Write-Host "Found generated project: $($found.FullName)"
+            }
+          }
+
+          if ($missingProjects.Count -gt 0) {
+            throw "VPC did not generate required Portal 2 projects: $($missingProjects -join ', ')"
+          }
+
+          if ($vpcExitCode -ne 0) {
+            Write-Warning "VPC returned $vpcExitCode after writing a valid solution and all four required projects. Continuing to MSBuild."
           }
 
       - name: Compile Portal 2 client and server projects
