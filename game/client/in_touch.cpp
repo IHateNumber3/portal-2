@@ -58,7 +58,7 @@ void CInput::TouchScale( float &dx, float &dy )
 	dx *= touch_yaw.GetFloat();
 	dy *= touch_pitch.GetFloat();
 
-	float sensitivity = touch_sensitivity.GetFloat() * gHUD.GetFOVSensitivityAdjust() * ( touch_reverse.GetBool() ? -1.f : 1.f );
+	float sensitivity = touch_sensitivity.GetFloat() * GetHud().GetFOVSensitivityAdjust() * ( touch_reverse.GetBool() ? -1.f : 1.f );
 
 	if( touch_enable_accel.GetBool() )
 	{
