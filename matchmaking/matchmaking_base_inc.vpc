@@ -70,10 +70,10 @@ $Project
 	{
 		$File	"steam_apihook.cpp"
 		$File	"steam_apihook.h"
-		$File	"steam_datacenterjobs.h"
-		$File	"steam_datacenterjobs.cpp"
-		$File	"steam_lobbyapi.cpp"
-		$File	"steam_lobbyapi.h"
+		$File	"steam_datacenterjobs.h" [!$NO_STEAM]
+		$File	"steam_datacenterjobs.cpp" [!$NO_STEAM]
+		$File	"steam_lobbyapi.cpp" [!$NO_STEAM]
+		$File	"steam_lobbyapi.h" [!$NO_STEAM]
 	}
 
 	$Folder "Platform - Xbox 360"
