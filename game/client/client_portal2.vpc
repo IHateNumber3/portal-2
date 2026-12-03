@@ -15,7 +15,8 @@ $Configuration
 	$Compiler
 	{
 		$AdditionalIncludeDirectories	".\hl2;.\hl2\elements;$SRCDIR\game\shared\hl2;$SRCDIR\game\shared\episodic;..\..\public;;$SRCDIR\game\shared\multiplayer;$SRCDIR\game\shared\portal;;.\portal;.\portal2;$BASE;$SRCDIR\public\meshutils;$SRCDIR\game\client\portal2\gameui;$SRCDIR\game\shared\portal2"
-		$PreprocessorDefinitions		"$BASE;PORTAL2;PORTAL;GAMEUI_EMBEDDED;GAMEUI_EXPORTS;VERSION_SAFE_STEAM_API_INTERFACES"
+		$PreprocessorDefinitions		"$BASE;PORTAL2;PORTAL;GAMEUI_EMBEDDED;GAMEUI_EXPORTS"
+		$PreprocessorDefinitions		"VERSION_SAFE_STEAM_API_INTERFACES" [!$NO_STEAM]
 		$PreprocessorDefinitions		"$BASE;USE_CEG"								[ $WIN32 && !$NO_CEG ]		
 		$ForceIncludes					"tier0\platform.h"							[ $WIN32 ||  $POSIX  ]
 
@@ -365,7 +366,6 @@ $Project "Client (Portal 2)"
 								"portal2\gameui\portal2\basemodpanel.h" \
 								"portal2\gameui\portal2\basemodui.h" \
 								"portal2\gameui\portal2\gamemodes.h" \
-								"portal2\gameui\portal2\steamcloudsync.h" \
 								"portal2\gameui\portal2\uiavatarimage.h" \
 								"portal2\gameui\portal2\uigamedata.h" \
 								"portal2\gameui\portal2\vachievements.h" \
@@ -374,7 +374,6 @@ $Project "Client (Portal 2)"
 								"portal2\gameui\portal2\vattractscreen.h" \
 								"portal2\gameui\portal2\vaudio.h" \
 								"portal2\gameui\portal2\vaudiovideo.h" \
-								"portal2\gameui\portal2\vcloud.h" \
 								"portal2\gameui\portal2\vcontrolleroptions.h" \
 								"portal2\gameui\portal2\vcontrolleroptionsbuttons.h" \
 								"portal2\gameui\portal2\vcontrolleroptionssticks.h" \
@@ -411,7 +410,6 @@ $Project "Client (Portal 2)"
 								"portal2\gameui\portal2\vcoopmode.h" \
 								"portal2\gameui\portal2\vchallengemodedialog.h" \
 								"portal2\gameui\portal2\voptions.h" \
-								"portal2\gameui\portal2\voptionscloud.h" \
 								"portal2\gameui\portal2\vpasswordentry.h" \
 								"portal2\gameui\portal2\vpvplobby.h" \
 								"portal2\gameui\portal2\vquickjoin.h" \
@@ -421,8 +419,6 @@ $Project "Client (Portal 2)"
 								"portal2\gameui\portal2\vspinnercontrol.h" \
 								"portal2\gameui\portal2\vstartcoopgame.h" \
 								"portal2\gameui\portal2\vsingleplayer.h" \
-								"portal2\gameui\portal2\vsteamcloudconfirmation.h" \
-								"portal2\gameui\portal2\vsteamlinkdialog.h" \
 								"portal2\gameui\portal2\vtransitionscreen.h" \
 								"portal2\gameui\portal2\vvideo.h" \
 								"portal2\gameui\portal2\vvoteoptions.h" \
@@ -459,7 +455,6 @@ $Project "Client (Portal 2)"
 					{
 						$File	"portal2\gameui\portal2\vaddonassociation.cpp" \
 								"portal2\gameui\portal2\vaddons.cpp" \
-								"portal2\gameui\portal2\vcloud.cpp" \
 								"portal2\gameui\portal2\vcustomcampaigns.cpp" \
 								"portal2\gameui\portal2\vdownloadcampaign.cpp" \
 								"portal2\gameui\portal2\vdownloads.cpp" \
@@ -469,7 +464,6 @@ $Project "Client (Portal 2)"
 								"portal2\gameui\portal2\vquickplay.cpp" \
 								"portal2\gameui\portal2\vplaytestdemosdialog.cpp" \
 								"portal2\gameui\portal2\vratemapdialog.cpp" \
-								"portal2\gameui\portal2\vsteamcloudconfirmation.cpp"
 						{
 							$Configuration
 							{
@@ -481,7 +475,7 @@ $Project "Client (Portal 2)"
 						}
 					}
 					
-					$Folder "Steam Overlay" [$PS3]
+					$Folder "Steam Overlay" [$PS3 && !$NO_STEAM]
 					{
 						$File	"portal2\gameui\portal2\steamoverlay\isteamoverlaymgr.h" \
 								"portal2\gameui\portal2\steamoverlay\soui_steamoverlaymgr.cpp" \
@@ -492,7 +486,6 @@ $Project "Client (Portal 2)"
 					$File	"portal2\gameui\portal2\basemodframe.cpp" \
 							"portal2\gameui\portal2\basemodpanel.cpp" \
 							"portal2\gameui\portal2\gamemodes.cpp" \
-							"portal2\gameui\portal2\steamcloudsync.cpp" \
 							"portal2\gameui\portal2\uiavatarimage.cpp" \
 							"portal2\gameui\portal2\uigamedata.cpp" \
 							"portal2\gameui\portal2\uigamedata_invite.cpp" \
@@ -533,7 +526,6 @@ $Project "Client (Portal 2)"
 							"portal2\gameui\portal2\vcoopmode.cpp" \
 							"portal2\gameui\portal2\vchallengemodedialog.cpp" \
 							"portal2\gameui\portal2\voptions.cpp" \
-							"portal2\gameui\portal2\voptionscloud.cpp" \
 							"portal2\gameui\portal2\vpasswordentry.cpp" \
 							"portal2\gameui\portal2\vpvplobby.cpp" \
 							"portal2\gameui\portal2\vquickjoin.cpp" \
@@ -543,7 +535,6 @@ $Project "Client (Portal 2)"
 							"portal2\gameui\portal2\vspinnercontrol.cpp" \
 							"portal2\gameui\portal2\vstartcoopgame.cpp" \
 							"portal2\gameui\portal2\vsingleplayer.cpp" \
-							"portal2\gameui\portal2\vsteamlinkdialog.cpp" \
 							"portal2\gameui\portal2\vtransitionscreen.cpp" \
 							"portal2\gameui\portal2\vvideo.cpp" \
 							"portal2\gameui\portal2\vvoteoptions.cpp" \
