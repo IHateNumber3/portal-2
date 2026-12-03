@@ -1664,6 +1664,20 @@ bool CUIGameData::AllowSplitscreenMainMenu()
 
 CEG_NOINLINE void CUIGameData::InitiateOnlineCoopPlay( CBaseModFrame *pCaller, char const *szType, char const *szGameMode, char const *szMapName /*= NULL*/ )
 {
+#ifdef NO_STEAM
+	GenericConfirmation *confirmation = static_cast< GenericConfirmation * >(
+		CBaseModPanel::GetSingleton().OpenWindow( WT_GENERICCONFIRMATION, pCaller, false ) );
+	if ( confirmation )
+	{
+		GenericConfirmation::Data_t data;
+		data.pWindowTitle = "Online co-op unavailable";
+		data.pMessageText = "This standalone build will use its own server service when it is connected.";
+		data.bOkButtonEnabled = true;
+		confirmation->SetUsageData( data );
+	}
+	return;
+#endif
+
 	bool bShouldSetMapName = !V_stricmp( "coop_challenge", szGameMode ) || !V_stricmp( "coop_community", szGameMode );
 	if ( !Q_stricmp( szType, "quickmatch" ) )
 	{
