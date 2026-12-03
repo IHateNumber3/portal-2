@@ -16,7 +16,8 @@ $Configuration
 {
 	$Compiler
 	{
-		$AdditionalIncludeDirectories	".\hl2;.\hl2\elements;.\portal2;..\statemachine;$SRCDIR\game\shared\multiplayer;$SRCDIR\game\shared\portal;$SRCDIR\game\shared\portal2;$SRCDIR\gcsdk;$SRCDIR\gcsdk\steamextra;$BASE"
+		$AdditionalIncludeDirectories	".\hl2;.\hl2\elements;.\portal2;..\statemachine;$SRCDIR\game\shared\multiplayer;$SRCDIR\game\shared\portal;$SRCDIR\game\shared\portal2;$SRCDIR\gcsdk;$BASE"
+		$AdditionalIncludeDirectories	"$SRCDIR\gcsdk\steamextra" [!$NO_STEAM]
 		$PreprocessorDefinitions		"$BASE;GC_DLL;PORTAL2_GC_DLL;PORTAL2"
 		$PreprocessorDefinitions		"$BASE;PORTAL2_PUZZLEMAKER"					[ $WIN32 ||  $OSXALL ]
 		$ForceIncludes					"tier0\platform.h"							[ $WIN32 ||  $POSIX  ]
