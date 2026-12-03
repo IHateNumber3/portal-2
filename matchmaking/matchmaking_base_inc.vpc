@@ -13,7 +13,8 @@ $Configuration
 {
 	$Compiler
 	{
-		$AdditionalIncludeDirectories	"$BASE,..\common,$SRCDIR\gcsdk\steamextra,$SRCDIR\game\shared"
+		$AdditionalIncludeDirectories	"$BASE,..\common,$SRCDIR\game\shared"
+		$AdditionalIncludeDirectories	"$SRCDIR\gcsdk\steamextra" [!$NO_STEAM]
 		$PreprocessorDefinitions		"$BASE;NO_STRING_T;VECTOR;PROTECTED_THINGS_ENABLE;NO_STEAM_GAMECOORDINATOR"
 		$PreprocessorDefinitions		"VERSION_SAFE_STEAM_API_INTERFACES" [!$NO_STEAM]
 		$PreprocessorDefinitions		"$BASE;strncpy=use_Q_strncpy_instead;_snprintf=use_Q_snprintf_instead" [!$PS3]
