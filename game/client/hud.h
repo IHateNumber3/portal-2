@@ -229,6 +229,6 @@ void LoadHudTextures( CUtlDict< CHudTexture *, int >& list, char *szFilenameWith
 
 void GetHudSize( int& w, int &h );
 
-extern CHud gHUD;
+extern CHud gHUD[ MAX_SPLITSCREEN_PLAYERS ];
 
 #endif // HUD_H
