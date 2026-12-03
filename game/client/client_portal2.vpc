@@ -384,8 +384,6 @@ $Project "Client (Portal 2)"
 								"portal2\gameui\portal2\vendingsplitscreen.h" \
 								"portal2\gameui\portal2\vflyoutmenu.h" \
 								"portal2\gameui\portal2\vfooterpanel.h" \
-								"portal2\gameui\portal2\vfoundgames.h" \
-								"portal2\gameui\portal2\vfoundpublicgames.h" \
 								"portal2\gameui\portal2\vgamelobby.h" \
 								"portal2\gameui\portal2\vgamelobbychat.h" \
 								"portal2\gameui\portal2\vgameoptions.h" \
@@ -491,8 +489,6 @@ $Project "Client (Portal 2)"
 							"portal2\gameui\portal2\vendingsplitscreen.cpp" \
 							"portal2\gameui\portal2\vflyoutmenu.cpp" \
 							"portal2\gameui\portal2\vfooterpanel.cpp" \
-							"portal2\gameui\portal2\vfoundgames.cpp" \
-							"portal2\gameui\portal2\vfoundpublicgames.cpp" \
 							"portal2\gameui\portal2\vgamelobby.cpp" \
 							"portal2\gameui\portal2\vgamelobbychat.cpp" \
 							"portal2\gameui\portal2\vgameoptions.cpp" \
