@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -112,7 +112,6 @@ void CCoopMode::OnKeyCodePressed( vgui::KeyCode code )
 		switch ( GetBaseButtonCode( code ) )
 		{
 		case KEY_XBUTTON_X:
-		case STEAMCONTROLLER_X:
 			if ( GetJoystickForCode( code ) == 1 )
 			{
 				engine->ClientCmd( "ss_map mp_coop_lobby_3" );
