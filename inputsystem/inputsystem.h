@@ -442,15 +442,6 @@ private:
 	void PostKeyEvent( int iIndex, sKey_t sKey, int nSample );
 	const int GetSteamPadDeadZone( ESteamPadAxis axis );
 	bool IsSteamControllerConnected( void ) { return m_bSteamController; }
-#ifdef NO_STEAM
-	bool IsSteamControllerActive( void ) { return false; }
-	void ActivateSteamControllerActionSetForSlot( uint64, GameActionSet_t ) {}
-	ControllerActionSetHandle_t GetActionSetHandle( GameActionSet_t ) { return 0; }
-	void PulseHapticOnSteamController( uint32, ESteamControllerPad, unsigned short ) {}
-	bool GetControllerStateForSlot( int ) { return false; }
-	int GetSteamControllerIndexForSlot( int ) { return -1; }
-	bool GetRadialMenuStickValues( int, float &fX, float &fY ) { fX = fY = 0.0f; return false; }
-#else
 	bool IsSteamControllerActive( void );
 	void ActivateSteamControllerActionSetForSlot( uint64 nSlot, GameActionSet_t eActionSet );
 	ControllerActionSetHandle_t GetActionSetHandle( GameActionSet_t eActionSet );
@@ -460,9 +451,10 @@ private:
 	bool GetControllerStateForSlot( int nSlot );
 	int GetSteamControllerIndexForSlot( int nSlot );
 	bool GetRadialMenuStickValues( int nSlot, float &fX, float &fY );
-#endif
 	
+#ifndef NO_STEAM
 	int GetControllerTypeForSlot( int nSlot ) { return m_nControllerType[nSlot]; }
+#endif
 	
 #endif
 	// Called for mouse move events. Sets the current x and y and posts events for the mouse moving.
