@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -15,7 +15,9 @@
 #include "basemodpanel.h"
 #include "uigamedata.h"
 #include "vgamesettings.h"
+#ifndef NO_STEAM
 #include "vsteamcloudconfirmation.h"
+#endif
 #include "vaddonassociation.h"
 
 #include "vsignindialog.h"
@@ -228,6 +230,7 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 
 		CBaseModPanel::GetSingleton().OpenWindow( WT_ALLGAMESEARCHRESULTS, this, true, pSettings );
 	}	
+#ifndef NO_STEAM
 	else if ( char const *szGroupServer = StringAfterPrefix( command, "GroupServer_" ) )
 	{
 		if ( CheckAndDisplayErrorIfNotLoggedIn() )
@@ -249,7 +252,8 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 
 		CBaseModPanel::GetSingleton().OpenWindow( WT_STEAMGROUPSERVERS, this, true, pSettings );
 	}
-	else if ( char const *szLeaderboards = StringAfterPrefix( command, "Leaderboards_" ) )
+#endif
+		else if ( char const *szLeaderboards = StringAfterPrefix( command, "Leaderboards_" ) )
 	{
 		if ( CheckAndDisplayErrorIfNotLoggedIn() ||
 			CUIGameData::Get()->CheckAndDisplayErrorIfOffline( this,
@@ -616,11 +620,13 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 			CBaseModPanel::GetSingleton().OpenWindow(WT_MULTIPLAYER, this, true );
 		}
 	}
+#ifndef NO_STEAM
 	else if (!Q_strcmp(command, "CloudSettings"))
 	{
 		// standalone cloud settings dialog, PC only
 		CBaseModPanel::GetSingleton().OpenWindow(WT_CLOUD, this, true );
 	}
+#endif
 	else if (!Q_strcmp(command, "SeeAll"))
 	{
 		if ( CheckAndDisplayErrorIfNotLoggedIn() )
@@ -950,6 +956,7 @@ void MainMenu::OnThink()
 //=============================================================================
 void MainMenu::OnOpen()
 {
+#ifndef NO_STEAM
 	static bool s_bConnectLobbyChecked = false;
 	if ( IsPC() && connect_lobby.GetString()[0] && !s_bConnectLobbyChecked )
 	{
@@ -967,6 +974,7 @@ void MainMenu::OnOpen()
 		connect_lobby.SetValue( "" );
 	}
 	s_bConnectLobbyChecked = true;
+#endif
 
 	BaseClass::OnOpen();
 
@@ -1076,7 +1084,6 @@ void MainMenu::SetFooterState()
 		}
 #endif
 
-		buttons |= FB_STEAM_SELECT;
 
 		pFooter->SetButtons( buttons );
 		pFooter->SetButtonText( FB_ABUTTON, "#L4D360UI_Select" );
