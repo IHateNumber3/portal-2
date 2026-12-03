@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -165,7 +165,6 @@ void CPlayerItem::OnKeyCodePressed( KeyCode code )
 	switch ( GetBaseButtonCode( code ) )
 	{
 	case KEY_XBUTTON_A:
-	case STEAMCONTROLLER_A:
 		{
 #ifdef _X360
 			CBaseModPanel::GetSingleton().PlayUISound( UISOUND_ACCEPT );
@@ -186,7 +185,6 @@ void CPlayerItem::OnKeyCodePressed( KeyCode code )
 		return;
 
 	case KEY_XBUTTON_X:
-	case STEAMCONTROLLER_X:
 		{
 			bool bHost = !Q_stricmp( "host", g_pMatchFramework->GetMatchSession()->GetSessionSystemData()->
 				GetString( "type", "host" ) );
@@ -199,7 +197,6 @@ void CPlayerItem::OnKeyCodePressed( KeyCode code )
 		return;
 
 	case KEY_XBUTTON_Y:
-	case STEAMCONTROLLER_Y:
 		{
 			CBaseModPanel::GetSingleton().PlayUISound( UISOUND_ACCEPT );
 
@@ -264,6 +261,7 @@ void CPlayerItem::OnCommand( const char *command )
 	{
 		CmdKickPlayer();
 	}
+#ifndef NO_STEAM
 	else if ( !Q_strcmp( command, "#L4D360UI_SendMessage" ) )
 	{
 		char steamCmd[64];
@@ -276,6 +274,8 @@ void CPlayerItem::OnCommand( const char *command )
 		Q_snprintf( steamCmd, sizeof( steamCmd ), "steamid/%llu", xuidPlayer );
 		CUIGameData::Get()->ExecuteOverlayCommand( steamCmd );
 	}
+#endif
+
 	else if ( !Q_strcmp( command, "#L4D360UI_MutePlayer" ) )
 	{
 		IMatchVoice *pIMatchVoice = g_pMatchFramework->GetMatchSystem()->GetMatchVoice();
@@ -985,13 +985,11 @@ void GameLobby::OnKeyCodePressed( vgui::KeyCode code )
 
 	switch( GetBaseButtonCode( code ) )
 	{
-	case STEAMCONTROLLER_B:
 	case KEY_XBUTTON_B: // the player is leaving the lobby, so cleanup
 		LeaveLobby();
 		return;
 
 	case KEY_XBUTTON_START:
-	case STEAMCONTROLLER_START:
 		{
 			vgui::Panel * btnStartGame = FindChildByName( "BtnStartGame" );
 			if( btnStartGame && btnStartGame->IsEnabled() )
