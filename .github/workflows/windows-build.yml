@@ -88,35 +88,57 @@ jobs:
       - name: Ensure Visual Studio 2017 toolset
         shell: pwsh
         run: |
-          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $installerDir = Join-Path "${env:ProgramFiles(x86)}" "Microsoft Visual Studio\Installer"
+          $vswhere = Join-Path $installerDir "vswhere.exe"
+          $setup = Join-Path $installerDir "setup.exe"
+
           if (!(Test-Path $vswhere)) {
-            throw "vswhere.exe was not found; cannot locate the Visual Studio installation."
+            throw "vswhere.exe was not found: $vswhere"
+          }
+          if (!(Test-Path $setup)) {
+            throw "Visual Studio setup.exe was not found: $setup"
           }
 
-          $vsPath = & $vswhere -latest -products * -property installationPath
-          if ([string]::IsNullOrWhiteSpace($vsPath)) {
+          $vsPath = (& $vswhere -latest -products * -property installationPath | Select-Object -First 1).Trim()
+          if ([string]::IsNullOrWhiteSpace($vsPath) -or !(Test-Path $vsPath)) {
             throw "No Visual Studio installation was found."
           }
 
-          $v141Path = Join-Path $vsPath "VC\Tools\MSVC\14.16.27023"
-          if (!(Test-Path $v141Path)) {
-            $installer = Join-Path "${env:ProgramFiles(x86)}" "Microsoft Visual Studio\Installer\vs_installer.exe"
-            if (!(Test-Path $installer)) {
-              throw "Visual Studio Installer was not found; cannot add the VS2017 v141 toolset."
+          $msvcRoot = Join-Path $vsPath "VC\Tools\MSVC"
+          $toolsets = @()
+          if (Test-Path $msvcRoot) {
+            $toolsets = @(Get-ChildItem $msvcRoot -Directory | Where-Object { $_.Name -like "14.16*" })
+          }
+
+          if ($toolsets.Count -eq 0) {
+            Write-Host "Installing the VS2017 v141 x86/x64 compiler component into $vsPath..."
+            $arguments = @(
+              "modify",
+              "--installPath", $vsPath,
+              "--add", "Microsoft.VisualStudio.Component.VC.v141.x86.x64",
+              "--quiet",
+              "--norestart",
+              "--nocache"
+            )
+            $process = Start-Process -FilePath $setup -ArgumentList $arguments -Wait -PassThru
+            if ($process.ExitCode -notin @(0, 3010)) {
+              throw "Visual Studio Installer failed with exit code $($process.ExitCode)"
             }
 
-            Write-Host "Installing the VS2017 v141 x86/x64 compiler component..."
-            & $installer modify --installPath $vsPath --add Microsoft.VisualStudio.Component.VC.v141.x86.x64 --quiet --wait --norestart
-            if ($LASTEXITCODE -ne 0) {
-              throw "Installing the v141 toolset failed with exit code $LASTEXITCODE"
+            $toolsets = @()
+            if (Test-Path $msvcRoot) {
+              $toolsets = @(Get-ChildItem $msvcRoot -Directory | Where-Object { $_.Name -like "14.16*" })
             }
           }
 
-          $toolsets = Get-ChildItem (Join-Path $vsPath "VC\Tools\MSVC") -Directory -ErrorAction SilentlyContinue |
-            Where-Object { $_.Name -like "14.16*" }
-          if (!$toolsets) {
+          if ($toolsets.Count -eq 0) {
+            if (Test-Path $msvcRoot) {
+              Write-Host "Installed MSVC toolsets:"
+              Get-ChildItem $msvcRoot -Directory | ForEach-Object { Write-Host $_.Name }
+            }
             throw "The v141 toolset (14.16.x) is still unavailable after installation."
           }
+
           Write-Host "Using VS2017 compiler toolset: $($toolsets[0].FullName)"
 
       - name: Compile Portal 2 projects
