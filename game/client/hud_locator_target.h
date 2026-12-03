@@ -167,9 +167,7 @@ private:
 	CGameInstructorSymbol	m_szOffscreenTexture;
 	CGameInstructorSymbol	m_szBinding;
 
-	bool		m_bWasControllerLast;
-	bool		m_bWasSteamControllerLast;
-	const char	*m_pchDrawBindingName;
+	bool		m_bWasControllerLast;	const char	*m_pchDrawBindingName;
 	const char	*m_pchDrawBindingNameOffscreen;
 	int			m_iEffectsFlags;
 	Color		m_rgbaIconColor;
