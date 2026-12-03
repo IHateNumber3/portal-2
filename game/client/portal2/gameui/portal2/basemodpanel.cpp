@@ -128,7 +128,9 @@
 #include "vratemapdialog.h"
 #include "vplaytestdemosdialog.h"
 #include "vplaytestuploadwait.h"
+#ifndef NO_STEAM
 #include "../gcsdk/steamextra/rtime.h"
+#endif
 #include "vpuzzlemakermenu.h"
 #include "vpuzzlemakermychambers.h"
 #include "vpuzzlemakerexitconfirmation.h"
@@ -143,7 +145,9 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
+#ifndef NO_STEAM
 static LoggingFileHandle_t s_WorkshopLogHandle;
+#endif
 
 using namespace BaseModUI;
 using namespace vgui;
@@ -465,7 +469,7 @@ CBaseModPanel::CBaseModPanel(): BaseClass(0, "CBaseModPanel"),
 
 #endif // !NO_STEAM
 
-#if !defined(_GAMECONSOLE )
+#if !defined(_GAMECONSOLE ) && !defined( NO_STEAM )
 	m_eCurrentQuickPlayEnumerationType = k_EWorkshopEnumerationTypeRankedByVote;
 #endif 
 }
@@ -1518,8 +1522,10 @@ void CBaseModPanel::OnGameUIHidden()
 #endif
 
 #ifndef NO_STEAM
+#ifndef NO_STEAM
 	if ( g_pGameSteamCloudSync )
 		g_pGameSteamCloudSync->AbortAll();
+#endif
 #endif
 
 // 	// We want to check here if we have any pending message boxes and
@@ -1912,8 +1918,10 @@ CEG_NOINLINE void CBaseModPanel::OnLevelLoadingStarted( char const *levelName, b
 	g_pXboxInstaller->Stop();
 #endif
 
+#ifndef NO_STEAM
 	if ( g_pGameSteamCloudSync )
 		g_pGameSteamCloudSync->AbortAll();
+#endif
 
 	SpewInstallStatus();
 
@@ -2829,7 +2837,7 @@ void CBaseModPanel::ApplySchemeSettings(IScheme *pScheme)
 	// Recalculate the movie parameters at next render
 	m_flU1 = m_flV1 = 0.0f;
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	if ( m_bSetup == false )
 	{
 		// Setup file logging for Workshop activity
@@ -2849,7 +2857,7 @@ void CBaseModPanel::ApplySchemeSettings(IScheme *pScheme)
 		QueryForUserPublishedMaps();		
 		QueryForQueueHistory();
 	}
-#endif // PORTAL2_PUZZLEMAKER
+#endif // PORTAL2_PUZZLEMAKER && !NO_STEAM
 
 	// set up the radial menu to record correctly in playest demos - must be done before demo starts recording
 	engine->RegisterDemoCustomDataCallback( "RadialMenuMouseCallback", RadialMenuMouseCallback );
@@ -3648,6 +3656,7 @@ void CBaseModPanel::OnCommand(const char *command)
 
 			if ( pUpdatedAudioLanguage[ 0 ] != '\0' )
 			{
+#ifndef NO_STEAM
 				char szSteamURL[50];
 
 				// hide everything while we quit
@@ -3669,6 +3678,7 @@ void CBaseModPanel::OnCommand(const char *command)
 				fclose( fp );
 #else
 				vgui::system()->SetRegistryString("HKEY_CURRENT_USER\\Software\\Valve\\Source\\Relaunch URL", szSteamURL );
+#endif
 #endif
 			}
 		}
@@ -4328,12 +4338,11 @@ bool CBaseModPanel::GetSaveGameInfos( CUtlVector< SaveGameInfo_t > &saveGameInfo
 			saveGameInfos[i].m_nChapterNum = MapNameToChapter( mapName );
 			saveGameInfos[i].m_ScreenshotFilename = screenshotFilename;
 			saveGameInfos[i].m_bIsAutoSave = ( V_stristr( pFilename, "autosave" ) != NULL );
-			saveGameInfos[i].m_bIsCloudSave = ( V_stristr( pFilename, "cloudsave" ) != NULL );
-			saveGameInfos[i].#ifndef NO_STEAM
-			m_bIsInCloud = saveGameInfos[i].m_bIsCloudSave ||
+			saveGameInfos[i].m_bIsCloudSave = ( V_stristr( pFilename, "cloudsave" ) != NULL );#ifndef NO_STEAM
+			saveGameInfos[i].m_bIsInCloud = saveGameInfos[i].m_bIsCloudSave ||
 				( g_pGameSteamCloudSync && g_pGameSteamCloudSync->IsFileInCloud( ps3SaveInfos[i].m_InternalName.Get() ) );
 #else
-			m_bIsInCloud = saveGameInfos[i].m_bIsCloudSave;
+			saveGameInfos[i].m_bIsInCloud = saveGameInfos[i].m_bIsCloudSave;
 #endif
 
 			if ( !saveGameInfos[i].m_bIsAutoSave && !pScreenshotFilename[0] )
