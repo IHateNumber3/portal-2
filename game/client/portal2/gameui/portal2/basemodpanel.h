@@ -700,7 +700,9 @@ namespace BaseModUI
 
 		vgui::HScheme m_UIScheme;
 		vgui::HFont m_hDefaultFont;
+		#ifndef NO_STEAM
 		vgui::HFont m_hSteamCloudFont;
+		#endif
 
 		vgui::DHANDLE< CBaseModFrame > m_Frames[WT_WINDOW_COUNT];
 		vgui::DHANDLE< CBaseModFooterPanel > m_FooterPanel;
@@ -743,6 +745,7 @@ namespace BaseModUI
 		int m_nProductImageWide;
 		int m_nProductImageTall;
 
+#ifndef NO_STEAM
 		int m_iCloudImageID[2]; // 0 = downloading, 1 = uploading
 		int m_iCloudPosition[4];
 		int m_iCloudProgressPosition[4];
@@ -750,6 +753,7 @@ namespace BaseModUI
 
 		Color m_clrCloudRemaining, m_clrCloudDone, m_clrCloudDoneFade;
 		Color m_clrSteamCloudText;
+#endif
 
 		int m_nCurrentActPresentation;
 
