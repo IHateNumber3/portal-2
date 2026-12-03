@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -6,7 +6,7 @@
 #ifndef __PLAYTEST_CLOUD_MGR_H__
 #define __PLAYTEST_CLOUD_MGR_H__
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 
 #include "igamesystem.h"
 #include "matchmaking/imatchframework.h"
@@ -63,6 +63,6 @@ private:
 //-----------------------------------------------------------------------------
 extern CPlaytestCloudMgr *g_pPlaytestCloudMgr;
 
-#endif // PORTAL2_PUZZLEMAKER
+#endif // PORTAL2_PUZZLEMAKER && !NO_STEAM
 
 #endif //__PLAYTEST_CLOUD_MGR_H__
