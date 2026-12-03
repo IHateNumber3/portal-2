@@ -1618,17 +1618,21 @@ void CBaseModPanel::OpenFrontScreen( bool bIgnoreMatchSession )
 			CloseAllWindows();
 			
 #if defined( PORTAL2_PUZZLEMAKER )
-			// Clear this out!  We're no longer in a community map and might go play the SP campaign.
+#ifndef NO_STEAM
+			// Clear community map state before returning to the single-player campaign.
 			ClearCurrentCommunityMapID();
-
+#endif
 			CBaseModFrame *pFrontWindow = OpenWindow( frontWindow, NULL );
+#ifndef NO_STEAM
 			if ( m_bMoveToCommunityMapQueue )
 			{
 				CBaseModFrame *pEditorMainMenu = OpenWindow( WT_EDITORMAINMENU, pFrontWindow, true );
 				OpenWindow( WT_COMMUNITYMAP, pEditorMainMenu, true);
 				m_bMoveToCommunityMapQueue = false;
 			}
-			else if ( m_bMoveToEditorMainMenu )
+			else
+#endif
+			if ( m_bMoveToEditorMainMenu )
 			{
 				OpenWindow( WT_EDITORMAINMENU, pFrontWindow, true );
 				m_bMoveToEditorMainMenu = false;
@@ -1686,10 +1690,13 @@ void CBaseModPanel::SetupBackgroundPresentation()
 		return;
 	}
 
-	bool bNowAtMainMenu = GetWindow( WT_MAINMENU ) || 
+	bool bNowAtMainMenu = GetWindow( WT_MAINMENU ) ||
 							GetWindow( WT_ATTRACTSCREEN ) ||
 							GetWindow( WT_ENDINGSPLITSCREEN ) ||
-							( m_bMoveToCommunityMapQueue || m_bMoveToEditorMainMenu );
+							m_bMoveToEditorMainMenu;
+#ifndef NO_STEAM
+	bNowAtMainMenu = bNowAtMainMenu || m_bMoveToCommunityMapQueue;
+#endif
 
 	if ( bNowAtMainMenu )
 	{
