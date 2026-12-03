@@ -631,14 +631,13 @@ CBaseModFrame* CBaseModPanel::OpenWindow( const WINDOW_TYPE & wt, CBaseModFrame 
 #ifndef NO_STEAM
 		case WT_CLOUD:
 #if defined( _GAMECONSOLE )
-			// not for xbox
 			Assert( 0 );
 			break;
-#endif
 #else
 			m_Frames[wt] = new Cloud(this, "Cloud");
 #endif
 			break;
+#endif
 
 		case WT_CONTROLLER:
 			m_Frames[wt] = new ControllerOptions( this, "ControllerOptions" );
@@ -807,14 +806,13 @@ CBaseModFrame* CBaseModPanel::OpenWindow( const WINDOW_TYPE & wt, CBaseModFrame 
 #ifndef NO_STEAM
 		case WT_STEAMCLOUDCONFIRM:
 #if defined( _GAMECONSOLE )
-			// not for xbox
 			Assert( 0 );
 			break;
-#endif
 #else
 			m_Frames[wt] = new SteamCloudConfirmation(this, "SteamCloudConfirmation");
 #endif
 			break;
+#endif
 
 #ifndef NO_STEAM
 		case WT_STEAMGROUPSERVERS:
@@ -1421,9 +1419,10 @@ bool CBaseModPanel::ActivateBackgroundEffects()
 	}
 
 	// Activate cloud syncing
-	#ifndef NO_STEAM
-if ( g_pGameSteamCloudSync )
+#ifndef NO_STEAM
+	if ( g_pGameSteamCloudSync )
 		g_pGameSteamCloudSync->Sync();
+#endif
 
 	// either the movie isn't there or it finished loading into memory
 	// delay the overlay fading out to give the movie time to stabilize
@@ -1431,7 +1430,6 @@ if ( g_pGameSteamCloudSync )
 	{
 		m_flOverlayFadeOutTime = Plat_FloatTime() + TRANSITION_FROM_OVERLAY_DELAY_TIME;
 	}
-#endif
 
 	return bHasMovie;
 }
@@ -1519,9 +1517,10 @@ void CBaseModPanel::OnGameUIHidden()
 	g_pXboxInstaller->Stop();
 #endif
 
-	#ifndef NO_STEAM
-if ( g_pGameSteamCloudSync )
+#ifndef NO_STEAM
+	if ( g_pGameSteamCloudSync )
 		g_pGameSteamCloudSync->AbortAll();
+#endif
 
 // 	// We want to check here if we have any pending message boxes and
 // 	// if so, then we cannot just simply destroy all the UI elements
@@ -1535,7 +1534,6 @@ if ( g_pGameSteamCloudSync )
 // 			return;
 // 		}
 // 	}
-#endif
 
 	SetVisible( false );
 	
@@ -1914,8 +1912,7 @@ CEG_NOINLINE void CBaseModPanel::OnLevelLoadingStarted( char const *levelName, b
 	g_pXboxInstaller->Stop();
 #endif
 
-	#ifndef NO_STEAM
-if ( g_pGameSteamCloudSync )
+	if ( g_pGameSteamCloudSync )
 		g_pGameSteamCloudSync->AbortAll();
 
 	SpewInstallStatus();
@@ -1929,7 +1926,6 @@ if ( g_pGameSteamCloudSync )
 		// notify other systems who may have hooked absolute paths
 		engine->SearchPathsChangedAfterInstall();
 	}
-#endif
 #endif
 
 	CloseAllWindows();
@@ -2064,9 +2060,10 @@ if ( g_pGameSteamCloudSync )
 
 	m_LevelLoading = true;
 
-	#ifndef NO_STEAM
-if ( g_pISteamOverlayMgr )
+#ifndef NO_STEAM
+	if ( g_pISteamOverlayMgr )
 		g_pISteamOverlayMgr->SetEnhancedOverlayInput( true );
+#endif
 
 #if defined( _PS3 ) && !defined( NO_STEAM )
 	// See if we need to tell user about chat restrictions
@@ -2089,7 +2086,6 @@ if ( g_pISteamOverlayMgr )
 			confirmation->SetUsageData(data);
 		}
 	}
-#endif
 #endif
 }
 
@@ -2178,9 +2174,10 @@ CEG_NOINLINE void CBaseModPanel::OnLevelLoadingFinished( KeyValues *kvEvent )
 		}		
 	}
 
-	#ifndef NO_STEAM
-if ( g_pISteamOverlayMgr )
+#ifndef NO_STEAM
+	if ( g_pISteamOverlayMgr )
 		g_pISteamOverlayMgr->SetEnhancedOverlayInput( false );
+#endif
 }
 
 class CMatchSessionCreationAsyncOperation : public IMatchAsyncOperation
@@ -2201,7 +2198,6 @@ public:
 protected:
 	AsyncOperationState_t m_eState;
 }
-#endif
 g_MatchSessionCreationAsyncOperation;
 
 class CMatchSessionJoinRemoteHostCallbackInterface : public IWaitscreenCallbackInterface
@@ -3428,9 +3424,9 @@ void CBaseModPanel::PaintBackground()
 		surface()->DrawTexturedRect( m_nProductImageX, m_nProductImageY, m_nProductImageX + m_nProductImageWide, m_nProductImageY + m_nProductImageTall );
 	}
 
+#ifndef NO_STEAM
 	// Draw cloud syncing progress
-	#ifndef NO_STEAM
-if ( g_pGameSteamCloudSync )
+	if ( g_pGameSteamCloudSync )
 	{
 		GameSteamCloudSyncInfo_t gscsi;
 		static GameSteamCloudSyncInfo_t s_LastTimeInfo;
@@ -4333,8 +4329,12 @@ bool CBaseModPanel::GetSaveGameInfos( CUtlVector< SaveGameInfo_t > &saveGameInfo
 			saveGameInfos[i].m_ScreenshotFilename = screenshotFilename;
 			saveGameInfos[i].m_bIsAutoSave = ( V_stristr( pFilename, "autosave" ) != NULL );
 			saveGameInfos[i].m_bIsCloudSave = ( V_stristr( pFilename, "cloudsave" ) != NULL );
-			saveGameInfos[i].m_bIsInCloud = saveGameInfos[i].m_bIsCloudSave ||
+			saveGameInfos[i].#ifndef NO_STEAM
+			m_bIsInCloud = saveGameInfos[i].m_bIsCloudSave ||
 				( g_pGameSteamCloudSync && g_pGameSteamCloudSync->IsFileInCloud( ps3SaveInfos[i].m_InternalName.Get() ) );
+#else
+			m_bIsInCloud = saveGameInfos[i].m_bIsCloudSave;
+#endif
 
 			if ( !saveGameInfos[i].m_bIsAutoSave && !pScreenshotFilename[0] )
 			{
@@ -4543,7 +4543,7 @@ void CBaseModPanel::ResetAttractDemoTimeout( bool bForce )
 	}
 }
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 void CBaseModPanel::SetupCommunityMapLoad()
 {
 	// Release prior results
@@ -4626,7 +4626,7 @@ void CBaseModPanel::SetupPartnerInScience()
 char const * CBaseModPanel::GetPartnerDescKey()
 {
 	char const *szResult = "#PORTAL2_Coop_YourPartnerInScience";
-#ifdef _PS3
+#if defined( _PS3 ) && !defined( NO_STEAM )
 	IMatchSession *pSession = g_pMatchFramework->GetMatchSession();
 	if ( pSession )
 	{
