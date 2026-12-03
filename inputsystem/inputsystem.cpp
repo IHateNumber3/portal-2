@@ -1061,7 +1061,9 @@ void CInputSystem::FindNewDevices( void )
 				joy_xcontroller_found.SetValue( 1 );
 			}
 
+#ifndef NO_STEAM
 			m_bSteamController = InitializeSteamControllers();
+#endif
 		}
 	}
 #endif
