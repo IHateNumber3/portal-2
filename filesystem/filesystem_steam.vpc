@@ -14,7 +14,8 @@ $Configuration
 	$Compiler
 	{
 		$AdditionalIncludeDirectories		"$SRCDIR\public,$SRCDIR\public\tier1,$SRCDIR\common"
-		$PreprocessorDefinitions			"$BASE;FILESYSTEM_STDIO_EXPORTS;DONT_PROTECT_FILEIO_FUNCTIONS;PROTECTED_THINGS_ENABLE;FILESYSTEM_STEAM"
+		$PreprocessorDefinitions			"$BASE;FILESYSTEM_STDIO_EXPORTS;DONT_PROTECT_FILEIO_FUNCTIONS;PROTECTED_THINGS_ENABLE"
+		$PreprocessorDefinitions		"FILESYSTEM_STEAM" [!$NO_STEAM]
 	}
 	$Linker
 	{
@@ -36,7 +37,7 @@ $Project "FileSystem_Steam"
 		$File	"$SRCDIR\public\zip_utils.cpp"
 	}
 
-	$Folder	"Header Files"
+	$Folder	"Header Files" [!$NO_STEAM]
 	{
 		$File	"BaseFileSystem.h"
 		$File	"filetracker.h"
