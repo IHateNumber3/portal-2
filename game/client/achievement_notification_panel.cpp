@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2002, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2002, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -19,9 +19,6 @@
 #include <vgui_controls/Label.h>
 #include <vgui_controls/ImagePanel.h>
 #include "achievement_notification_panel.h"
-#ifndef NO_STEAM
-#include "steam/steam_api.h"
-#endif
 #include "iachievementmgr.h"
 #include "fmtstr.h"
 
@@ -106,24 +103,9 @@ void CAchievementNotificationPanel::FireGameEvent( IGameEvent * event )
 		int iMax = event->GetInt( "max_val" );
 		wchar_t szLocalizedName[256]=L"";
 
-#ifndef NO_STEAM
-		if ( IsPC() )
 		{
-			// shouldn't ever get achievement progress if steam not running and user logged in, but check just in case
-			if ( !steamapicontext->SteamUserStats() )
-			{				
-				Msg( "Steam not running, achievement progress notification not displayed\n" );
-			}
-			else
-			{
-				// use Steam to show achievement progress UI
-				steamapicontext->SteamUserStats()->IndicateAchievementProgress( pchName, iCur, iMax );
-			}
-		}
-		else 
-#endif
-		{
-			// on X360 we need to show our own achievement progress UI
+			// Always show achievement progress in the game's own HUD.
+			// Platform services (Steam/Xbox) are deliberately not required.
 
 			const wchar_t *pchLocalizedName = ACHIEVEMENT_LOCALIZED_NAME_FROM_STR( pchName );
 			Assert( pchLocalizedName );
