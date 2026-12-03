@@ -1874,7 +1874,7 @@ void CBaseModPanel::RunFrame()
 	static bool s_bVisibility = true;
 	static float s_flVisibilityTime = 0.0f;
 	static int s_nStartingAlpha = 255;
-	bool bVisibility = !IsGameConsole() || !CUIGameData::Get() || !( CUIGameData::Get()->IsXUIOpen() || CUIGameData::Get()->IsSteamOverlayActive() );
+	bool bVisibility = !IsGameConsole() || !CUIGameData::Get() || !( CUIGameData::Get()->IsXUIOpen() || CUIGameData::Get()->IsOverlayActive() );
 	if ( m_bHideAndFadeinLater )
 	{
 		bVisibility = false;
@@ -4543,7 +4543,7 @@ bool CBaseModPanel::IsUserIdleForAttractMode()
 		return false;
 	}
 
-	if ( CUIGameData::Get() && ( CUIGameData::Get()->IsXUIOpen() || CUIGameData::Get()->IsSteamOverlayActive() ) )
+	if ( CUIGameData::Get() && ( CUIGameData::Get()->IsXUIOpen() || CUIGameData::Get()->IsOverlayActive() ) )
 	{
 		// X360 blade UI is open
 		return false;
