@@ -1,4 +1,4 @@
-//========= Copyright © Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© Valve Corporation, All rights reserved. ============//
 //
 // Purpose: This file provides Client.dll's wrapper around the PuzzleMaker LIB/DLL
 //
@@ -294,10 +294,12 @@ CON_COMMAND_F( puzzlemaker_save_dev, "puzzlemaker_save_dev <name>  -  save the c
 		g_pPuzzleMaker->SavePuzzle_Dev( args.Arg(1) );
 }
 
-CON_COMMAND_F( puzzlemaker_publish_dev, "puzzlemaker_publish_dev  -  compile the current puzzle and publish it to the Steam Workshop (via the standlone publishing tool)", PUZZLEMAKER_DEV )
+#ifndef NO_STEAM
+CON_COMMAND_F( puzzlemaker_publish_dev, "puzzlemaker_publish_dev - publish the current puzzle using the external publishing tool", PUZZLEMAKER_DEV )
 {
 	g_pPuzzleMaker->PublishPuzzle_Dev();
 }
+#endif
 
 ConVar puzzlemaker_drawselectionmeshes( "puzzlemaker_drawselectionmeshes", "0", FCVAR_ARCHIVE|PUZZLEMAKER_DEV, "draw wireframe item selection meshes in red" );
 
