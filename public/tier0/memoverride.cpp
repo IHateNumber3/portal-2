@@ -374,6 +374,8 @@ void *operator new[] ( unsigned int nSize, int nBlockUse_UNUSED, const char *pFi
 #include "tier0/memalloc.h"
 #include <string.h>
 #include <stdio.h>
+#include <cstddef>
+#include <assert.h>
 #include "memdbgoff.h"
 
 
@@ -1247,7 +1249,7 @@ void __cdecl WriteMiniDumpOrBreak( int dummy, const char *pchName )
 	}
 	else
 	{
-		WriteMiniDump( pchName );
+		WriteMiniDump();
 		// Call Plat_ExitProcess so we don't continue in a bad state. 
 		TerminateProcess(GetCurrentProcess(), 0);
 	}
