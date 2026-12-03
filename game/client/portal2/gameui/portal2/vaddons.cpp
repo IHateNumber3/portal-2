@@ -467,8 +467,7 @@ void Addons::OnCommand(const char *command)
 	{
 		// This is where we send the command to install support!
 #ifdef IS_WINDOWS_PC
-		// App ID for the legacy addon data is 564
-		ShellExecute ( 0, "open", "steam://install/564", NULL, 0, SW_SHOW );
+		Msg( "Standalone build: external support-package installation is not configured.\n" );
 #endif		
 	}
 	else
