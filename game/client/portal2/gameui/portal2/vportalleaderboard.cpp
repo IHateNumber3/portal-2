@@ -1281,7 +1281,11 @@ void CPortalLeaderboardPanel::OnThink()
 			}
 			else
 			{
+#ifdef NO_STEAM
+				m_pInvalidLabel->SetText( "Online leaderboards are unavailable in this standalone build." );
+#else
 				m_pInvalidLabel->SetText( "#PORTAL2_LeaderboardOnlineWarning_Steam" );
+#endif
 			}
 		}
 
