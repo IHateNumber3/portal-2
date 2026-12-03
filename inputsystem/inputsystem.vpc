@@ -38,6 +38,7 @@ $Project "inputsystem"
 		$File	"inputstacksystem.cpp"
 		$File	"inputsystem.cpp"
 		$File	"inputsystem.h"
+		$File	"touch_sdl.cpp"
 		$File	"joystick.cpp"			[!$POSIX]
 		$File	"joystick_osx.cpp"		[$OSXALL]
 		$File	"joystick_linux.cpp"	[$LINUXALL]
