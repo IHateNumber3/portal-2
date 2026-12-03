@@ -1075,8 +1075,8 @@ void FoundGames::OnCommand( const char *command )
 		char steamCmd[64];
 		Q_snprintf( steamCmd, sizeof( steamCmd ), "steamid/%llu", m_SelectedGamePlayerID );
 		CUIGameData::Get()->ExecuteOverlayCommand( steamCmd );
-#endif
 	}
+#endif
 }
 
 void FoundGames::OnEvent( KeyValues *pEvent )
