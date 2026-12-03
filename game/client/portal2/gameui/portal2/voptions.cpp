@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -58,6 +58,7 @@ void Options::UpdateFooter()
 	}
 }
 
+ #ifndef NO_STEAM
 bool OpenSteamControllerOptions()
 {
 	if ( steamapicontext && steamapicontext->SteamController() )
@@ -66,6 +67,8 @@ bool OpenSteamControllerOptions()
 	}
 	return false;
 }
+
+#endif // NO_STEAM
 
 void Options::OnCommand( const char *pCommand )
 {
@@ -83,11 +86,13 @@ void Options::OnCommand( const char *pCommand )
 	}
 	else if ( !V_strcmp( pCommand, "Controller" ) )
 	{
+#ifndef NO_STEAM
 		if ( g_pInputSystem->GetControllerTypeForSlot( iUserSlot ) == INPUT_TYPE_STEAMCONTROLLER && steamapicontext )
 		{
 			OpenSteamControllerOptions();
 		}
 		else
+#endif
 		{
 			CBaseModPanel::GetSingleton().OpenWindow( WT_CONTROLLER, this, true,
 				KeyValues::AutoDeleteInline( new KeyValues( "Settings", "slot", iUserSlot ) ) );
