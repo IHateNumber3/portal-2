@@ -129,7 +129,9 @@
 #include "vpuzzlemakersavedialog.h"
 #include "vpuzzlemakercompiledialog.h"
 #include "puzzlemaker/puzzlemaker.h"
+#ifndef NO_STEAM
 #include "vquickplay.h"
+#endif
 #ifndef NO_STEAM
 #include "gc_clientsystem.h"
 #include "econ_gcmessages.h"
@@ -984,9 +986,11 @@ CBaseModFrame* CBaseModPanel::OpenWindow( const WINDOW_TYPE & wt, CBaseModFrame 
 			m_Frames[ wt ] = new CPuzzleMakerPublishProgress( this, "PuzzleMakerPublishProgress" );
 			break;
 #endif
+#ifndef NO_STEAM
 		case WT_QUICKPLAY:
 			m_Frames[ wt ] = new CQuickPlay( this, "QuickPlay" );
 			break;
+#endif
 #endif // PORTAL2_PUZZLEMAKER
 		default:
 			Assert( false );	// unknown window type
