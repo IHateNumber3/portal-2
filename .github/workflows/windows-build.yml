@@ -53,13 +53,15 @@ jobs:
       - name: Generate Portal 2 Visual Studio solution
         shell: pwsh
         run: |
-          # Generate the Win32 solution for the Portal 2 game DLL projects.
-          & ".\\devtools\\bin\\vpc.exe" /win32 /define:VS2013 /define:NO_CEG +gamedlls /mksln portal2.sln
+          # Select the Portal 2 game configuration explicitly. The /2013
+          # switch selects the VS2013 project format; /define:VS2013 is not
+          # a VPC generator switch and was silently ignored by this VPC build.
+          & ".\\devtools\\bin\\vpc.exe" /portal2 /win32 /2013 /define:NO_CEG +gamedlls /mksln portal2.sln
           if ($LASTEXITCODE -ne 0) {
             throw "VPC failed with exit code $LASTEXITCODE"
           }
           if (!(Test-Path ".\\portal2.sln")) {
-            throw "VPC did not produce portal2.sln"
+            throw "VPC produced no solution. Check that /portal2 selected the Portal 2 conditional projects and that +gamedlls resolved."
           }
 
       - name: Compile Portal 2 client and server projects
