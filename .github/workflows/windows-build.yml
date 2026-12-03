@@ -1,0 +1,85 @@
+name: Windows - Build Portal 2
+
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: Build configuration
+        required: true
+        type: choice
+        options:
+          - Release
+          - Debug
+        default: Release
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Generate and compile Portal 2 (Win32)
+    runs-on: windows-2022
+    timeout-minutes: 180
+
+    env:
+      VALVE_NO_AUTO_P4: "1"
+
+    steps:
+      - name: Checkout ios branch
+        uses: actions/checkout@v4
+        with:
+          ref: ios
+          fetch-depth: 1
+          lfs: true
+
+      - name: Enable long paths
+        shell: pwsh
+        run: git config --global core.longpaths true
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Verify build tools
+        shell: pwsh
+        run: |
+          if (!(Test-Path ".\\devtools\\bin\\vpc.exe")) {
+            throw "VPC executable is missing: devtools/bin/vpc.exe"
+          }
+          if (!(Get-Command msbuild -ErrorAction SilentlyContinue)) {
+            throw "MSBuild was not found on PATH"
+          }
+          msbuild -version
+
+      - name: Generate Portal 2 Visual Studio solution
+        shell: pwsh
+        run: |
+          # Generate the Win32 solution for the Portal 2 game DLL projects.
+          & ".\\devtools\\bin\\vpc.exe" /win32 /define:VS2013 /define:NO_CEG +gamedlls /mksln portal2.sln
+          if ($LASTEXITCODE -ne 0) {
+            throw "VPC failed with exit code $LASTEXITCODE"
+          }
+          if (!(Test-Path ".\\portal2.sln")) {
+            throw "VPC did not produce portal2.sln"
+          }
+
+      - name: Compile Portal 2 client and server projects
+        shell: pwsh
+        run: |
+          $configuration = "${{ inputs.configuration }}"
+          msbuild ".\\portal2.sln" /m /t:Build /p:Configuration=$configuration /p:Platform=Win32 /p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0 /p:BuildProjectReferences=true /v:minimal /fl "/flp:logfile=windows-build.log;verbosity=normal"
+          if ($LASTEXITCODE -ne 0) {
+            throw "MSBuild failed with exit code $LASTEXITCODE"
+          }
+
+      - name: Upload Windows binaries and build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portal2-windows-${{ inputs.configuration }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            game/bin/**/*.dll
+            game/bin/**/*.pdb
+            portal2.sln
+            windows-build.log
