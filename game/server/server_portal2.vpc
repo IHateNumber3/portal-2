@@ -42,7 +42,7 @@ $Configuration
 	{
 		$CommandLine		"$(InputDir)\..\..\devtools\bin\ceg\mingle.exe -subst:$(ProjectDir)\..\..\lib\common\ceglib.lib -mingle:$(ProjectDir)\..\..\lib\common\ceglib.lib $(IntDir)\*.obj -log:$(IntDir)\mingle.log > $(IntDir)\functionorder.txt" "\n"
 
-		$Description		"Mingle processes .obj files - changing Steamworks_TestSecret and Steamworks_SelfCheck references and generating function order file. Report problems to Neilk@valvesoftware.com"
+		$Description		"Legacy post-link processing for protected builds."
 	}
 	
 	$PostBuildEvent	[$WIN32 && !$NO_CEG]
@@ -109,7 +109,7 @@ $Configuration
 						"exit 1" "\n" \
 						":BuildEventOK" "\n" [$UPLOAD_CEG]
 
-		$Description	"CEG the file, copy resultant files to perforce locations, and upload to Steam if appropriate.  Report problems with drmpe.exe to Neilk@valvesoftware.com"
+		$Description	"Legacy protected-build packaging step."
 	}
 }
 
