@@ -87,10 +87,12 @@ CInputSystem::CInputSystem()
 	m_hCurrentCaptureWnd = PLAT_WINDOW_INVALID;
 	m_bCursorVisible = true;
 	m_hCursor = INPUT_CURSOR_HANDLE_INVALID;
+#ifndef NO_STEAM
 	for ( int i = 0; i < Q_ARRAYSIZE(m_nControllerType); i++)
 	{
 		m_nControllerType[i] = INPUT_TYPE_GENERIC_JOYSTICK;
 	}
+#endif
 	
 	// This is B.S., must be a compile-time assert with valid expression:
 	// Assert( (MAX_JOYSTICKS + 7) >> 3 << sizeof(unsigned short) ); 
@@ -177,7 +179,9 @@ InitReturnVal_t CInputSystem::Init()
 		InitializeJoysticks();
 #endif
 
-		m_bSteamController = InitializeSteamControllers();
+	#ifndef NO_STEAM
+	m_bSteamController = InitializeSteamControllers();
+#endif
 
 #if !defined( POSIX )
 		if ( !m_nJoystickCount )
@@ -515,10 +519,12 @@ ButtonCode_t CInputSystem::ScanCodeToButtonCode( int lParam ) const
 	return ButtonCode_ScanCodeToButtonCode( lParam );
 }
 
+#ifndef NO_STEAM
 ButtonCode_t CInputSystem::SKeyToButtonCode( int nPort, int nXKey ) const
 {
 	return ButtonCode_SKeyToButtonCode( nPort, nXKey );
 }
+#endif
 
 //-----------------------------------------------------------------------------
 // Post an event to the queue
@@ -1014,7 +1020,9 @@ void CInputSystem::SampleDevices( void )
 
 	PollJoystick();
 
+#ifndef NO_STEAM
 	PollSteamControllers();
+#endif
 
 }
 
