@@ -51,7 +51,8 @@ $Configuration
 	$Compiler
 	{
 		$AdditionalIncludeDirectories	"$BASE;.\;$SRCDIR\vgui2\include;$SRCDIR\vgui2\controls"
-		$PreprocessorDefinitions	"$BASE;GAMEUI_EXPORTS;VERSION_SAFE_STEAM_API_INTERFACES"
+		$PreprocessorDefinitions	"$BASE;GAMEUI_EXPORTS"
+		$PreprocessorDefinitions	"VERSION_SAFE_STEAM_API_INTERFACES" [!$NO_STEAM]
 	}
 
 	$Linker
