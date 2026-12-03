@@ -102,7 +102,7 @@ jobs:
             }
 
             Write-Host "::group::Building $project"
-            & msbuild $project /m /t:Build "/p:Configuration=$configuration" /p:Platform=Win32 /p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0 /p:BuildProjectReferences=true /v:minimal /fl "/flp:logfile=windows-build.log;verbosity=normal"
+            & msbuild $project /m /t:Build "/p:Configuration=$configuration" /p:Platform=Win32 /p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0 /p:BuildProjectReferences=true /p:PostBuildEventUseInBuild=false /v:minimal /fl "/flp:logfile=windows-build.log;verbosity=normal"
             $buildExitCode = $LASTEXITCODE
             Write-Host "::endgroup::"
 
