@@ -67,7 +67,7 @@ namespace BaseModUI {
 		void LoadChamber( int nIndex );
 		void DeleteSelectedPuzzle();
 		void UnpublishSelectedPuzzle();
-		void OnPublishedFileDeleted( bool bError, PublishedFileId_t nID );
+		void OnPublishedFileDeleted( bool bError, uint64 nID );
 		void UseInEditorFooter();
 
 		void ScreenshotLoaded( CUtlBuffer& srcBuf );
@@ -207,13 +207,13 @@ namespace BaseModUI {
 		CBetaMapListItem( vgui::Panel *pParent, const char *pPanelName );
 
 		void AddNewDemos( int nNewDemoCount );
-		void SetMapID( PublishedFileId_t mapID ) { m_nMapID = mapID; }
-		void SetMapFileID( UGCHandle_t mapFileID ) { m_nMapFileID = mapFileID; }
-		void SetThumbnailID( UGCHandle_t thumbID ) { m_nMapThumbnailFileID = thumbID; }
+		void SetMapID( uint64 mapID ) { m_nMapID = mapID; }
+		void SetMapFileID( uint64 mapFileID ) { m_nMapFileID = mapFileID; }
+		void SetThumbnailID( uint64 thumbID ) { m_nMapThumbnailFileID = thumbID; }
 
-		PublishedFileId_t GetMapID( void ) const { return m_nMapID; }
-		UGCHandle_t GetMapFileID( void ) const { return m_nMapFileID; }
-		UGCHandle_t GetThumbnailID( void ) const { return m_nMapThumbnailFileID; }
+		uint64 GetMapID( void ) const { return m_nMapID; }
+		uint64 GetMapFileID( void ) const { return m_nMapFileID; }
+		uint64 GetThumbnailID( void ) const { return m_nMapThumbnailFileID; }
 
 	protected:
 		virtual void ApplySchemeSettings( vgui::IScheme *pScheme );
@@ -223,9 +223,9 @@ namespace BaseModUI {
 
 		Label				*m_pLblNewDemoCount;
 		int					m_nNewDemoCount;
-		UGCHandle_t			m_nMapFileID;
-		UGCHandle_t			m_nMapThumbnailFileID;
-		PublishedFileId_t	m_nMapID;
+		uint64			m_nMapFileID;
+		uint64			m_nMapThumbnailFileID;
+		uint64			m_nMapID;
 	};
 
 };
