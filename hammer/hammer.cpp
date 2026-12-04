@@ -2598,7 +2598,7 @@ void CHammer::Autosave( void )
 		APP()->GetDirectory(DIR_AUTOSAVE, szRootDir);
 		CString strAutosaveDirectory( szRootDir );
 
-		//expand the path if $SteamUserDir etc are used for SDK users
+		// Expand SDK deployment path macros when creating autosave paths
 		if ( CGameConfigManager::IsSDKDeployment() )
 		{
 			EditorUtil_ConvertPath(strAutosaveDirectory, true);
