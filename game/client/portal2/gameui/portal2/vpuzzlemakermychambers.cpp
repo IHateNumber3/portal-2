@@ -83,7 +83,9 @@ CPuzzleMakerMyChambers::CPuzzleMakerMyChambers( Panel *pParent, const char *pPan
 						m_pLblStatPublished( NULL ),
 						m_pLblStatPublishedData( NULL ),
 						m_pLblStatRating( NULL ),
+#ifndef NO_STEAM
 						m_pRatingItem( NULL ),
+#endif
 						m_pPuzzleListSpinner( NULL ),
 						m_pThumbnailSpinner( NULL ),
 						m_bDeferredFinishCompleted( false )
@@ -175,7 +177,9 @@ void CPuzzleMakerMyChambers::ApplySchemeSettings( vgui::IScheme *pScheme )
 	m_pLblStatPublished		= dynamic_cast< vgui::Label * >( FindChildByName( "LblChamberStatLastPublished" ) );
 	m_pLblStatPublishedData	= dynamic_cast< vgui::Label * >( FindChildByName( "LblChamberStatLastPublishedData" ) );	
 	m_pLblStatRating		= dynamic_cast< vgui::Label * >( FindChildByName( "LblChamberStatRating" ) );
+#ifndef NO_STEAM
 	m_pRatingItem			= dynamic_cast< IconRatingItem * >( FindChildByName( "RatingsItem" ) );
+#endif
 	m_pPuzzleListSpinner	= dynamic_cast< vgui::ImagePanel* >( FindChildByName( "PuzzleListSpinner" ) );
 	m_pThumbnailSpinner		= dynamic_cast< vgui::ImagePanel* >( FindChildByName( "ThumbnailSpinner" ) );
 
@@ -249,8 +253,10 @@ void CPuzzleMakerMyChambers::ShowPuzzleInformation( bool bShow )
 	if ( m_pLblStatRating )
 		m_pLblStatRating->SetVisible( bShow );
 
+#ifndef NO_STEAM
 	if ( m_pRatingItem )
 		m_pRatingItem->SetVisible( bShow );
+#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -931,8 +937,10 @@ void CPuzzleMakerMyChambers::SetupChamberInformation( int nIndex )
 		m_pLblStatPublished->SetEnabled( false );
 		m_pLblStatPublishedData->SetEnabled( false );
 		m_pLblStatRating->SetEnabled( false );
+#ifndef NO_STEAM
 		m_pRatingItem->SetEnabled( false );
 		m_pRatingItem->SetRating( 0.0f );
+#endif
 		m_pLblStatPublishedData->SetText( L"" );
 		
 		return;
@@ -978,8 +986,10 @@ void CPuzzleMakerMyChambers::SetupChamberInformation( int nIndex )
 		m_pLblStatPublished->SetEnabled( false );
 		m_pLblStatPublishedData->SetEnabled( false );
 		m_pLblStatRating->SetEnabled( false );
+#ifndef NO_STEAM
 		m_pRatingItem->SetEnabled( false );
 		m_pRatingItem->SetRating( 0.0f );
+#endif
 		m_pLblStatPublishedData->SetText( L"" );
 	}
 }
