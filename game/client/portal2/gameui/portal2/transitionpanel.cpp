@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -409,8 +409,11 @@ void CBaseModTransitionPanel::ScanTilesForTransition()
 		m_nFrameCount++;
 	}
 
-	bool bOverlayActive = ( CUIGameData::Get() && ( CUIGameData::Get()->IsXUIOpen() || CUIGameData::Get()->IsSteamOverlayActive() ) ) ||
-							CBaseModPanel::GetSingleton().IsOpaqueOverlayActive();
+	bool bOverlayActive = ( CUIGameData::Get() && CUIGameData::Get()->IsXUIOpen() );
+#ifndef NO_STEAM
+	bOverlayActive = bOverlayActive || ( CUIGameData::Get() && CUIGameData::Get()->IsSteamOverlayActive() );
+#endif
+	bOverlayActive = bOverlayActive || CBaseModPanel::GetSingleton().IsOpaqueOverlayActive();
 	if ( m_bTransitionActive && ( bOverlayActive || !m_bAllowTransitions ) )
 	{
 		// when the overlay is active, abort the starting the starting effect
