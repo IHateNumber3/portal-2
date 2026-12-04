@@ -254,6 +254,8 @@ void ClientMenuManagerPlaytest::Flush( void )
 }
 
 
+
+#ifndef NO_STEAM
 void ShiftSteamControllerInput( bool bRadialMode )
 {
 	if( bIsQuckPingOpening )
@@ -278,6 +280,10 @@ void ShiftSteamControllerInput( bool bRadialMode )
 		pRadialMenu->SetSteamControllerModeShiftState( nSlot, bRadialMode );
 	}
 }
+#else
+	(void)bRadialMode;
+#endif // NO_STEAM
+
 
 void ShowRadialMenuPanel( bool bShow )
 {
