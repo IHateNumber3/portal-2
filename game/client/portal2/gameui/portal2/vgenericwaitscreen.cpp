@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -56,7 +56,7 @@ BaseClass( parent, panelName, false, false, false )
 
 	SetFooterEnabled( true );
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	m_hTargetFileHandle = k_UGCHandleInvalid;
 #endif // PORTAL2_PUZZLEMAKER
 }
@@ -154,7 +154,7 @@ void GenericWaitScreen::ClearData()
 	m_pfnMaxTimeOut = NULL;
 	m_bClose = false;
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	m_hTargetFileHandle = k_UGCHandleInvalid;
 #endif // PORTAL2_PUZZLEMAKER
 }
@@ -183,7 +183,7 @@ void GenericWaitScreen::SetDataSettings( KeyValues *pSettings )
 	m_pAsyncOperationAbortable = ( IMatchAsyncOperation * ) pSettings->GetPtr( "options/asyncoperation", NULL );
 	m_pWaitscreenCallbackInterface = ( IWaitscreenCallbackInterface * ) pSettings->GetPtr( "options/waitscreencallback", NULL );
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	m_hTargetFileHandle = pSettings->GetUint64( "options/filehandle", k_UGCHandleInvalid );
 #endif // PORTAL2_PUZZLEMAKER
 }
@@ -228,7 +228,7 @@ void GenericWaitScreen::ApplySchemeSettings( vgui::IScheme * pScheme )
 	m_pWorkingAnim = new ImagePanel( this, "WorkingAnim" );
 	if ( m_pWorkingAnim )
 	{
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 		const char *lpszSpinnerImage = ( m_hTargetFileHandle != k_UGCHandleInvalid ) ? "progress" : "spinner";
 		m_flCustomProgress = -1.f; // init to not use
 		m_pWorkingAnim->SetImage( lpszSpinnerImage );
@@ -254,7 +254,7 @@ void GenericWaitScreen::ClockAnim()
 	if ( m_pWorkingAnim == NULL )
 		return;
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	// Update our progress bar version if we have one
 	if ( m_hTargetFileHandle != k_UGCHandleInvalid )
 	{
@@ -438,7 +438,7 @@ void GenericWaitScreen::UpdateFooter()
 	}
 }
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 void GenericWaitScreen::SetTargetFileHandle( UGCHandle_t hFileHandle, float flCustomProgress /*= -1.f*/ )
 {
 	m_hTargetFileHandle = hFileHandle;
