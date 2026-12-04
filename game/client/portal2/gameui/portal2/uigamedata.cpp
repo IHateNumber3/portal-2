@@ -1069,7 +1069,7 @@ void CUIGameData::Steam_OnPersonaStateChanged( PersonaStateChange_t *pParam )
 	}
 }
 
-#ifdef _PS3
+#if defined( _PS3 ) && !defined( NO_STEAM )
 static char const *g_szConnectionToSteamReason = NULL;
 static char const *g_szConnectionToSteamGameMode = NULL;
 static int g_nConnectionToSteamReasonResetMsgId = 0;
