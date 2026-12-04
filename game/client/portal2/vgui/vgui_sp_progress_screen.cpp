@@ -1,4 +1,4 @@
-//========= Copyright © Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -8,7 +8,7 @@
 #include "vgui_controls/label.h"
 #include <vgui/isurface.h>
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 #include "puzzlemaker/puzzlemaker.h"
 #include "ugc_file_info_manager.h"
 #include "gameui/portal2/basemodui.h"
@@ -41,7 +41,7 @@ private:
 
 
 	Label *m_pLevelProgressLabel;
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	void InitCommunityTagData( void );
 	void UpdateCommunityLevelData( void );
 	int GetInfoIconForTag( const char *pszTag );
@@ -82,14 +82,14 @@ CVGUI_SP_ProgressSignScreen::CVGUI_SP_ProgressSignScreen( Panel *parent, const c
 				  m_nCurrentLevel( 0 ),
 				  m_nTotalLevels( 0 ),
 				  m_bInitializedLevelLabel( false )
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 				  ,
 				  m_pLevelNameLabel( NULL )
 #endif //PORTAL2_PUZZLEMAKER
 {
 	memset( m_pszCurrentLevelName, 0, sizeof( m_pszCurrentLevelName ) );
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	InitCommunityTagData();
 #endif // PORTAL2_PUZZLEMAKER
 }
@@ -128,7 +128,7 @@ void CVGUI_SP_ProgressSignScreen::ApplySchemeSettings( IScheme *pScheme )
 		m_pLevelProgressLabel->SetFgColor( Color( 0, 0, 0, 255 ) );
 	}
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	m_pLevelNameLabel = (Label *) FindChildByName( "LevelNameLabel" );
 	if ( m_pLevelNameLabel )
 	{
@@ -149,7 +149,7 @@ void CVGUI_SP_ProgressSignScreen::UpdateLevelData( void )
 {
 	bool bIsCommunityMap = false;
 	
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	//If we are in a community map
 	if ( BASEMODPANEL_SINGLETON.GetCurrentCommunityMapID() != 0 || V_stristr( engine->GetLevelName(), "puzzlemaker" ) != NULL )
 	{
@@ -178,7 +178,7 @@ void CVGUI_SP_ProgressSignScreen::UpdateLevelData( void )
 	//Reset the data
 	ResetLevelData();
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	//If we are in a community map
 	if ( bIsCommunityMap )
 	{
@@ -320,7 +320,7 @@ void CVGUI_SP_ProgressSignScreen::OnTick( void )
 }
 
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 //-----------------------------------------------------------------------------
 // Purpose: Gets the icon data for the community map
 //-----------------------------------------------------------------------------
