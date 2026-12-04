@@ -1502,6 +1502,7 @@ void DeletePuzzle( void )
 	}
 }
 
+#ifndef NO_STEAM
 //-----------------------------------------------------------------------------
 // Purpose:	Pass this back up the chain
 //-----------------------------------------------------------------------------
@@ -1513,6 +1514,7 @@ void UnpublishPuzzle( void )
 		pSelf->UnpublishSelectedPuzzle();
 	}
 }
+#endif // !NO_STEAM
 
 //-----------------------------------------------------------------------------
 // Purpose:	Pop up a warning dialog, then continue if the user consents
