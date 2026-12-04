@@ -150,27 +150,30 @@ jobs:
       - name: Generate legacy library projects
         shell: pwsh
         run: |
+          # Use the Portal 2 game configuration, then explicitly add the
+          # standalone library projects. /<name> selects a VPC user command;
+          # +<name> adds a project to the active target set.
           $vpc = ".\\devtools\\bin\\vpc.exe"
-          $libraryProjects = @("bitmap", "blobulator", "vpklib")
-          foreach ($library in $libraryProjects) {
-            Write-Host "::group::Generating $library"
-            & $vpc "/$library" /win32 /2013 /define:NO_CEG /define:NO_STEAM
-            $vpcExitCode = $LASTEXITCODE
-            $generated = Get-ChildItem -Path $PWD -Filter "$library.vcxproj" -Recurse -File -ErrorAction SilentlyContinue |
+          & $vpc /portal2 /win32 /2013 /define:NO_CEG /define:NO_STEAM +bitmap +blobulator +vpklib
+          $vpcExitCode = $LASTEXITCODE
+
+          $expectedProjects = @{
+            bitmap = "bitmap.vcxproj"
+            blobulator = "Blobulator.vcxproj"
+            vpklib = "vpklib.vcxproj"
+          }
+          $libraryPaths = @{}
+          foreach ($library in $expectedProjects.Keys) {
+            $projectFile = $expectedProjects[$library]
+            $generated = Get-ChildItem -Path $PWD -Filter $projectFile -Recurse -File -ErrorAction SilentlyContinue |
               Select-Object -First 1
             if (!$generated) {
-              throw "VPC did not generate $library.vcxproj (exit code $vpcExitCode)"
+              throw "VPC did not generate $projectFile (VPC exit code $vpcExitCode). Check the VPC target selection above."
             }
-            Write-Host "Generated $($generated.FullName)"
-            Write-Host "::endgroup::"
+            $libraryPaths[$library] = $generated.FullName
+            Write-Host "Found generated library project: $($generated.FullName)"
           }
 
-          $libraryPaths = @{}
-          foreach ($library in $libraryProjects) {
-            $generated = Get-ChildItem -Path $PWD -Filter "$library.vcxproj" -Recurse -File -ErrorAction SilentlyContinue |
-              Select-Object -First 1
-            $libraryPaths[$library] = $generated.FullName
-          }
           "BITMAP_PROJECT=$($libraryPaths['bitmap'])" >> $env:GITHUB_ENV
           "BLOBULATOR_PROJECT=$($libraryPaths['blobulator'])" >> $env:GITHUB_ENV
           "VPKLIB_PROJECT=$($libraryPaths['vpklib'])" >> $env:GITHUB_ENV
