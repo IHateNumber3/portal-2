@@ -208,9 +208,7 @@ void CPuzzleMakerSaveDialog::ApplySchemeSettings( IScheme *pScheme )
 	UpdateFooter();
 
 #ifndef NO_STEAM
-#ifndef NO_STEAM
 	g_pInputSystem->ActivateSteamControllerActionSetForSlot( STEAM_CONTROLLER_HANDLE_ALL_CONTROLLERS, GAME_ACTION_SET_PUZZLEMAKER );
-#endif // NO_STEAM
 #endif // NO_STEAM
 
 }
@@ -501,6 +499,7 @@ else if( !V_stricmp( pszCommand, "PuzzleMaker_SaveDialog_PublishFriends" ) )
 
 void CPuzzleMakerSaveDialog::OnKeyCodePressed( vgui::KeyCode code )
 {
+#ifndef NO_STEAM
 	if ( m_bDaisyWheelActive && IsSteamControllerCode( code ) )
 	{
 		// While Daisywheel is active, eat all input
@@ -511,6 +510,7 @@ void CPuzzleMakerSaveDialog::OnKeyCodePressed( vgui::KeyCode code )
 		}
 		return;
 	}
+#endif // NO_STEAM
 
 	int iUserSlot = GetJoystickForCode( code );
 	CBaseModPanel::GetSingleton().SetLastActiveUserId( iUserSlot );
@@ -518,15 +518,21 @@ void CPuzzleMakerSaveDialog::OnKeyCodePressed( vgui::KeyCode code )
 	switch( GetBaseButtonCode( code ) )
 	{
 	case KEY_XBUTTON_A:
+#ifndef NO_STEAM
 	case STEAMCONTROLLER_A:
+#endif // NO_STEAM
 		SaveButtonPressed();
 		return;
 	case KEY_XBUTTON_Y:
+#ifndef NO_STEAM
 	case STEAMCONTROLLER_Y:
+#endif // NO_STEAM
 		HandleControllerTextInput();
 		return;
 	case KEY_XBUTTON_B:
+#ifndef NO_STEAM
 	case STEAMCONTROLLER_B:
+#endif // NO_STEAM
 		CBaseModPanel::GetSingleton().PlayUISound( UISOUND_BACK );
 
 		// These all happen from INSIDE the editor, so we just close all the way out
@@ -549,10 +555,12 @@ void CPuzzleMakerSaveDialog::OnKeyCodePressed( vgui::KeyCode code )
 
 	BaseClass::OnKeyCodePressed( code );
 
+#ifndef NO_STEAM
 	if ( g_pInputSystem->IsSteamControllerActive() )
 	{
 		::input->SetLastUsedInput( LASTINPUT_STEAMCONTROLLER );
 	}
+#endif // NO_STEAM
 }
 
 #if !defined( _GAMECONSOLE ) && !defined( NO_STEAM )
@@ -594,9 +602,9 @@ void CPuzzleMakerSaveDialog::OnGamepadTextInputDismissed( GamepadTextInputDismis
 
 
 
-#ifndef NO_STEAM
 void CPuzzleMakerSaveDialog::HandleControllerTextInput()
 {
+#ifndef NO_STEAM
 	if ( steamapicontext && steamapicontext->SteamUtils() )
 	{
 		if ( m_pChamberNameTextEntry->HasFocus() )
@@ -614,10 +622,10 @@ void CPuzzleMakerSaveDialog::HandleControllerTextInput()
 			}
 		}
 	}
-}
 #else
 	m_bDaisyWheelActive = false;
 #endif // NO_STEAM
+}
 
 
 
