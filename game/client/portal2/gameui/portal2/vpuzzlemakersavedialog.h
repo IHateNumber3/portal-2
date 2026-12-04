@@ -13,9 +13,6 @@
 
 class CDialogListButton;
 
-#ifdef NO_STEAM
-enum ERemoteStoragePublishedFileVisibility { k_ERemoteStoragePublishedFileVisibilityPublic = 0, k_ERemoteStoragePublishedFileVisibilityFriendsOnly = 1, k_ERemoteStoragePublishedFileVisibilityPrivate = 2 };
-#endif // NO_STEAM
 
 namespace BaseModUI
 {
