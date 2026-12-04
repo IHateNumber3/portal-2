@@ -95,7 +95,9 @@ CPuzzleMakerSaveDialog::CPuzzleMakerSaveDialog( Panel *pParent, const char *pPan
 						m_pPublishDescriptionLabel( NULL ),
 						m_pChamberImagePanel( NULL ),
 						m_nScreenshotID( -1 ),
+#ifndef NO_STEAM
 						m_eVisibility( k_ERemoteStoragePublishedFileVisibilityPublic )
+#endif
 #if !defined( _GAMECONSOLE ) && !defined( NO_STEAM )
 						, m_CallbackGamepadTextInputDismissed( this, &CPuzzleMakerSaveDialog::OnGamepadTextInputDismissed )
 #endif
@@ -205,7 +207,9 @@ void CPuzzleMakerSaveDialog::ApplySchemeSettings( IScheme *pScheme )
 
 	UpdateFooter();
 
+#ifndef NO_STEAM
 	g_pInputSystem->ActivateSteamControllerActionSetForSlot( STEAM_CONTROLLER_HANDLE_ALL_CONTROLLERS, GAME_ACTION_SET_PUZZLEMAKER );
+#endif // NO_STEAM
 
 }
 
@@ -459,7 +463,8 @@ void CPuzzleMakerSaveDialog::OnCommand( char const *pszCommand )
 		OnKeyCodePressed( ButtonCodeToJoystickButtonCode( KEY_XBUTTON_B, CBaseModPanel::GetSingleton().GetLastActiveUserId() ) );
 		return;
 	}
-	else if( !V_stricmp( pszCommand, "PuzzleMaker_SaveDialog_PublishFriends" ) )
+	#ifndef NO_STEAM
+else if( !V_stricmp( pszCommand, "PuzzleMaker_SaveDialog_PublishFriends" ) )
 	{
 		if ( m_pPublishDescriptionLabel )
 		{
@@ -487,6 +492,7 @@ void CPuzzleMakerSaveDialog::OnCommand( char const *pszCommand )
 		m_eVisibility = k_ERemoteStoragePublishedFileVisibilityPrivate;
 	}
 
+#endif // NO_STEAM
 	BaseClass::OnCommand( pszCommand );
 }
 
