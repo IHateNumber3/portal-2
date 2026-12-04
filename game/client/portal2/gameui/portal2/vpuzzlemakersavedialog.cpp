@@ -209,9 +209,7 @@ void CPuzzleMakerSaveDialog::ApplySchemeSettings( IScheme *pScheme )
 
 #ifndef NO_STEAM
 #ifndef NO_STEAM
-#ifndef NO_STEAM
 	g_pInputSystem->ActivateSteamControllerActionSetForSlot( STEAM_CONTROLLER_HANDLE_ALL_CONTROLLERS, GAME_ACTION_SET_PUZZLEMAKER );
-#endif // NO_STEAM
 #endif // NO_STEAM
 #endif // NO_STEAM
 
@@ -775,7 +773,9 @@ void CPuzzleMakerSaveDialog::SaveButtonPressed()
 
 void CPuzzleMakerSaveDialog::CloseUI()
 {
+#ifndef NO_STEAM
 	g_pInputSystem->ActivateSteamControllerActionSetForSlot( STEAM_CONTROLLER_HANDLE_ALL_CONTROLLERS, GAME_ACTION_SET_PUZZLEMAKER );
+#endif // NO_STEAM
 
 	GameUI().AllowEngineHideGameUI();
 	engine->ExecuteClientCmd("gameui_hide");
