@@ -156,6 +156,9 @@ jobs:
           $libraryProjects = [ordered]@{
             tier1 = "tier1.vcxproj"
             mathlib = "mathlib.vcxproj"
+            blobulator = "blobulator.vcxproj"
+            meshutils = "meshutils.vcxproj"
+            vpklib = "vpklib.vcxproj"
             tier2 = "tier2.vcxproj"
             tier3 = "tier3.vcxproj"
             bitmap = "bitmap.vcxproj"
@@ -202,6 +205,9 @@ jobs:
           $libraries = @(
             $env:TIER1_PROJECT,
             $env:MATHLIB_PROJECT,
+            $env:BLOBULATOR_PROJECT,
+            $env:MESHUTILS_PROJECT,
+            $env:VPKLIB_PROJECT,
             $env:TIER2_PROJECT,
             $env:TIER3_PROJECT,
             $env:BITMAP_PROJECT,
@@ -226,6 +232,28 @@ jobs:
             if ($buildExitCode -ne 0) {
               throw "MSBuild failed rebuilding client dependency library $project with exit code $buildExitCode"
             }
+
+            # VPC projects can emit an archive beside the project while the
+            # client links the canonical lib/public or lib/common archive.
+            # Publish the freshly rebuilt archive to the exact linker path.
+            $libraryName = [IO.Path]::GetFileNameWithoutExtension($project)
+            $projectDirectory = Split-Path -Parent $project
+            $builtLibrary = Join-Path $projectDirectory "$configuration\$libraryName.lib"
+            if (!(Test-Path -LiteralPath $builtLibrary)) {
+              $builtLibrary = Get-ChildItem -Path $projectDirectory -Filter "$libraryName.lib" -Recurse -File |
+                Where-Object { $_.FullName -notmatch "[\\/]lib[\\/](public|common)[\\/]" } |
+                Sort-Object LastWriteTime -Descending |
+                Select-Object -First 1 -ExpandProperty FullName
+            }
+            if ([string]::IsNullOrWhiteSpace($builtLibrary) -or !(Test-Path -LiteralPath $builtLibrary)) {
+              throw "Rebuilt archive was not found for $libraryName ($projectDirectory)"
+            }
+
+            $libraryDirectory = if ($libraryName -eq "blobulator") { "lib\common" } else { "lib\public" }
+            $destination = Join-Path $PWD "$libraryDirectory\$libraryName.lib"
+            New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
+            Copy-Item -LiteralPath $builtLibrary -Destination $destination -Force
+            Write-Host "Published rebuilt archive: $destination"
           }
 
       - name: Compile Portal 2 projects
