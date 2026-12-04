@@ -93,9 +93,6 @@ private:
 	Color m_TextEntryBoxFocusBgColor;
 	Color m_TextEntryBoxNonFocusFgColor;
 	Color m_TextEntryBoxNonFocusBgColor;
-
-	ERemoteStoragePublishedFileVisibility m_eVisibility;
-	
 	bool m_bDaisyWheelActive;
 	bool m_bDaisyWheelFinished;
 };
