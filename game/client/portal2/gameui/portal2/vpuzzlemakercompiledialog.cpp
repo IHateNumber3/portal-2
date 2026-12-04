@@ -256,6 +256,7 @@ void CompileErrorHelpPressed()
 			pConfirmation->SetUsageData( data );
 		}
 	}
+#endif // !NO_STEAM
 }
 
 
