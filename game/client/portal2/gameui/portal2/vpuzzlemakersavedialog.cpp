@@ -94,9 +94,9 @@ CPuzzleMakerSaveDialog::CPuzzleMakerSaveDialog( Panel *pParent, const char *pPan
 						m_pPublishListButton( NULL ),
 						m_pPublishDescriptionLabel( NULL ),
 						m_pChamberImagePanel( NULL ),
-						m_nScreenshotID( -1 ),
+						m_nScreenshotID( -1 )
 #ifndef NO_STEAM
-						m_eVisibility( k_ERemoteStoragePublishedFileVisibilityPublic )
+						, m_eVisibility( k_ERemoteStoragePublishedFileVisibilityPublic )
 #endif
 #if !defined( _GAMECONSOLE ) && !defined( NO_STEAM )
 						, m_CallbackGamepadTextInputDismissed( this, &CPuzzleMakerSaveDialog::OnGamepadTextInputDismissed )
@@ -208,7 +208,9 @@ void CPuzzleMakerSaveDialog::ApplySchemeSettings( IScheme *pScheme )
 	UpdateFooter();
 
 #ifndef NO_STEAM
+#ifndef NO_STEAM
 	g_pInputSystem->ActivateSteamControllerActionSetForSlot( STEAM_CONTROLLER_HANDLE_ALL_CONTROLLERS, GAME_ACTION_SET_PUZZLEMAKER );
+#endif // NO_STEAM
 #endif // NO_STEAM
 
 }
