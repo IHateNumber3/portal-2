@@ -364,7 +364,7 @@ jobs:
             # Ask MSVC to print every library path it searches and the archive
             # from which each symbol is resolved. This makes duplicate/stale
             # bitmap.lib selection visible in the uploaded build log.
-            & msbuild $project /m /t:Build "/p:Configuration=$configuration" /p:Platform=Win32 /p:PlatformToolset=v142 /p:WindowsTargetPlatformVersion=10.0 /p:BuildProjectReferences=false /p:PreBuildEventUseInBuild=false /p:PostBuildEventUseInBuild=false /p:LinkShowProgress=LinkVerboseLib /v:minimal /fl "/flp:logfile=windows-build.log;verbosity=normal"
+            & msbuild $project /m /t:Build "/p:Configuration=$configuration" /p:Platform=Win32 /p:PlatformToolset=v142 /p:WindowsTargetPlatformVersion=10.0 /p:BuildProjectReferences=false /p:PreBuildEventUseInBuild=false /p:PostBuildEventUseInBuild=false /p:ShowProgress=LinkVerboseLib /v:minimal /fl "/flp:logfile=windows-build.log;verbosity=normal"
             $buildExitCode = $LASTEXITCODE
             Write-Host "::endgroup::"
 
