@@ -6,7 +6,7 @@
 #ifndef C_COMMUNITY_COOP_H
 #define C_COMMUNITY_COOP_H
 
-#ifdef PORTAL2_PUZZLEMAKER
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 
 #include "igamesystem.h"
 #include "matchmaking/imatchframework.h"
