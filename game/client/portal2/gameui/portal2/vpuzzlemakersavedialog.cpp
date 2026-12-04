@@ -550,9 +550,11 @@ void CPuzzleMakerSaveDialog::OnKeyCodePressed( vgui::KeyCode code )
 			Close();
 		}
 		return;
+#ifndef NO_STEAM
 	case KEY_XBUTTON_X:
 		ViewButtonPressed();
 		return;
+#endif // NO_STEAM
 	}
 
 	BaseClass::OnKeyCodePressed( code );
@@ -742,7 +744,11 @@ void CPuzzleMakerSaveDialog::SaveButtonPressed()
 		case PUZZLEMAKER_SAVE_PUBLISHFROMPAUSE:
 			{
 				g_pPuzzleMaker->SavePuzzle( false );
+#ifndef NO_STEAM
 				PublishButtonPressed();
+#else
+				CloseUI();
+#endif // NO_STEAM
 			}
 			break;
 		case PUZZLEMAKER_SAVE_JOIN_COOP_GAME:
