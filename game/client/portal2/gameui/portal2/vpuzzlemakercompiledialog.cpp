@@ -228,6 +228,7 @@ void CPuzzleMakerCompileDialog::CompileFailed( int nFailedErrorCode, const char 
 
 void CompileErrorHelpPressed()
 {
+#ifndef NO_STEAM
 	if ( steamapicontext && steamapicontext->SteamFriends() )
 	{
 		if( steamapicontext->SteamUtils() && steamapicontext->SteamUtils()->IsOverlayEnabled() )
