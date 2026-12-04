@@ -191,7 +191,7 @@ jobs:
           }
 
           foreach ($library in $libraryProjects.Keys) {
-            $variable = ($library -replace '([a-z])([A-Z])', '$1_$2').ToUpperInvariant() + "_PROJECT"
+            $variable = $library.ToUpperInvariant() + "_PROJECT"
             "$variable=$($libraryPaths[$library])" >> $env:GITHUB_ENV
           }
 
