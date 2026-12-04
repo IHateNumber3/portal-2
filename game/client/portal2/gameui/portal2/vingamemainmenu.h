@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -71,7 +71,7 @@ private:
 	void	SetupPartnerInScience();
 	void	UpdateSaveState();
 
-#if defined( PORTAL2_PUZZLEMAKER )	
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	void	ProceedToNextMap();
 	void	OnSkipSinglePlayer( const PublishedFileInfo_t *pNextMapFileInfo );
 	void	OnSkipCoop( const PublishedFileInfo_t *pNextMapFileInfo );
