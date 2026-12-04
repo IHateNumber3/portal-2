@@ -1696,20 +1696,18 @@ void InGameMainMenu::SetupPartnerInScience()
 bool InGameMainMenu::IsInCoopGame() const
 {
 #if defined( PORTAL2_PUZZLEMAKER )
-	if( g_pPuzzleMaker->GetActive() )
+	if ( g_pPuzzleMaker->GetActive() )
 	{
 		return false;
 	}
-
 #ifndef NO_STEAM
-#ifndef NO_STEAM
-	if ( BASEMODPANEL_SINGLETON.IsCommunityCoop()
+	if ( BASEMODPANEL_SINGLETON.IsCommunityCoop() )
 	{
 		return false;
 	}
 #endif // !NO_STEAM
-#endif
-	return (GameRules() && GameRules()->IsMultiplayer());
+#endif // PORTAL2_PUZZLEMAKER
+	return ( GameRules() && GameRules()->IsMultiplayer() );
 }
 
 #if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
