@@ -14,7 +14,7 @@ $Configuration
 	$Compiler
 	{
 		$AdditionalIncludeDirectories		".;$BASE;$SRCDIR\common\shaderdll,$SRCDIR\common\iostream;$SRCDIR\dx9sdk\include;$SRCDIR\engine;$SRCDIR\game\shared;$SRCDIR\utils\common;$SRCDIR\public\wintab\include"
-		$PreprocessorDefinitions			"$BASE;VALVE;PROTECTED_THINGS_DISABLE;VERSION_SAFE_STEAM_API_INTERFACES"
+		$PreprocessorDefinitions			"$BASE;VALVE;PROTECTED_THINGS_DISABLE;NO_STEAM"
 		$Create/UsePrecompiledHeader		"Use Precompiled Header (/Yu)"
 		$AdditionalOptions					"/EHa /MP"
 	}
