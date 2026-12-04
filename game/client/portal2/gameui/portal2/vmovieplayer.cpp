@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -222,11 +222,17 @@ void CMoviePlayer::RunFrame()
 			CloseMovieAndStartExit();
 			m_flMovieExitTime = Plat_FloatTime();
 		}
-		else if ( CUIGameData::Get() && ( CUIGameData::Get()->IsXUIOpen() || CUIGameData::Get()->IsSteamOverlayActive() ) )
+		else if ( CUIGameData::Get() && CUIGameData::Get()->IsXUIOpen() )
 		{
 			// start a graceful exit
 			CloseMovieAndStartExit();
 		}
+#ifndef NO_STEAM
+		else if ( CUIGameData::Get() && CUIGameData::Get()->IsSteamOverlayActive() )
+		{
+			CloseMovieAndStartExit();
+		}
+#endif
 	}
 }
 
