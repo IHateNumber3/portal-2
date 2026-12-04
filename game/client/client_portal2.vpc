@@ -5,6 +5,7 @@
 //-----------------------------------------------------------------------------
 
 $Macro GAMENAME 			"portal2"
+$Macro NO_STEAM			1
 $Macro GENERATED_PROTO_DIR	"$SRCDIR\game\client\portal2\generated_proto"
 
 $Include "client_portal_base.vpc"
