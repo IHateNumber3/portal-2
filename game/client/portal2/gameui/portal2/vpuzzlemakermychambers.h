@@ -159,7 +159,6 @@ namespace BaseModUI {
 		vgui::ImagePanel		*m_pAutoSaveInfoImage;
 		vgui::ImagePanel		*m_pPuzzleListSpinner;
 		vgui::ImagePanel		*m_pThumbnailSpinner;
-		IconRatingItem			*m_pRatingItem;
 		friend class CChamberListItem;
 
 		struct AsyncPuzzleInfoRequest_t
