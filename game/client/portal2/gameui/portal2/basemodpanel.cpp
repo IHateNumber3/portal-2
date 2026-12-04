@@ -130,7 +130,9 @@
 #include "utlmap.h"
 
 #if defined( PORTAL2_PUZZLEMAKER )
+#ifndef NO_STEAM
 #include "vplaytestuploadwait.h"
+#endif
 #include "vpuzzlemakermenu.h"
 #include "vpuzzlemakermychambers.h"
 #include "vpuzzlemakerexitconfirmation.h"
@@ -988,9 +990,11 @@ CBaseModFrame* CBaseModPanel::OpenWindow( const WINDOW_TYPE & wt, CBaseModFrame 
 			m_Frames[ wt ] = new CPlaytestDemosDialog( this, "PlaytestDemosDialog" );
 			break;
 #endif
+#ifndef NO_STEAM
 		case WT_PLAYTESTUPLOADWAIT:
 			m_Frames[ wt ] = new CPlaytestUploadWait( this, "PlaytestUploadWait" );
 			break;
+#endif
 		case WT_EDITORMAINMENU:
 			m_Frames[ wt ] = new CPuzzleMakerMenu( this, "PuzzleMakerMenu" );
 			SetForceUseAlternateTileSet( true );
