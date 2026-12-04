@@ -280,8 +280,6 @@ void ShiftSteamControllerInput( bool bRadialMode )
 		pRadialMenu->SetSteamControllerModeShiftState( nSlot, bRadialMode );
 	}
 }
-#else
-	(void)bRadialMode;
 #endif // NO_STEAM
 
 
@@ -314,11 +312,13 @@ CRadialMenuPanel::CRadialMenuPanel(IViewPort *pViewPort) : BaseClass(NULL, PANEL
 void CRadialMenuPanel::ShowPanel( bool bShow )
 {
 	ASSERT_LOCAL_PLAYER_RESOLVABLE();
+#ifndef NO_STEAM
 	if ( g_pInputSystem->GetControllerTypeForSlot( GET_ACTIVE_SPLITSCREEN_SLOT() ) == INPUT_TYPE_STEAMCONTROLLER )
 	{
 		ShiftSteamControllerInput( bShow );
 		return;
 	}
+#endif // NO_STEAM
 	if ( g_pInputSystem->GetControllerTypeForSlot( GET_ACTIVE_SPLITSCREEN_SLOT() ) == INPUT_TYPE_X360 )
 		return;
 	if ( BaseClass::IsVisible() == bShow )
