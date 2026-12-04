@@ -70,8 +70,10 @@ BaseClass( pParent, pPanelName ), m_pAvatar( NULL ), m_nSteamID( 0 )
 	m_pAvatarSpinner = NULL;
 	m_flRetryAvatarTime = -1.0f;
 
+#ifndef NO_STEAM
 	// clear the community map id
 	BASEMODPANEL_SINGLETON.SetCurrentCommunityMapID( 0 );
+#endif
 
 	SetFooterEnabled( true );
 	UpdateFooter();
@@ -236,6 +238,7 @@ void CPuzzleMakerMenu::OnCommand(const char *command)
 	{
 		OnKeyCodePressed( ButtonCodeToJoystickButtonCode( KEY_XBUTTON_B, CBaseModPanel::GetSingleton().GetLastActiveUserId() ) );
 	}
+#ifndef NO_STEAM
 	else if ( !V_stricmp( "PlayTestChambers", command ) )
 	{
 		BASEMODPANEL_SINGLETON.SetCommunityMapQueueMode( QUEUEMODE_USER_QUEUE );
@@ -246,6 +249,7 @@ void CPuzzleMakerMenu::OnCommand(const char *command)
 		BASEMODPANEL_SINGLETON.SetCommunityMapQueueMode( QUEUEMODE_USER_COOP_QUEUE );
 		CBaseModPanel::GetSingleton().OpenWindow( WT_COMMUNITYMAP, this, true );
 	}
+#endif // !NO_STEAM
 	else if ( !V_stricmp( "MyChambers", command ) )
 	{
 		CBaseModPanel::GetSingleton().OpenWindow( WT_EDITORCHAMBERLIST, this, true );
@@ -287,6 +291,7 @@ void CPuzzleMakerMenu::OnThink()
 	// if we didn't find the avatar right off keep trying
 	if ( m_flRetryAvatarTime > 0.0f && m_flRetryAvatarTime < gpGlobals->curtime )
 	{
+#ifndef NO_STEAM
 		if ( m_pAvatar == NULL && m_pEmployeeImage != NULL && steamapicontext && steamapicontext->SteamUser() )
 		{
 			m_pAvatar = BaseModUI::CUIGameData::Get()->AccessAvatarImage( m_nSteamID, BaseModUI::CUIGameData::kAvatarImageRequest, CGameUiAvatarImage::LARGE );
@@ -303,6 +308,7 @@ void CPuzzleMakerMenu::OnThink()
 				}
 			}
 		}
+#endif // !NO_STEAM
 	}
 
 	BaseClass::OnThink();
@@ -337,7 +343,9 @@ vgui::Panel *CPuzzleMakerMenu::NavigateBack( void )
 		engine->GetScreenSize( w, h );
 		g_pInputSystem->SetCursorPosition( w * 0.25, h >> 1 );
 	}
+#ifndef NO_STEAM
 	BASEMODPANEL_SINGLETON.SetCommunityMapQueueMode( QUEUEMODE_INVALID );
+#endif
 	BASEMODPANEL_SINGLETON.SetForceUseAlternateTileSet( false );
 	BASEMODPANEL_SINGLETON.GetTransitionEffectPanel()->SetExpectedDirection( false, WT_EDITORMAINMENU );
 	return BaseClass::NavigateBack();
