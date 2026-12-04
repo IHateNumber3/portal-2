@@ -150,25 +150,25 @@ jobs:
       - name: Generate legacy library projects
         shell: pwsh
         run: |
-          # Use the Portal 2 game configuration, then explicitly add the
-          # standalone library projects. /<name> selects a VPC user command;
-          # +<name> adds a project to the active target set.
+          # VPC selects project groups with +<group>; /bitmap is a game selector
+          # and therefore produces an empty target set. The existing "port"
+          # group contains bitmap, blobulator and vpklib.
           $vpc = ".\\devtools\\bin\\vpc.exe"
-          & $vpc /portal2 /win32 /2013 /define:NO_CEG /define:NO_STEAM +bitmap +blobulator +vpklib
+          & $vpc /portal2 /win32 /2013 /define:NO_CEG /define:NO_STEAM +port
           $vpcExitCode = $LASTEXITCODE
 
-          $expectedProjects = @{
+          $libraryProjects = @{
             bitmap = "bitmap.vcxproj"
             blobulator = "Blobulator.vcxproj"
             vpklib = "vpklib.vcxproj"
           }
           $libraryPaths = @{}
-          foreach ($library in $expectedProjects.Keys) {
-            $projectFile = $expectedProjects[$library]
+          foreach ($library in $libraryProjects.Keys) {
+            $projectFile = $libraryProjects[$library]
             $generated = Get-ChildItem -Path $PWD -Filter $projectFile -Recurse -File -ErrorAction SilentlyContinue |
               Select-Object -First 1
             if (!$generated) {
-              throw "VPC did not generate $projectFile (VPC exit code $vpcExitCode). Check the VPC target selection above."
+              throw "VPC did not generate $projectFile (VPC exit code $vpcExitCode)"
             }
             $libraryPaths[$library] = $generated.FullName
             Write-Host "Found generated library project: $($generated.FullName)"
@@ -177,6 +177,10 @@ jobs:
           "BITMAP_PROJECT=$($libraryPaths['bitmap'])" >> $env:GITHUB_ENV
           "BLOBULATOR_PROJECT=$($libraryPaths['blobulator'])" >> $env:GITHUB_ENV
           "VPKLIB_PROJECT=$($libraryPaths['vpklib'])" >> $env:GITHUB_ENV
+
+          if ($vpcExitCode -ne 0) {
+            Write-Warning "VPC returned $vpcExitCode, but all three library projects exist. Continuing with direct MSBuild."
+          }
 
       - name: Rebuild legacy libraries with the active MSVC toolset
         shell: pwsh
