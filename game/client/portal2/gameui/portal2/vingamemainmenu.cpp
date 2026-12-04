@@ -1702,7 +1702,8 @@ bool InGameMainMenu::IsInCoopGame() const
 	}
 
 #ifndef NO_STEAM
-	if ( BASEMODPANEL_SINGLETON.IsCommunityCoop() )
+#ifndef NO_STEAM
+	if ( BASEMODPANEL_SINGLETON.IsCommunityCoop()
 	{
 		return false;
 	}
