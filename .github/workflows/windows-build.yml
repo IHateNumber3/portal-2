@@ -147,19 +147,30 @@ jobs:
 
           Write-Host "Using legacy MSVC toolset: $($toolsets[0].FullName)"
 
-      - name: Generate legacy library projects
+      - name: Generate client dependency library projects
         shell: pwsh
         run: |
-          # Select only the three required VPC projects. Do not use a broad
-          # group: unrelated optional projects in that group may be absent.
+          # Regenerate every in-tree static library linked by client_base.vpc.
+          # The previous three-library pass left most VS2010 archives untouched.
           $vpc = ".\\devtools\\bin\\vpc.exe"
-          $libraryProjects = @{
+          $libraryProjects = [ordered]@{
+            tier1 = "tier1.vcxproj"
+            mathlib = "mathlib.vcxproj"
+            tier2 = "tier2.vcxproj"
+            tier3 = "tier3.vcxproj"
             bitmap = "bitmap.vcxproj"
-            blobulator = "blobulator.vcxproj"
-            vpklib = "vpklib.vcxproj"
+            bonesetup = "bonesetup.vcxproj"
+            choreoobjects = "choreoobjects.vcxproj"
+            dmxloader = "dmxloader.vcxproj"
+            matsys_controls = "matsys_controls.vcxproj"
+            particles = "particles.vcxproj"
+            raytrace = "raytrace.vcxproj"
+            vgui_controls = "vgui_controls.vcxproj"
+            videocfg = "videocfg.vcxproj"
+            vtf = "vtf.vcxproj"
           }
 
-          $libraryPaths = @{}
+          $libraryPaths = [ordered]@{}
           foreach ($library in $libraryProjects.Keys) {
             Write-Host "::group::Generating $library"
             & $vpc /portal2 /win32 /2013 /define:NO_CEG /define:NO_STEAM "+$library"
@@ -179,18 +190,30 @@ jobs:
             Write-Host "::endgroup::"
           }
 
-          "BITMAP_PROJECT=$($libraryPaths['bitmap'])" >> $env:GITHUB_ENV
-          "BLOBULATOR_PROJECT=$($libraryPaths['blobulator'])" >> $env:GITHUB_ENV
-          "VPKLIB_PROJECT=$($libraryPaths['vpklib'])" >> $env:GITHUB_ENV
+          foreach ($library in $libraryProjects.Keys) {
+            $variable = ($library -replace '([a-z])([A-Z])', '$1_$2').ToUpperInvariant() + "_PROJECT"
+            "$variable=$($libraryPaths[$library])" >> $env:GITHUB_ENV
+          }
 
-      - name: Rebuild legacy libraries with the active MSVC toolset
+      - name: Rebuild client dependency libraries with the active MSVC toolset
         shell: pwsh
         run: |
           $configuration = "${{ inputs.configuration }}"
           $libraries = @(
+            $env:TIER1_PROJECT,
+            $env:MATHLIB_PROJECT,
+            $env:TIER2_PROJECT,
+            $env:TIER3_PROJECT,
             $env:BITMAP_PROJECT,
-            $env:BLOBULATOR_PROJECT,
-            $env:VPKLIB_PROJECT
+            $env:BONESETUP_PROJECT,
+            $env:CHOREOOBJECTS_PROJECT,
+            $env:DMXLOADER_PROJECT,
+            $env:MATSYS_CONTROLS_PROJECT,
+            $env:PARTICLES_PROJECT,
+            $env:RAYTRACE_PROJECT,
+            $env:VGUI_CONTROLS_PROJECT,
+            $env:VIDEOCFG_PROJECT,
+            $env:VTF_PROJECT
           )
           foreach ($project in $libraries) {
             if ([string]::IsNullOrWhiteSpace($project) -or !(Test-Path -LiteralPath $project)) {
@@ -201,7 +224,7 @@ jobs:
             $buildExitCode = $LASTEXITCODE
             Write-Host "::endgroup::"
             if ($buildExitCode -ne 0) {
-              throw "MSBuild failed rebuilding legacy library $project with exit code $buildExitCode"
+              throw "MSBuild failed rebuilding client dependency library $project with exit code $buildExitCode"
             }
           }
 
