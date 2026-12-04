@@ -323,4 +323,6 @@ void cc_puzzlemaker_switch_session( const CCommand &args )
 }
 static ConCommand puzzlemaker_switch_session("puzzlemaker_switch_session", cc_puzzlemaker_switch_session );
 
-#endif //PORTAL2_PUZZLEMAKER
+#endif // !NO_STEAM
+
+#endif // PORTAL2_PUZZLEMAKER
