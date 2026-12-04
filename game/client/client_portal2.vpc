@@ -537,7 +537,6 @@ $Project "Client (Portal 2)"
 							"portal2\gameui\portal2\vpuzzlemakersavedialog.cpp" \
 							"portal2\gameui\portal2\vpuzzlemakercompiledialog.cpp" \
 							"portal2\gameui\portal2\vpuzzlemakeruilistitem.cpp" \
-							"portal2\gameui\portal2\vplaytestuploadwait.cpp" \
 							"portal2\gameui\portal2\vportalleaderboardhud.cpp" \
 							"portal2\gameui\portal2\vportalleaderboard.cpp" \
 							"portal2\gameui\portal2\vcoopexitchoice.cpp" \
