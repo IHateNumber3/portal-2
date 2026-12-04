@@ -1,4 +1,4 @@
-//===== Copyright © 1996-2005, Valve Corporation, All rights reserved. ======//
+//===== Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ======//
 //
 // Purpose: The application object.
 //
@@ -55,10 +55,14 @@
 #include "HammerVGui.h"
 #include "vgui_controls/Controls.h"
 #include "lpreview_thread.h"
+#ifndef NO_STEAM
 #include "SteamWriteMiniDump.h"
+#endif
 #include "inputsystem/iinputsystem.h"
 #include "datacache/idatacache.h"
+#ifndef NO_STEAM
 #include "steam/steam_api.h"
+#endif
 #include "toolframework/ienginetool.h"
 #include "toolutils/enginetools_int.h"
 #include "objectproperties.h"
@@ -158,7 +162,9 @@ int WrapFunctionWithMinidumpHandler( int (*pfn)(void *pParam), void *pParam, int
 
 	if ( !Plat_IsInDebugSession() && !CommandLine()->FindParm( "-nominidumps") )
 	{
+#ifndef NO_STEAM
 		_set_se_translator( SteamWriteMiniDumpUsingExceptionInfo );
+#endif
 
 		try  // this try block allows the SE translator to work
 		{
