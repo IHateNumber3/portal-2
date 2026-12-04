@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -496,7 +496,7 @@ void LoadingProgress::SetupControlStates()
 		BASEMODPANEL_SINGLETON.SetupPartnerInScience();
 		SetupPartnerInScience();
 	}
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	else if ( BASEMODPANEL_SINGLETON.GetCurrentCommunityMapID() != 0 && BASEMODPANEL_SINGLETON.GetCommunityMapQueueMode() != QUEUEMODE_INVALID )
 	{
 		BASEMODPANEL_SINGLETON.SetupCommunityMapLoad();
@@ -596,7 +596,7 @@ void LoadingProgress::SetupCommunityMapLoad()
 		}
 	}
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	// Get the avatar for the author of this map
 	const PublishedFileInfo_t *pInfo = WorkshopManager().GetPublishedFileInfoByID( BASEMODPANEL_SINGLETON.GetCurrentCommunityMapID() );
 	if ( pInfo )
