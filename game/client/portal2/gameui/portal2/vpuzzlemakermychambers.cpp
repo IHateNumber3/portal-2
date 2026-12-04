@@ -1400,7 +1400,6 @@ void CPuzzleMakerMyChambers::UpdateFooter()
 				pFooter->SetButtonText( FB_XBUTTON, "#PORTAL2_PuzzleMaker_RenamePuzzle" );
 				
 #ifndef NO_STEAM
-#ifndef NO_STEAM
 				// Attempt to get information about this published file
 				Assert( m_SavedChambers.IsValidIndex(m_nSelectedListItemIndex) );
 				uint64 nFileID = m_SavedChambers[m_nSelectedListItemIndex]->m_publishInfo.m_uFileID;
