@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2008, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2008, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -119,7 +119,7 @@ InGameMainMenu::InGameMainMenu( Panel *parent, const char *panelName ):
 	}
 
 #if defined( PORTAL2_PUZZLEMAKER )
-
+#ifndef NO_STEAM
 	PublishedFileId_t nMapID = BASEMODPANEL_SINGLETON.GetCurrentCommunityMapID();
 	if ( nMapID != 0 )
 	{
@@ -140,6 +140,7 @@ InGameMainMenu::InGameMainMenu( Panel *parent, const char *panelName ):
 			}
 		}
 	}
+#endif // !NO_STEAM
 
 	if ( g_pPuzzleMaker->GetActive() )
 	{
@@ -416,7 +417,9 @@ static void ReturnToQueueOkCallback()
 	GameUI().AllowEngineHideGameUI();
 
 	BASEMODPANEL_SINGLETON.CloseAllWindows();
+#ifndef NO_STEAM
 	BASEMODPANEL_SINGLETON.MoveToCommunityMapQueue();
+#endif
 	BASEMODPANEL_SINGLETON.OpenFrontScreen();
 }
 
@@ -433,7 +436,7 @@ static void SkipToNextLevelOkCallback()
 }
 
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 class CInGameMenu_WaitForDownloadOperation : public IMatchAsyncOperation
 {
 public:
@@ -1406,7 +1409,7 @@ void InGameMainMenu::OnThink()
 		}
 	}
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	PublishedFileId_t nMapID = BASEMODPANEL_SINGLETON.GetCurrentCommunityMapID();
 	if ( nMapID != 0 )
 	{
@@ -1698,15 +1701,17 @@ bool InGameMainMenu::IsInCoopGame() const
 		return false;
 	}
 
+#ifndef NO_STEAM
 	if ( BASEMODPANEL_SINGLETON.IsCommunityCoop() )
 	{
 		return false;
 	}
+#endif // !NO_STEAM
 #endif
 	return (GameRules() && GameRules()->IsMultiplayer());
 }
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 
 //-----------------------------------------------------------------------------
 // Purpose:	Move on to the next map in the queue
