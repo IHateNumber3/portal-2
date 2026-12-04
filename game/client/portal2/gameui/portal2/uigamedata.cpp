@@ -2501,7 +2501,7 @@ void CUIGameData::OnEvent( KeyValues *pEvent )
 	}
 	else if ( !Q_stricmp( "OnRequestMapRating", szEvent ) )
 	{
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 		// If we have a valid active map, then pop the UI up immediately
 		if ( CBaseModPanel::GetSingleton().GetCurrentCommunityMapID() != 0 &&
 			 ( BASEMODPANEL_SINGLETON.GetCommunityMapQueueMode() == QUEUEMODE_USER_QUEUE || BASEMODPANEL_SINGLETON.GetCommunityMapQueueMode() == QUEUEMODE_QUICK_PLAY ) )
