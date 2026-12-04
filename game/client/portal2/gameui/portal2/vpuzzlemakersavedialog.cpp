@@ -545,6 +545,7 @@ void CPuzzleMakerSaveDialog::OnKeyCodePressed( vgui::KeyCode code )
 	}
 }
 
+#if !defined( _GAMECONSOLE ) && !defined( NO_STEAM )
 void CPuzzleMakerSaveDialog::OnGamepadTextInputDismissed( GamepadTextInputDismissed_t *pCallback )
 {
 	if ( steamapicontext && steamapicontext->SteamUtils() )
@@ -579,7 +580,11 @@ void CPuzzleMakerSaveDialog::OnGamepadTextInputDismissed( GamepadTextInputDismis
 	}
 	m_bDaisyWheelFinished = true;
 }
+#endif // !_GAMECONSOLE && !NO_STEAM
 
+
+
+#ifndef NO_STEAM
 void CPuzzleMakerSaveDialog::HandleControllerTextInput()
 {
 	if ( steamapicontext && steamapicontext->SteamUtils() )
@@ -600,6 +605,10 @@ void CPuzzleMakerSaveDialog::HandleControllerTextInput()
 		}
 	}
 }
+#else
+	m_bDaisyWheelActive = false;
+#endif // NO_STEAM
+
 
 
 void CPuzzleMakerSaveDialog::SaveButtonPressed()
@@ -782,6 +791,8 @@ void CPuzzleMakerSaveDialog::DisplayPublishDialog()
 }
 
 
+
+#ifndef NO_STEAM
 void BaseModUI::CPuzzleMakerSaveDialog::PublishButtonPressed()
 {
 	CPuzzleMakerPublishProgress* pPublishProgress =
@@ -792,8 +803,12 @@ void BaseModUI::CPuzzleMakerSaveDialog::PublishButtonPressed()
 		pPublishProgress->BeginPublish( m_eVisibility );
 	}
 }
+#endif // NO_STEAM
 
 
+
+
+#ifndef NO_STEAM
 void BaseModUI::CPuzzleMakerSaveDialog::ViewButtonPressed()
 {
 	if ( steamapicontext && steamapicontext->SteamFriends() )
@@ -818,6 +833,8 @@ void BaseModUI::CPuzzleMakerSaveDialog::ViewButtonPressed()
 		}
 	}
 }
+#endif // NO_STEAM
+
 
 
 void cc_puzzlemaker_publish( const CCommand &args )
