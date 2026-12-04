@@ -320,10 +320,7 @@ void cc_puzzlemaker_show_overlay_webpage( const CCommand &args )
 		}
 	}
 }
-#else
-	(void)args;
-#endif // NO_STEAM
-
 static ConCommand puzzlemaker_show_overlay_web_page( "puzzlemaker_show_overlay_web_page", cc_puzzlemaker_show_overlay_webpage );
 
+#endif // NO_STEAM
 #endif //PORTAL2_PUZZLEMAKER
