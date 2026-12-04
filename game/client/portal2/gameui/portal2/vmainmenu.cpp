@@ -230,7 +230,8 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 		pSettings->SetString( "game/mode", szFriendsMatch );
 
 		CBaseModPanel::GetSingleton().OpenWindow( WT_ALLGAMESEARCHRESULTS, this, true, pSettings );
-	}	#endif
+	}
+#endif
 
 #ifndef NO_STEAM
 	else if ( char const *szGroupServer = StringAfterPrefix( command, "GroupServer_" ) )
@@ -647,7 +648,8 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 
 		CBaseModPanel::GetSingleton().OpenWindow( WT_ALLGAMESEARCHRESULTS, this, true, pSettings );
 		CBaseModPanel::GetSingleton().PlayUISound( UISOUND_ACCEPT );
-	}#endif
+	}
+#endif
 
 #ifndef NO_STEAM
 	else if ( !Q_strcmp( command, "OpenServerBrowser" ) )
@@ -657,14 +659,16 @@ CEG_NOINLINE void MainMenu::OnCommand( const char *command )
 
 		// on PC, bring up the server browser and switch it to the LAN tab (tab #5)
 		engine->ClientCmd( "openserverbrowser" );
-	}#endif
+	}
+#endif
 
 #ifndef NO_STEAM
 	else if ( !Q_strcmp( command, "DemoConnect" ) )
 	{
 		g_pMatchFramework->GetMatchTitle()->PrepareClientForConnect( NULL );
 		engine->ClientCmd( CFmtStr( "connect %s", demo_connect_string.GetString() ) );
-	}#endif
+	}
+#endif
 
 	else if (command && command[0] == '#')
 	{
