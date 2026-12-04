@@ -147,6 +147,56 @@ jobs:
 
           Write-Host "Using legacy MSVC toolset: $($toolsets[0].FullName)"
 
+      - name: Generate legacy library projects
+        shell: pwsh
+        run: |
+          $vpc = ".\\devtools\\bin\\vpc.exe"
+          $libraryProjects = @("bitmap", "blobulator", "vpklib")
+          foreach ($library in $libraryProjects) {
+            Write-Host "::group::Generating $library"
+            & $vpc "/$library" /win32 /2013 /define:NO_CEG /define:NO_STEAM
+            $vpcExitCode = $LASTEXITCODE
+            $generated = Get-ChildItem -Path $PWD -Filter "$library.vcxproj" -Recurse -File -ErrorAction SilentlyContinue |
+              Select-Object -First 1
+            if (!$generated) {
+              throw "VPC did not generate $library.vcxproj (exit code $vpcExitCode)"
+            }
+            Write-Host "Generated $($generated.FullName)"
+            Write-Host "::endgroup::"
+          }
+
+          $libraryPaths = @{}
+          foreach ($library in $libraryProjects) {
+            $generated = Get-ChildItem -Path $PWD -Filter "$library.vcxproj" -Recurse -File -ErrorAction SilentlyContinue |
+              Select-Object -First 1
+            $libraryPaths[$library] = $generated.FullName
+          }
+          "BITMAP_PROJECT=$($libraryPaths['bitmap'])" >> $env:GITHUB_ENV
+          "BLOBULATOR_PROJECT=$($libraryPaths['blobulator'])" >> $env:GITHUB_ENV
+          "VPKLIB_PROJECT=$($libraryPaths['vpklib'])" >> $env:GITHUB_ENV
+
+      - name: Rebuild legacy libraries with the active MSVC toolset
+        shell: pwsh
+        run: |
+          $configuration = "${{ inputs.configuration }}"
+          $libraries = @(
+            $env:BITMAP_PROJECT,
+            $env:BLOBULATOR_PROJECT,
+            $env:VPKLIB_PROJECT
+          )
+          foreach ($project in $libraries) {
+            if ([string]::IsNullOrWhiteSpace($project) -or !(Test-Path -LiteralPath $project)) {
+              throw "Generated library project path is missing or invalid: $project"
+            }
+            Write-Host "::group::Rebuilding $project with v142"
+            & msbuild $project /m /t:Build "/p:Configuration=$configuration" /p:Platform=Win32 /p:PlatformToolset=v142 /p:WindowsTargetPlatformVersion=10.0 /p:BuildProjectReferences=true /p:PreBuildEventUseInBuild=false /p:PostBuildEventUseInBuild=false /v:minimal /fl "/flp:logfile=windows-build.log;verbosity=normal"
+            $buildExitCode = $LASTEXITCODE
+            Write-Host "::endgroup::"
+            if ($buildExitCode -ne 0) {
+              throw "MSBuild failed rebuilding legacy library $project with exit code $buildExitCode"
+            }
+          }
+
       - name: Compile Portal 2 projects
         shell: pwsh
         run: |
