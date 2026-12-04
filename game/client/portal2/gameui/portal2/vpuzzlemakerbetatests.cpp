@@ -6,7 +6,7 @@
 
 #include "cbase.h"
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 
 #include "vpuzzlemakerbetatests.h"
 #include "VFooterPanel.h"
