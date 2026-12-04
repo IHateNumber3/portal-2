@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ====
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ====
 //
 // Purpose: 
 //
@@ -116,12 +116,7 @@ CGameConfig::CGameConfig(void)
 	memset(szBSPDir, 0, sizeof(szBSPDir));
 	memset(m_szPrefabDir, 0, sizeof(m_szPrefabDir));
 	memset(m_szModDir, 0, sizeof(m_szModDir));
-	strcpy(m_szCordonTexture, "BLACK");
-
-	m_szSteamDir[0] = '\0';
-	m_szSteamAppID[0] = '\0';
-
-	static DWORD __dwID = 0;
+	strcpy(m_szCordonTexture, "BLACK");static DWORD __dwID = 0;
 	dwID = __dwID++;
 }
 
@@ -476,84 +471,6 @@ void CGameConfig::LoadGDFiles(void)
 }
 
 
-//-----------------------------------------------------------------------------
-// Purpose: Searches for the given filename, starting in szStartDir and looking
-//			up the directory tree.
-// Input:	szFile - the name of the file to search for.
-//			szStartDir - the folder to start searching from, towards the root.
-//			szFoundPath - receives the full path of the FOLDER where szFile was found.
-// Output : Returns true if the file was found, false if not. If the file was
-//			found the full path (not including the filename) is returned in szFoundPath.
-//-----------------------------------------------------------------------------
-bool FindFileInTree(const char *szFile, const char *szStartDir, char *szFoundPath)
-{
-	if ((szFile == NULL) || (szStartDir == NULL) || (szFoundPath == NULL))
-	{
-		return false;
-	}
-
-	char szRoot[MAX_PATH];
-	strcpy(szRoot, szStartDir);
-	Q_AppendSlash(szRoot, sizeof(szRoot));
-
-	char szTemp[MAX_PATH];
-	do
-	{
-		strcpy(szTemp, szRoot);
-		strcat(szTemp, szFile);
-
-		if (!_access(szTemp, 0))
-		{
-			strcpy(szFoundPath, szRoot);
-			Q_StripTrailingSlash(szFoundPath);
-			return true;
-		}
-
-	} while (Q_StripLastDir(szRoot, sizeof(szRoot)));
-
-	return false;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-// Input  : *szDir - 
-//			*szSteamDir - 
-//			*szSteamUserDir - 
-// Output : Returns true on success, false on failure.
-//-----------------------------------------------------------------------------
-bool FindSteamUserDir(const char *szAppDir, const char *szSteamDir, char *szSteamUserDir)
-{
-	if ((szAppDir == NULL) || (szSteamDir == NULL) || (szSteamUserDir == NULL))
-	{
-		return false;
-	}
-
-	// If the szAppDir was run from within the steam tree, we should be able to find the steam user dir.
-	int nSteamDirLen = strlen(szSteamDir);
-	if (!Q_strnicmp(szAppDir, szSteamDir, nSteamDirLen ) && (szAppDir[nSteamDirLen] == '\\'))
-	{
-		strcpy(szSteamUserDir, szAppDir);
-
-		char *pszSlash = strchr(&szSteamUserDir[nSteamDirLen + 1], '\\');
-		if (pszSlash)
-		{
-			pszSlash++;
-
-			pszSlash = strchr(pszSlash, '\\');
-			if (pszSlash)
-			{
-				*pszSlash = '\0';
-				return true;
-			}
-		}
-	}
-
-	szSteamUserDir[0] = '\0';
-
-	return false;
-}
-
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgoff.h"
 
@@ -569,12 +486,6 @@ void CGameConfig::ParseGameInfo()
 		return;
 	}
 
-	KeyValues *pKey = pkv->FindKey("FileSystem");
-	if (pKey)
-	{
-		strcpy(m_szSteamAppID, pKey->GetString("SteamAppId", ""));
-	}
-
 	const char *InstancePath = pkv->GetString( "InstancePath", NULL );
 	if ( InstancePath )
 	{
@@ -583,18 +494,7 @@ void CGameConfig::ParseGameInfo()
 
 	pkv->deleteThis();
 
-	char szAppDir[MAX_PATH];
-	APP()->GetDirectory(DIR_PROGRAM, szAppDir);
-	if (!FindFileInTree("steam.exe", szAppDir, m_szSteamDir))
-	{
-		// Couldn't find steam.exe in the hammer tree
-		m_szSteamDir[0] = '\0';
-	}
 
-	if (!FindSteamUserDir(szAppDir, m_szSteamDir, m_szSteamUserDir))
-	{
-		m_szSteamUserDir[0] = '\0';
-	}
 }
 
 
