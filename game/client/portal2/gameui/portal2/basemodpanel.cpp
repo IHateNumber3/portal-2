@@ -2026,11 +2026,13 @@ CEG_NOINLINE void CBaseModPanel::OnLevelLoadingStarted( char const *levelName, b
 			bIsCoop = g_pPuzzleMaker->GetPuzzleInfo().m_bIsCoop;
 			cm_is_current_community_map_coop.SetValue( bIsCoop );
 		}
+#ifndef NO_STEAM
 		//Playing a community map, check the ConVar
 		else if ( GetCurrentCommunityMapID() != 0 )
 		{
 			bIsCoop = cm_is_current_community_map_coop.GetBool();
 		}
+#endif
 #endif //PORTAL2_PUZZLEMAKER
 
 		// Derive the mission info from the server game details
@@ -2382,7 +2384,7 @@ void CBaseModPanel::OnEvent( KeyValues *pEvent )
 			if ( Q_stricmp( "host", g_pMatchFramework->GetMatchSession()
 				->GetSessionSystemData()->GetString( "type", "host" ) ) )
 			{
-#ifdef PORTAL2_PUZZLEMAKER
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 				// if we're starting coop queue, let the coop manager handle the flow
 				if ( !V_stricmp( szGameMode, "coop_community" ) )
 				{
@@ -2392,7 +2394,7 @@ void CBaseModPanel::OnEvent( KeyValues *pEvent )
 				}
 
 				SetForceUseAlternateTileSet( false );
-#endif // PORTAL2_PUZZLEMAKER
+#endif // PORTAL2_PUZZLEMAKER && !NO_STEAM
 
 				OnClientReady();
 
