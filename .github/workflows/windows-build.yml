@@ -147,6 +147,24 @@ jobs:
 
           Write-Host "Using legacy MSVC toolset: $($toolsets[0].FullName)"
 
+          # setup-msbuild adds MSBuild to PATH, but does not initialize the
+          # Visual C++ environment. Resolve the matching v142 librarian
+          # explicitly so archive inspection works on hosted runners.
+          $libCandidates = @(
+            (Join-Path $toolsets[0].FullName "bin\Hostx86\x86\lib.exe"),
+            (Join-Path $toolsets[0].FullName "bin\Hostx64\x86\lib.exe")
+          )
+          $libExe = $libCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+          if ([string]::IsNullOrWhiteSpace($libExe)) {
+            $libExe = Get-ChildItem (Join-Path $toolsets[0].FullName "bin") -Filter "lib.exe" -Recurse -File |
+              Select-Object -First 1 -ExpandProperty FullName
+          }
+          if ([string]::IsNullOrWhiteSpace($libExe) -or !(Test-Path -LiteralPath $libExe)) {
+            throw "Could not locate lib.exe in MSVC toolset $($toolsets[0].FullName)"
+          }
+          "LIB_EXE=$libExe" >> $env:GITHUB_ENV
+          Write-Host "Using MSVC librarian: $libExe"
+
       - name: Generate client dependency library projects
         shell: pwsh
         run: |
@@ -273,18 +291,18 @@ jobs:
             # only those two stale members and verify the archive is clean.
             if ($libraryName -eq "bitmap") {
               foreach ($obsoleteMember in @("S3_intrf.obj", "S3_quant.obj")) {
-                $archiveMembers = & lib.exe /LIST $builtLibrary 2>&1
+                $archiveMembers = & $env:LIB_EXE /LIST $builtLibrary 2>&1
                 if ($LASTEXITCODE -ne 0) {
                   throw "Could not inspect bitmap archive $builtLibrary"
                 }
                 if ($archiveMembers | Where-Object { $_.Trim() -ieq $obsoleteMember }) {
-                  & lib.exe "/REMOVE:$obsoleteMember" $builtLibrary
+                  & $env:LIB_EXE "/REMOVE:$obsoleteMember" $builtLibrary
                   if ($LASTEXITCODE -ne 0) {
                     throw "Could not remove obsolete member $obsoleteMember from $builtLibrary"
                   }
                 }
               }
-              $archiveMembers = & lib.exe /LIST $builtLibrary 2>&1
+              $archiveMembers = & $env:LIB_EXE /LIST $builtLibrary 2>&1
               if ($LASTEXITCODE -ne 0 -or ($archiveMembers | Where-Object { $_.Trim() -in @("S3_intrf.obj", "S3_quant.obj") })) {
                 throw "Bitmap archive still contains obsolete S3 objects after cleanup"
               }
