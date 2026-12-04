@@ -66,8 +66,10 @@ namespace BaseModUI {
 
 		void LoadChamber( int nIndex );
 		void DeleteSelectedPuzzle();
+#ifndef NO_STEAM
 		void UnpublishSelectedPuzzle();
 		void OnPublishedFileDeleted( bool bError, uint64 nID );
+#endif
 		void UseInEditorFooter();
 
 		void ScreenshotLoaded( CUtlBuffer& srcBuf );
