@@ -95,8 +95,10 @@ CPuzzleMakerSaveDialog::CPuzzleMakerSaveDialog( Panel *pParent, const char *pPan
 						m_pPublishDescriptionLabel( NULL ),
 						m_pChamberImagePanel( NULL ),
 						m_nScreenshotID( -1 ),
-						m_eVisibility( k_ERemoteStoragePublishedFileVisibilityPublic ),
-						m_CallbackGamepadTextInputDismissed( this, &CPuzzleMakerSaveDialog::OnGamepadTextInputDismissed )
+						m_eVisibility( k_ERemoteStoragePublishedFileVisibilityPublic )
+#if !defined( _GAMECONSOLE ) && !defined( NO_STEAM )
+						, 						m_CallbackGamepadTextInputDismissed( this, &CPuzzleMakerSaveDialog::OnGamepadTextInputDismissed )
+#endif
 {
 	V_memset( m_szScreenshotName, 0, sizeof( m_szScreenshotName ) );
 	GameUI().PreventEngineHideGameUI();
