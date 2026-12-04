@@ -7,7 +7,7 @@
 #ifndef __VPUZZLEMAKERPUBLISHPROGRESS_H__
 #define __VPUZZLEMAKERPUBLISHPROGRESS_H__
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 
 #include "basemodui.h"
 #include "steam/steam_api.h"
