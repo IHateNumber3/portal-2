@@ -150,37 +150,38 @@ jobs:
       - name: Generate legacy library projects
         shell: pwsh
         run: |
-          # VPC selects project groups with +<group>; /bitmap is a game selector
-          # and therefore produces an empty target set. The existing "port"
-          # group contains bitmap, blobulator and vpklib.
+          # Select only the three required VPC projects. Do not use a broad
+          # group: unrelated optional projects in that group may be absent.
           $vpc = ".\\devtools\\bin\\vpc.exe"
-          & $vpc /portal2 /win32 /2013 /define:NO_CEG /define:NO_STEAM +port
-          $vpcExitCode = $LASTEXITCODE
-
           $libraryProjects = @{
             bitmap = "bitmap.vcxproj"
-            blobulator = "Blobulator.vcxproj"
+            blobulator = "blobulator.vcxproj"
             vpklib = "vpklib.vcxproj"
           }
+
           $libraryPaths = @{}
           foreach ($library in $libraryProjects.Keys) {
+            Write-Host "::group::Generating $library"
+            & $vpc /portal2 /win32 /2013 /define:NO_CEG /define:NO_STEAM "+$library"
+            $vpcExitCode = $LASTEXITCODE
+            if ($vpcExitCode -ne 0) {
+              throw "VPC failed generating $library (exit code $vpcExitCode)"
+            }
+
             $projectFile = $libraryProjects[$library]
             $generated = Get-ChildItem -Path $PWD -Filter $projectFile -Recurse -File -ErrorAction SilentlyContinue |
               Select-Object -First 1
             if (!$generated) {
-              throw "VPC did not generate $projectFile (VPC exit code $vpcExitCode)"
+              throw "VPC did not generate $projectFile for project $library"
             }
             $libraryPaths[$library] = $generated.FullName
-            Write-Host "Found generated library project: $($generated.FullName)"
+            Write-Host "Generated $($generated.FullName)"
+            Write-Host "::endgroup::"
           }
 
           "BITMAP_PROJECT=$($libraryPaths['bitmap'])" >> $env:GITHUB_ENV
           "BLOBULATOR_PROJECT=$($libraryPaths['blobulator'])" >> $env:GITHUB_ENV
           "VPKLIB_PROJECT=$($libraryPaths['vpklib'])" >> $env:GITHUB_ENV
-
-          if ($vpcExitCode -ne 0) {
-            Write-Warning "VPC returned $vpcExitCode, but all three library projects exist. Continuing with direct MSBuild."
-          }
 
       - name: Rebuild legacy libraries with the active MSVC toolset
         shell: pwsh
