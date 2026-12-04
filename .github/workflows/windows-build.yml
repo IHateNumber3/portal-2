@@ -225,8 +225,22 @@ jobs:
             if ([string]::IsNullOrWhiteSpace($project) -or !(Test-Path -LiteralPath $project)) {
               throw "Generated library project path is missing or invalid: $project"
             }
+            # Remove both possible outputs before rebuilding. LIB.exe can update
+            # an existing archive without dropping members that are no longer
+            # present in the VPC project (for example obsolete S3 objects).
+            $libraryName = [IO.Path]::GetFileNameWithoutExtension($project)
+            $projectDirectory = Split-Path -Parent $project
+            $builtLibrary = Join-Path $projectDirectory "$configuration\$libraryName.lib"
+            $libraryDirectory = if ($libraryName -eq "blobulator") { "lib\common" } else { "lib\public" }
+            $destination = Join-Path $PWD "$libraryDirectory\$libraryName.lib"
+            foreach ($staleArchive in @($builtLibrary, $destination)) {
+              if (Test-Path -LiteralPath $staleArchive) {
+                Remove-Item -LiteralPath $staleArchive -Force
+              }
+            }
+
             Write-Host "::group::Rebuilding $project with v142"
-            & msbuild $project /m /t:Build "/p:Configuration=$configuration" /p:Platform=Win32 /p:PlatformToolset=v142 /p:WindowsTargetPlatformVersion=10.0 /p:BuildProjectReferences=true /p:PreBuildEventUseInBuild=false /p:PostBuildEventUseInBuild=false /v:minimal /fl "/flp:logfile=windows-build.log;verbosity=normal"
+            & msbuild $project /m /t:Rebuild "/p:Configuration=$configuration" /p:Platform=Win32 /p:PlatformToolset=v142 /p:WindowsTargetPlatformVersion=10.0 /p:BuildProjectReferences=true /p:PreBuildEventUseInBuild=false /p:PostBuildEventUseInBuild=false /v:minimal /fl "/flp:logfile=windows-build.log;verbosity=normal"
             $buildExitCode = $LASTEXITCODE
             Write-Host "::endgroup::"
             if ($buildExitCode -ne 0) {
@@ -236,9 +250,6 @@ jobs:
             # VPC projects can emit an archive beside the project while the
             # client links the canonical lib/public or lib/common archive.
             # Publish the freshly rebuilt archive to the exact linker path.
-            $libraryName = [IO.Path]::GetFileNameWithoutExtension($project)
-            $projectDirectory = Split-Path -Parent $project
-            $builtLibrary = Join-Path $projectDirectory "$configuration\$libraryName.lib"
             if (!(Test-Path -LiteralPath $builtLibrary)) {
               # Some VPC projects write directly to lib/public or lib/common.
               # Include those paths when locating the freshly produced archive.
@@ -250,8 +261,6 @@ jobs:
               throw "Rebuilt archive was not found for $libraryName (searched $projectDirectory and repository tree)"
             }
 
-            $libraryDirectory = if ($libraryName -eq "blobulator") { "lib\common" } else { "lib\public" }
-            $destination = Join-Path $PWD "$libraryDirectory\$libraryName.lib"
             New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
             $sourcePath = [IO.Path]::GetFullPath($builtLibrary)
             $destinationPath = [IO.Path]::GetFullPath($destination)
