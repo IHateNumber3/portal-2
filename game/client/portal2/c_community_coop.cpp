@@ -6,7 +6,7 @@
 
 #include "cbase.h"
 
-#ifdef PORTAL2_PUZZLEMAKER
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 
 #include "portal_mp_gamerules.h"
 #include "portal2/basemodpanel.h"
