@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -65,10 +65,6 @@ public:
 	inline const char *GetCordonTexture(void);
 	inline void SetCordonTexture(const char *szCordonTexture);
 
-		inline void GetSteamExe(CString &str);
-		inline void GetSteamDir(CString &str);
-		inline void GetSteamUserDir(CString &str);
-		inline void GetSteamAppID(CString &str);
 
 		inline MAPFORMAT GetMapFormat();
 
@@ -120,9 +116,6 @@ protected:
 	char m_szCordonTexture[MAX_PATH];
 
 		// These settings are loaded from GameInfo.txt:
-		char m_szSteamDir[MAX_PATH];			// The full path to steam.exe
-		char m_szSteamUserDir[MAX_PATH];		// The full path to the users's directory under SteamApps
-		char m_szSteamAppID[32];				// The app id to add to the command line when launching the game via Steam.
 };
 
 //-----------------------------------------------------------------------------
@@ -207,45 +200,6 @@ void CGameConfig::SetDefaultTextureScale(float fScale)
 
 
 //-----------------------------------------------------------------------------
-// Purpose: Returns the full path to steam.exe, found by searching up from
-//			whatever directory hammer is in.
-//-----------------------------------------------------------------------------
-void CGameConfig::GetSteamDir(CString &str)
-{
-	str = m_szSteamDir;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Returns the full path to steam.exe, found by searching up from
-//			whatever directory hammer is in.
-//-----------------------------------------------------------------------------
-void CGameConfig::GetSteamExe(CString &str)
-{
-	GetSteamDir(str);
-	str += "\\steam.exe";
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Returns the full path to steam.exe, found by searching up from
-//			whatever directory hammer is in.
-//-----------------------------------------------------------------------------
-void CGameConfig::GetSteamUserDir(CString &str)
-{
-	str = m_szSteamUserDir;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CGameConfig::GetSteamAppID(CString &str)
-{
-	str = m_szSteamAppID;
-} 
-
-
 extern GameData *pGD;
 extern CGameConfig *g_pGameConfig;
 extern float g_MAX_MAP_COORD;
