@@ -7,7 +7,7 @@
 #ifndef __VPUZZLEMAKERBETATESTLIST_H__
 #define __VPUZZLEMAKERBETATESTLIST_H__
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 
 #include "basemodui.h"
 #include "vgui_controls/panellistpanel.h"
