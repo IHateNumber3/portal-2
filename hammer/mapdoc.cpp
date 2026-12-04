@@ -7206,35 +7206,8 @@ void CMapDoc::OnFileRunmap(void)
 	{
 		cmd.bNoWait = TRUE;
 
-		//When running under steam, use applaunch always because if a user forgets to run the game they're trying to launch, it will fail
-		//with an obscure error they won't understand.
-		if ( CGameConfigManager::IsSDKDeployment() )
-		{
-			CString strSteamExe;
-			m_pGame->GetSteamExe(strSteamExe);
-
-			CString strSteamAppID;
-			m_pGame->GetSteamAppID(strSteamAppID);
-			strcpy(cmd.szRun, strSteamExe);
-
-			if (strSteamAppID.GetLength() != 0)
-			{
-				sprintf(cmd.szParms, "-applaunch %s -game $gamedir %s +map $file", strSteamAppID, dlg.m_strQuakeParms);
-			}
-			else
-			{
-				// If the appid can't be found for whatever reason just launch normally. *sigh*
-				strcpy(cmd.szRun, "$game_exe");
-				sprintf(cmd.szParms, "-game $gamedir %s +map $file", dlg.m_strQuakeParms);
-			}
-
-		}
-		else
-		{
-			strcpy(cmd.szRun, "$game_exe");
-			sprintf(cmd.szParms, "-game $gamedir %s +map $file", dlg.m_strQuakeParms);
-		}
-
+		strcpy(cmd.szRun, "$game_exe");
+		sprintf(cmd.szParms, "-game $gamedir %s +map $file", dlg.m_strQuakeParms);
 		cmds.Add(cmd);
 	}
 
