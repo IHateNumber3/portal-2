@@ -280,12 +280,14 @@ void CPuzzleMakerSaveDialog::UpdateFooter()
 			pFooter->SetButtonText( FB_ABUTTON, "#PORTAL2_PuzzleMaker_SavePuzzle" );
 		}
 		pFooter->SetButtonText( FB_BBUTTON, "#L4D360UI_Cancel" );
+#ifndef NO_STEAM
 		if ( g_pInputSystem->IsSteamControllerActive() )
 		{
 			pFooter->SetButtons( pFooter->GetButtons() | FB_YBUTTON );
 			pFooter->SetButtonText( FB_YBUTTON, "#PORTAL2_PuzzleMaker_EnterText" );
 			
 		}
+#endif // NO_STEAM
 	}
 }
 
