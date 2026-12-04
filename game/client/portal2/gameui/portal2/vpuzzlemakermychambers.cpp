@@ -326,53 +326,39 @@ void CPuzzleMakerMyChambers::SetSelectedChamber( int nIndex )
 //-----------------------------------------------------------------------------
 void CPuzzleMakerMyChambers::SetStatusLabelForListItem( CChamberListItem *pItem, PuzzleFileInfo_t *pPuzzleInfo )
 {
-	uint64 unFileID = pPuzzleInfo->m_publishInfo.m_uFileID;
-	
 	switch( m_sortType )
 	{
 	case CHAMBER_SORT_STATUS:
 		{
+#ifndef NO_STEAM
+			uint64 unFileID = pPuzzleInfo->m_publishInfo.m_uFileID;
 			if ( unFileID != 0 )
 			{
-				wchar_t statusText[256];
-				statusText[0] = 0;
-
-#ifndef NO_STEAM
+				wchar_t statusText[256] = L"";
 				const PublishedFileInfo_t *pInfo = WorkshopManager().GetPublishedFileInfoByID( unFileID );
 				if ( pInfo != NULL )
 				{
-					// See if the version on disk is newer than our last update to Workshop
-					int unTimeDiff = abs( (int) ( pPuzzleInfo->m_publishInfo.m_uTimeStamp_Modified - pInfo->m_rtimeUpdated ) );
-					if ( unTimeDiff > 30 )
-					{
-						// Add an asterisk to denote that we're not up-to-date on disk
-						V_wcsncpy( statusText, L"*", ARRAYSIZE(statusText) );
-					}
-				
+					if ( abs( (int)( pPuzzleInfo->m_publishInfo.m_uTimeStamp_Modified - pInfo->m_rtimeUpdated ) ) > 30 )
+						V_wcsncpy( statusText, L"*", ARRAYSIZE( statusText ) );
 					V_wcsncat( statusText, g_pVGuiLocalize->Find( "#PORTAL2_EditorMenu_Status_Published" ), ARRAYSIZE( statusText ) );
 					pItem->SetChamberStatus( statusText );
 				}
 				else
 				{
-					// TODO: In this case our published data is bogus and we need to clear it out
-
-					// Set the text to be "local" instead
-					wchar_t *statusText = g_pVGuiLocalize->Find( "#PORTAL2_EditorMenu_Status_Local" );
-					pItem->SetChamberStatus( statusText );
+					pItem->SetChamberStatus( g_pVGuiLocalize->Find( "#PORTAL2_EditorMenu_Status_Local" ) );
 				}
 			}
 			else
+#endif
 			{
-				wchar_t *statusText = g_pVGuiLocalize->Find( "#PORTAL2_EditorMenu_Status_Local" );
-				pItem->SetChamberStatus( statusText );
+				pItem->SetChamberStatus( g_pVGuiLocalize->Find( "#PORTAL2_EditorMenu_Status_Local" ) );
 			}
 		}
 		break;
-	
 	case CHAMBER_SORT_MODIFIED:
 		{
 			wchar_t szDateText[128];
-			FormatFileTimeString( pPuzzleInfo->m_publishInfo.m_uTimeStamp_Modified, szDateText, ARRAYSIZE(szDateText) );
+			FormatFileTimeString( pPuzzleInfo->m_publishInfo.m_uTimeStamp_Modified, szDateText, ARRAYSIZE( szDateText ) );
 			pItem->SetChamberStatus( szDateText );
 		}
 		break;
@@ -902,12 +888,14 @@ void CPuzzleMakerMyChambers::OnEvent( KeyValues *pEvent )
 {
 	char const *szEvent = pEvent->GetName();
 
+#ifndef NO_STEAM
 	// Deal with deletion event
 	if ( !V_stricmp( "CommunityMap_Deleted", szEvent ) )
 	{
 		uint64 mapID = pEvent->GetUint64( "mapID", 0 );
 		OnPublishedFileDeleted( false, mapID );
 	}
+#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -965,6 +953,7 @@ void CPuzzleMakerMyChambers::SetupChamberInformation( int nIndex )
 	m_pLblStatModifiedData->SetText( szData );
 
 	// Add more details if we're a published map
+#ifndef NO_STEAM
 	const PublishedFileInfo_t *pInfo = WorkshopManager().GetPublishedFileInfoByID( m_SavedChambers[nIndex]->m_publishInfo.m_uFileID );
 	if ( pInfo != NULL )
 	{
@@ -972,15 +961,11 @@ void CPuzzleMakerMyChambers::SetupChamberInformation( int nIndex )
 		m_pLblStatPublished->SetEnabled( true );
 		m_pLblStatPublishedData->SetEnabled( true );
 		m_pLblStatPublishedData->SetText( szData );
-
 		m_pLblStatRating->SetEnabled( true );
 		m_pRatingItem->SetEnabled( true );
 		float flVoteScore;
 		if ( pInfo->GetVoteData( &flVoteScore, NULL, NULL ) )
-		{
-			m_pRatingItem->SetEnabled( true );
 			m_pRatingItem->SetRating( flVoteScore );
-		}
 		else
 		{
 			m_pRatingItem->SetEnabled( false );
@@ -988,8 +973,8 @@ void CPuzzleMakerMyChambers::SetupChamberInformation( int nIndex )
 		}
 	}
 	else
+#endif
 	{
-		// If we're not a published map, hide this information
 		m_pLblStatPublished->SetEnabled( false );
 		m_pLblStatPublishedData->SetEnabled( false );
 		m_pLblStatRating->SetEnabled( false );
@@ -1414,9 +1399,10 @@ void CPuzzleMakerMyChambers::UpdateFooter()
 				pFooter->SetButtonText( FB_BBUTTON, "#L4D360UI_Back" );				
 				pFooter->SetButtonText( FB_XBUTTON, "#PORTAL2_PuzzleMaker_RenamePuzzle" );
 				
+#ifndef NO_STEAM
 				// Attempt to get information about this published file
 				Assert( m_SavedChambers.IsValidIndex(m_nSelectedListItemIndex) );
-				PublishedFileId_t nFileID = m_SavedChambers[m_nSelectedListItemIndex]->m_publishInfo.m_uFileID;
+				uint64 nFileID = m_SavedChambers[m_nSelectedListItemIndex]->m_publishInfo.m_uFileID;
 				const PublishedFileInfo_t *pInfo = WorkshopManager().GetPublishedFileInfoByID( nFileID );
 				if ( pInfo != NULL )
 				{
@@ -1430,7 +1416,10 @@ void CPuzzleMakerMyChambers::UpdateFooter()
 				else
 				{
 					pFooter->SetButtonText( FB_YBUTTON, "#PORTAL2_PuzzleMaker_DeletePuzzle" );
-				}			
+				}
+#else
+				pFooter->SetButtonText( FB_YBUTTON, "#PORTAL2_PuzzleMaker_DeletePuzzle" );
+#endif
 			}
 
 		}
@@ -1539,7 +1528,8 @@ void CPuzzleMakerMyChambers::ShowDeleteDialog( void )
 	GenericConfirmation::Data_t data;
 
 	Assert( m_SavedChambers.IsValidIndex(m_nSelectedListItemIndex) );
-	PublishedFileId_t nFileID = m_SavedChambers[m_nSelectedListItemIndex]->m_publishInfo.m_uFileID;
+#ifndef NO_STEAM
+	uint64 nFileID = m_SavedChambers[m_nSelectedListItemIndex]->m_publishInfo.m_uFileID;
 	const PublishedFileInfo_t *pInfo = WorkshopManager().GetPublishedFileInfoByID( nFileID );
 	if ( pInfo != NULL )
 	{
@@ -1557,7 +1547,12 @@ void CPuzzleMakerMyChambers::ShowDeleteDialog( void )
 		data.pOkButtonText = "#PORTAL2_PuzzleMaker_DeletePuzzle";
 		data.pfnOkCallback = &DeletePuzzle;
 	}
-
+#else
+	data.pWindowTitle = "#PORTAL2_PuzzleMaker_DeletePuzzleConfirm";
+	data.pMessageText = "#PORTAL2_PuzzleMaker_DeletePuzzleConfirmMsg";
+	data.pOkButtonText = "#PORTAL2_PuzzleMaker_DeletePuzzle";
+	data.pfnOkCallback = &DeletePuzzle;
+#endif
 	data.bOkButtonEnabled = true;
 	data.bCancelButtonEnabled = true;
 	data.pCancelButtonText = "#L4D360UI_Cancel";
@@ -1565,6 +1560,7 @@ void CPuzzleMakerMyChambers::ShowDeleteDialog( void )
 	pConfirmation->SetUsageData( data );
 }
 
+#ifndef NO_STEAM
 //-----------------------------------------------------------------------------
 // Purpose:	Published file deletion has completed
 //-----------------------------------------------------------------------------
@@ -1627,6 +1623,8 @@ void CPuzzleMakerMyChambers::UnpublishSelectedPuzzle( void )
 		}
 	}
 }
+
+#endif // !NO_STEAM
 
 //-----------------------------------------------------------------------------
 // Purpose:	Delete the currently selected file
@@ -1764,6 +1762,10 @@ ConVar cm_fix_orphaned_files( "cm_fix_orphaned_files", NULL, FCVAR_NONE );
 //-----------------------------------------------------------------------------
 bool CPuzzleMakerMyChambers::ResolveOrphanedWorkshopFile( PuzzleFilesInfo_t *pPuzzleInfo )
 {
+#ifdef NO_STEAM
+	(void)pPuzzleInfo;
+	return false;
+#else
 	if ( pPuzzleInfo == NULL )
 		return false;
 
@@ -1812,6 +1814,7 @@ bool CPuzzleMakerMyChambers::ResolveOrphanedWorkshopFile( PuzzleFilesInfo_t *pPu
 
 	// No change occurred, the file is in a reasonable state
 	return false;
+#endif // NO_STEAM
 }
 
 // ============================================================================
