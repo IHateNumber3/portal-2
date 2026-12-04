@@ -7,9 +7,8 @@
 $Macro SRCDIR		".."
 $Macro OUTBINDIR	"$SRCDIR\..\game\bin"
 
-$Include "$SRCDIR\vpc_scripts\source_dll_win32_base.vpc"
-
 $Macro NO_STEAM			1
+$Include "$SRCDIR\vpc_scripts\source_dll_win32_base.vpc"
 
 $Configuration
 {
