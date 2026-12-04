@@ -13,6 +13,7 @@
 #include "vgui_controls/panellistpanel.h"
 #include "vpuzzlemakeruilistitem.h"
 #include "puzzlemaker/puzzlemaker.h"
+#include "filesystem.h"
 #include "vcommunitymapdialog.h"
 
 
@@ -152,6 +153,9 @@ namespace BaseModUI {
 		vgui::Label				*m_pLblStatPublished;	
 		vgui::Label				*m_pLblStatPublishedData;
 		vgui::Label				*m_pLblStatRating;
+#ifndef NO_STEAM
+		IconRatingItem			*m_pRatingItem;
+#endif
 		vgui::ImagePanel		*m_pAutoSaveInfoImage;
 		vgui::ImagePanel		*m_pPuzzleListSpinner;
 		vgui::ImagePanel		*m_pThumbnailSpinner;
