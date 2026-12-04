@@ -240,20 +240,25 @@ jobs:
             $projectDirectory = Split-Path -Parent $project
             $builtLibrary = Join-Path $projectDirectory "$configuration\$libraryName.lib"
             if (!(Test-Path -LiteralPath $builtLibrary)) {
-              $builtLibrary = Get-ChildItem -Path $projectDirectory -Filter "$libraryName.lib" -Recurse -File |
-                Where-Object { $_.FullName -notmatch "[\\/]lib[\\/](public|common)[\\/]" } |
+              # Some VPC projects write directly to lib/public or lib/common.
+              # Include those paths when locating the freshly produced archive.
+              $builtLibrary = Get-ChildItem -Path $PWD -Filter "$libraryName.lib" -Recurse -File |
                 Sort-Object LastWriteTime -Descending |
                 Select-Object -First 1 -ExpandProperty FullName
             }
             if ([string]::IsNullOrWhiteSpace($builtLibrary) -or !(Test-Path -LiteralPath $builtLibrary)) {
-              throw "Rebuilt archive was not found for $libraryName ($projectDirectory)"
+              throw "Rebuilt archive was not found for $libraryName (searched $projectDirectory and repository tree)"
             }
 
             $libraryDirectory = if ($libraryName -eq "blobulator") { "lib\common" } else { "lib\public" }
             $destination = Join-Path $PWD "$libraryDirectory\$libraryName.lib"
             New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
-            Copy-Item -LiteralPath $builtLibrary -Destination $destination -Force
-            Write-Host "Published rebuilt archive: $destination"
+            $sourcePath = [IO.Path]::GetFullPath($builtLibrary)
+            $destinationPath = [IO.Path]::GetFullPath($destination)
+            if ($sourcePath -ne $destinationPath) {
+              Copy-Item -LiteralPath $builtLibrary -Destination $destination -Force
+            }
+            Write-Host "Using rebuilt archive: $destinationPath"
           }
 
       - name: Compile Portal 2 projects
