@@ -326,7 +326,7 @@ void CPuzzleMakerMyChambers::SetSelectedChamber( int nIndex )
 //-----------------------------------------------------------------------------
 void CPuzzleMakerMyChambers::SetStatusLabelForListItem( CChamberListItem *pItem, PuzzleFileInfo_t *pPuzzleInfo )
 {
-	PublishedFileId_t unFileID = pPuzzleInfo->m_publishInfo.m_uFileID;
+	uint64 unFileID = pPuzzleInfo->m_publishInfo.m_uFileID;
 	
 	switch( m_sortType )
 	{
@@ -337,6 +337,7 @@ void CPuzzleMakerMyChambers::SetStatusLabelForListItem( CChamberListItem *pItem,
 				wchar_t statusText[256];
 				statusText[0] = 0;
 
+#ifndef NO_STEAM
 				const PublishedFileInfo_t *pInfo = WorkshopManager().GetPublishedFileInfoByID( unFileID );
 				if ( pInfo != NULL )
 				{
@@ -731,7 +732,7 @@ void CPuzzleMakerMyChambers::ViewMapInWorkshop( void )
 	if ( pListItem )
 	{
 		Assert( m_SavedChambers.IsValidIndex(m_nSelectedListItemIndex) );
-		PublishedFileId_t nFileID = m_SavedChambers[m_nSelectedListItemIndex]->m_publishInfo.m_uFileID;
+		uint64 nFileID = m_SavedChambers[m_nSelectedListItemIndex]->m_publishInfo.m_uFileID;
 		Assert( nFileID != 0 );
 		if ( nFileID == 0 )
 			return;
@@ -1567,7 +1568,7 @@ void CPuzzleMakerMyChambers::ShowDeleteDialog( void )
 //-----------------------------------------------------------------------------
 // Purpose:	Published file deletion has completed
 //-----------------------------------------------------------------------------
-void OnPublishedFileDeleted( bool bError, PublishedFileId_t nID )
+void OnPublishedFileDeleted( bool bError, uint64 nID )
 {
 	CPuzzleMakerMyChambers *pSelf = static_cast<CPuzzleMakerMyChambers*>( BASEMODPANEL_SINGLETON.GetWindow( WT_EDITORCHAMBERLIST ) );
 	if ( pSelf )
@@ -1579,7 +1580,7 @@ void OnPublishedFileDeleted( bool bError, PublishedFileId_t nID )
 //-----------------------------------------------------------------------------
 // Purpose:	Published file deletion has completed
 //-----------------------------------------------------------------------------
-void CPuzzleMakerMyChambers::OnPublishedFileDeleted( bool bError, PublishedFileId_t nID )
+void CPuzzleMakerMyChambers::OnPublishedFileDeleted( bool bError, uint64 nID )
 {
     // Done, close the wait screen
     CUIGameData::Get()->CloseWaitScreen( NULL, NULL );
