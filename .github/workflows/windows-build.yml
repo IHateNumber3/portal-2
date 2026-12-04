@@ -268,6 +268,29 @@ jobs:
               throw "Rebuilt archive was not found for $libraryName (searched $projectDirectory and repository tree)"
             }
 
+            # The current bitmap VPC source list does not contain the obsolete
+            # S3 objects, but the produced archive still reports them. Remove
+            # only those two stale members and verify the archive is clean.
+            if ($libraryName -eq "bitmap") {
+              foreach ($obsoleteMember in @("S3_intrf.obj", "S3_quant.obj")) {
+                $archiveMembers = & lib.exe /LIST $builtLibrary 2>&1
+                if ($LASTEXITCODE -ne 0) {
+                  throw "Could not inspect bitmap archive $builtLibrary"
+                }
+                if ($archiveMembers | Where-Object { $_.Trim() -ieq $obsoleteMember }) {
+                  & lib.exe "/REMOVE:$obsoleteMember" $builtLibrary
+                  if ($LASTEXITCODE -ne 0) {
+                    throw "Could not remove obsolete member $obsoleteMember from $builtLibrary"
+                  }
+                }
+              }
+              $archiveMembers = & lib.exe /LIST $builtLibrary 2>&1
+              if ($LASTEXITCODE -ne 0 -or ($archiveMembers | Where-Object { $_.Trim() -in @("S3_intrf.obj", "S3_quant.obj") })) {
+                throw "Bitmap archive still contains obsolete S3 objects after cleanup"
+              }
+              Write-Host "Verified bitmap archive has no obsolete S3 members"
+            }
+
             New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
             $sourcePath = [IO.Path]::GetFullPath($builtLibrary)
             $destinationPath = [IO.Path]::GetFullPath($destination)
