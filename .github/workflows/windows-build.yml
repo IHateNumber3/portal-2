@@ -394,6 +394,40 @@ jobs:
         shell: pwsh
         run: |
           $configuration = "${{ inputs.configuration }}"
+
+          # Re-sanitize the exact archive immediately before the client link.
+          # The earlier rebuild check passed, but the linker still reported the
+          # two obsolete S3 members. This catches any later archive replacement
+          # and records the actual members/hash consumed by the link step.
+          $bitmapArchive = Join-Path $PWD "lib\\public\\bitmap.lib"
+          if (!(Test-Path -LiteralPath $bitmapArchive)) {
+            throw "Canonical bitmap archive is missing before client link: $bitmapArchive"
+          }
+          foreach ($obsoleteMember in @("S3_intrf.obj", "S3_quant.obj")) {
+            $members = & $env:LIB_EXE /LIST $bitmapArchive 2>&1
+            if ($LASTEXITCODE -ne 0) {
+              throw "Could not inspect canonical bitmap archive before link: $bitmapArchive"
+            }
+            if ($members | Where-Object { $_.Trim() -ieq $obsoleteMember }) {
+              Write-Host "Removing obsolete member immediately before link: $obsoleteMember"
+              & $env:LIB_EXE "/REMOVE:$obsoleteMember" $bitmapArchive
+              if ($LASTEXITCODE -ne 0) {
+                throw "Could not remove $obsoleteMember from $bitmapArchive before link"
+              }
+            }
+          }
+          $finalBitmapMembers = @(& $env:LIB_EXE /LIST $bitmapArchive 2>&1)
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not verify canonical bitmap archive before link"
+          }
+          $remainingS3 = @($finalBitmapMembers | Where-Object { $_.Trim() -in @("S3_intrf.obj", "S3_quant.obj") })
+          if ($remainingS3.Count -gt 0) {
+            throw "Obsolete S3 objects remain in linker archive: $($remainingS3 -join ', ')"
+          }
+          Write-Host "Final bitmap archive SHA256: $((Get-FileHash -Algorithm SHA256 -LiteralPath $bitmapArchive).Hash)"
+          Write-Host "Final bitmap archive members:"
+          $finalBitmapMembers | ForEach-Object { Write-Host "  $($_.Trim())" }
+
           $projects = @(
             $env:CLIENT_PROJECT,
             $env:SERVER_PROJECT,
