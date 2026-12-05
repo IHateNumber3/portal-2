@@ -130,6 +130,7 @@ $Project "Client (Portal 2)"
 		$File	"$SRCDIR\game\shared\predicted_viewmodel.h"
 		$File	"$SRCDIR\game\shared\cam_thirdperson.cpp"
 		$File	"$SRCDIR\game\shared\cam_thirdperson.h"
+		$File	"$SRCDIR\common\imageutils.cpp"
 		
 		-$File	"$SRCDIR\game\shared\weapon_parse_default.cpp"
 		$File	"$SRCDIR\game\shared\portal\portal_weapon_parse.cpp"
