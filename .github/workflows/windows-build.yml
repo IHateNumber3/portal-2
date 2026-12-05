@@ -306,10 +306,17 @@ jobs:
                 if ($LASTEXITCODE -ne 0) {
                   throw "Could not inspect bitmap archive $builtLibrary"
                 }
-                if ($archiveMembers | Where-Object { [IO.Path]::GetFileName($_.Trim()) -ieq $obsoleteMember }) {
-                  & $env:LIB_EXE "/REMOVE:$obsoleteMember" $builtLibrary
+                $matchingMember = $archiveMembers |
+                  Where-Object { [IO.Path]::GetFileName($_.Trim()) -ieq $obsoleteMember } |
+                  Select-Object -First 1
+                if ($matchingMember) {
+                  # LIB /REMOVE needs the exact stored archive member path, not
+                  # just its basename (the member may live in an S3TC subfolder).
+                  $exactMemberName = $matchingMember.Trim()
+                  Write-Host "Removing obsolete archive member: $exactMemberName"
+                  & $env:LIB_EXE "/REMOVE:$exactMemberName" $builtLibrary
                   if ($LASTEXITCODE -ne 0) {
-                    throw "Could not remove obsolete member $obsoleteMember from $builtLibrary"
+                    throw "Could not remove obsolete member $exactMemberName from $builtLibrary"
                   }
                 }
               }
@@ -408,11 +415,15 @@ jobs:
             if ($LASTEXITCODE -ne 0) {
               throw "Could not inspect canonical bitmap archive before link: $bitmapArchive"
             }
-            if ($members | Where-Object { [IO.Path]::GetFileName($_.Trim()) -ieq $obsoleteMember }) {
-              Write-Host "Removing obsolete member immediately before link: $obsoleteMember"
-              & $env:LIB_EXE "/REMOVE:$obsoleteMember" $bitmapArchive
+            $matchingMember = $members |
+              Where-Object { [IO.Path]::GetFileName($_.Trim()) -ieq $obsoleteMember } |
+              Select-Object -First 1
+            if ($matchingMember) {
+              $exactMemberName = $matchingMember.Trim()
+              Write-Host "Removing obsolete archive member immediately before link: $exactMemberName"
+              & $env:LIB_EXE "/REMOVE:$exactMemberName" $bitmapArchive
               if ($LASTEXITCODE -ne 0) {
-                throw "Could not remove $obsoleteMember from $bitmapArchive before link"
+                throw "Could not remove $exactMemberName from $bitmapArchive before link"
               }
             }
           }
