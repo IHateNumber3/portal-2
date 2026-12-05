@@ -344,6 +344,52 @@ jobs:
             Write-Host "Using rebuilt archive: $destinationPath"
           }
 
+      - name: Enable explicit linker library diagnostics
+        shell: pwsh
+        run: |
+          # MSBuild's ShowProgress property did not emit the library search trace
+          # in the previous run. Inject the linker's own /VERBOSE:LIB switch into
+          # the generated client project so the log records the exact archive
+          # used for S3_intrf.obj/S3_quant.obj and Puzzle Maker symbols.
+          $project = $env:CLIENT_PROJECT
+          if ([string]::IsNullOrWhiteSpace($project) -or !(Test-Path -LiteralPath $project)) {
+            throw "Generated client project is missing: $project"
+          }
+
+          $xml = New-Object System.Xml.XmlDocument
+          $xml.PreserveWhitespace = $true
+          $xml.Load($project)
+          $ns = New-Object System.Xml.XmlNamespaceManager($xml.NameTable)
+          $ns.AddNamespace("msb", "http://schemas.microsoft.com/developer/msbuild/2003")
+
+          $groups = $xml.SelectNodes("/msb:Project/msb:ItemDefinitionGroup", $ns)
+          if ($groups.Count -eq 0) {
+            throw "No ItemDefinitionGroup nodes found in generated client project: $project"
+          }
+
+          $patched = 0
+          foreach ($group in $groups) {
+            $link = $group.SelectSingleNode("msb:Link", $ns)
+            if (!$link) {
+              $link = $xml.CreateElement("Link", "http://schemas.microsoft.com/developer/msbuild/2003")
+              [void]$group.AppendChild($link)
+            }
+
+            $options = $link.SelectSingleNode("msb:AdditionalOptions", $ns)
+            if (!$options) {
+              $options = $xml.CreateElement("AdditionalOptions", "http://schemas.microsoft.com/developer/msbuild/2003")
+              [void]$link.AppendChild($options)
+            }
+            if ($options.InnerText -notmatch "(^|\\s)/VERBOSE:LIB(\\s|$)") {
+              $options.InnerText = ($options.InnerText.TrimEnd() + " /VERBOSE:LIB %(AdditionalOptions)").Trim()
+            }
+            $patched++
+          }
+
+          $xml.Save($project)
+          Write-Host "Injected /VERBOSE:LIB into $patched Link configuration(s) in $project"
+          Select-String -Path $project -Pattern "VERBOSE:LIB" | ForEach-Object { Write-Host $_.Line }
+
       - name: Compile Portal 2 projects
         shell: pwsh
         run: |
