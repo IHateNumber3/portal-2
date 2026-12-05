@@ -273,6 +273,11 @@ BEGIN_ENT_SCRIPTDESC( C_BaseAnimating, C_BaseEntity, "Animating models client-si
 	DEFINE_SCRIPTFUNC( IsSequenceFinished, "Ask whether the main sequence is done playing" )
 END_SCRIPTDESC();
 
+template <> ScriptClassDesc_t *GetScriptDesc<C_BaseAnimating>( C_BaseAnimating * )
+{
+	return &g_C_BaseAnimating_ScriptDesc;
+}
+
 C_ClientRagdoll::C_ClientRagdoll( bool bRestoring , bool fullInit)
 {
 	m_iCurrentFriction = 0;
