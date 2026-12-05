@@ -46,13 +46,13 @@ public:
 	MESSAGE_FUNC( MsgPreRestartLevel, "MsgPreRestartLevel" );
 	MESSAGE_FUNC( MsgRestartLevel, "MsgRestartLevel" );
 
-#if defined( PORTAL2_PUZZLEMAKER )
+#if defined( PORTAL2_PUZZLEMAKER ) && !defined( NO_STEAM )
 	MESSAGE_FUNC( MsgPreSkipToNextLevel, "MsgPreSkipToNextLevel" );
 	MESSAGE_FUNC_PARAMS( MsgRequestMapRating, "MsgRequestMapRating", pParams );
 	MESSAGE_FUNC_CHARPTR( MapDownloadAborted, "MapDownloadAborted", msg );
 	MESSAGE_FUNC_CHARPTR( MapDownloadFailed, "MapDownloadFailed", msg );
 	MESSAGE_FUNC_CHARPTR( MapDownloadComplete, "MapDownloadComplete", msg );	
-#endif // PORTAL2_PUZZLEMAKER
+#endif // PORTAL2_PUZZLEMAKER && !NO_STEAM
 
 	MESSAGE_FUNC_PARAMS( MsgWaitingForOpen, "MsgWaitingForOpen", pParams );
 	MESSAGE_FUNC_PARAMS( MsgWaitingForExit, "MsgWaitingForExit", pParams );
