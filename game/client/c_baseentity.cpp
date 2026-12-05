@@ -534,6 +534,11 @@ BEGIN_ENT_SCRIPTDESC_ROOT( C_BaseEntity, "Root class of all client-side entities
 	DEFINE_SCRIPTFUNC( GetTeamNumber, "Gets this entity's team" )
 END_SCRIPTDESC();
 
+template <> ScriptClassDesc_t *GetScriptDesc<C_BaseEntity>( C_BaseEntity * )
+{
+	return &g_C_BaseEntity_ScriptDesc;
+}
+
 
 #if !defined( NO_ENTITY_PREDICTION ) && defined( USE_PREDICTABLEID )
 BEGIN_RECV_TABLE_NOBASE( C_BaseEntity, DT_PredictableId )
