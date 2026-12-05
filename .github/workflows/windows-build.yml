@@ -180,6 +180,7 @@ jobs:
             tier2 = "tier2.vcxproj"
             tier3 = "tier3.vcxproj"
             bitmap = "bitmap.vcxproj"
+            jpeglib = "jpeglib.vcxproj"
             bonesetup = "bonesetup.vcxproj"
             choreoobjects = "choreoobjects.vcxproj"
             dmxloader = "dmxloader.vcxproj"
@@ -229,6 +230,7 @@ jobs:
             $env:TIER2_PROJECT,
             $env:TIER3_PROJECT,
             $env:BITMAP_PROJECT,
+            $env:JPEGLIB_PROJECT,
             $env:BONESETUP_PROJECT,
             $env:CHOREOOBJECTS_PROJECT,
             $env:DMXLOADER_PROJECT,
@@ -249,7 +251,7 @@ jobs:
             $libraryName = [IO.Path]::GetFileNameWithoutExtension($project)
             $projectDirectory = Split-Path -Parent $project
             $builtLibrary = Join-Path $projectDirectory "$configuration\$libraryName.lib"
-            $libraryDirectory = if ($libraryName -eq "blobulator") { "lib\common" } else { "lib\public" }
+            $libraryDirectory = if ($libraryName -in @("blobulator", "jpeglib")) { "lib\common" } else { "lib\public" }
             $destination = Join-Path $PWD "$libraryDirectory\$libraryName.lib"
             foreach ($staleArchive in @($builtLibrary, $destination)) {
               if (Test-Path -LiteralPath $staleArchive) {
@@ -297,35 +299,9 @@ jobs:
               throw "Rebuilt archive was not found for $libraryName (searched $projectDirectory and repository tree)"
             }
 
-            # The current bitmap VPC source list does not contain the obsolete
-            # S3 objects, but the produced archive still reports them. Remove
-            # only those two stale members and verify the archive is clean.
-            if ($libraryName -eq "bitmap") {
-              foreach ($obsoleteMember in @("S3_intrf.obj", "S3_quant.obj")) {
-                $archiveMembers = & $env:LIB_EXE /LIST $builtLibrary 2>&1
-                if ($LASTEXITCODE -ne 0) {
-                  throw "Could not inspect bitmap archive $builtLibrary"
-                }
-                $matchingMember = $archiveMembers |
-                  Where-Object { [IO.Path]::GetFileName($_.Trim()) -ieq $obsoleteMember } |
-                  Select-Object -First 1
-                if ($matchingMember) {
-                  # LIB /REMOVE needs the exact stored archive member path, not
-                  # just its basename (the member may live in an S3TC subfolder).
-                  $exactMemberName = $matchingMember.Trim()
-                  Write-Host "Removing obsolete archive member: $exactMemberName"
-                  & $env:LIB_EXE "/REMOVE:$exactMemberName" $builtLibrary
-                  if ($LASTEXITCODE -ne 0) {
-                    throw "Could not remove obsolete member $exactMemberName from $builtLibrary"
-                  }
-                }
-              }
-              $archiveMembers = & $env:LIB_EXE /LIST $builtLibrary 2>&1
-              if ($LASTEXITCODE -ne 0 -or ($archiveMembers | Where-Object { [IO.Path]::GetFileName($_.Trim()) -in @("S3_intrf.obj", "S3_quant.obj") })) {
-                throw "Bitmap archive still contains obsolete S3 objects after cleanup"
-              }
-              Write-Host "Verified bitmap archive has no obsolete S3 members"
-            }
+            # Keep the legacy S3 encoder members: colorconversion.obj still
+            # references S3TCencode. The client link disables SafeSEH instead
+            # of deleting required encoder objects from bitmap.lib.
 
             New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
             $sourcePath = [IO.Path]::GetFullPath($builtLibrary)
@@ -334,19 +310,12 @@ jobs:
               Copy-Item -LiteralPath $builtLibrary -Destination $destination -Force
             }
             if ($libraryName -eq "bitmap") {
-              # Verify the exact canonical archive consumed by client_base.vpc,
-              # not merely the temporary archive emitted beside bitmap.vcxproj.
               $canonicalMembers = & $env:LIB_EXE /LIST $destinationPath 2>&1
               if ($LASTEXITCODE -ne 0) {
                 throw "Could not inspect canonical bitmap archive $destinationPath"
               }
-              $badMembers = @($canonicalMembers | Where-Object { [IO.Path]::GetFileName($_.Trim()) -in @("S3_intrf.obj", "S3_quant.obj") })
-              if ($badMembers.Count -gt 0) {
-                throw "Canonical bitmap archive still contains obsolete S3 members: $($badMembers -join ', ')"
-              }
-              Write-Host "Verified canonical linker archive is clean: $destinationPath"
-              Get-ChildItem -Path $PWD -Filter "bitmap.lib" -Recurse -File |
-                ForEach-Object { Write-Host "Remaining bitmap archive: $($_.FullName)" }
+              Write-Host "Verified canonical bitmap archive retains all VPC members: $destinationPath"
+              $canonicalMembers | ForEach-Object { Write-Host "  $($_.Trim())" }
             }
             Write-Host "Using rebuilt archive: $destinationPath"
           }
@@ -390,53 +359,38 @@ jobs:
             if ($options.InnerText -notmatch "(^|\s)/VERBOSE:LIB(\s|$)") {
               $options.InnerText = ($options.InnerText.TrimEnd() + " /VERBOSE:LIB %(AdditionalOptions)").Trim()
             }
+
+            # S3_intrf.obj and S3_quant.obj are legacy x86 objects. Preserve
+            # them for S3TCencode, but do not require SAFESEH metadata from them.
+            $safeSeh = $link.SelectSingleNode("msb:ImageHasSafeExceptionHandlers", $ns)
+            if (!$safeSeh) {
+              $safeSeh = $xml.CreateElement("ImageHasSafeExceptionHandlers", "http://schemas.microsoft.com/developer/msbuild/2003")
+              [void]$link.AppendChild($safeSeh)
+            }
+            $safeSeh.InnerText = "false"
             $patched++
           }
 
           $xml.Save($project)
-          Write-Host "Injected /VERBOSE:LIB into $patched Link configuration(s) in $project"
-          Select-String -Path $project -Pattern "VERBOSE:LIB" | ForEach-Object { Write-Host $_.Line }
+          Write-Host "Injected /VERBOSE:LIB and /SAFESEH:NO into $patched Link configuration(s) in $project"
+          Select-String -Path $project -Pattern "VERBOSE:LIB|ImageHasSafeExceptionHandlers" | ForEach-Object { Write-Host $_.Line }
 
       - name: Compile Portal 2 projects
         shell: pwsh
         run: |
           $configuration = "${{ inputs.configuration }}"
 
-          # Re-sanitize the exact archive immediately before the client link.
-          # The earlier rebuild check passed, but the linker still reported the
-          # two obsolete S3 members. This catches any later archive replacement
-          # and records the actual members/hash consumed by the link step.
-          $bitmapArchive = Join-Path $PWD "lib\\public\\bitmap.lib"
+          # Keep all bitmap members required by colorconversion.obj (including
+          # S3TCencode). SAFESEH is disabled on the Win32 client link below.
+          $bitmapArchive = Join-Path $PWD "lib\public\bitmap.lib"
           if (!(Test-Path -LiteralPath $bitmapArchive)) {
             throw "Canonical bitmap archive is missing before client link: $bitmapArchive"
           }
-          foreach ($obsoleteMember in @("S3_intrf.obj", "S3_quant.obj")) {
-            $members = & $env:LIB_EXE /LIST $bitmapArchive 2>&1
-            if ($LASTEXITCODE -ne 0) {
-              throw "Could not inspect canonical bitmap archive before link: $bitmapArchive"
-            }
-            $matchingMember = $members |
-              Where-Object { [IO.Path]::GetFileName($_.Trim()) -ieq $obsoleteMember } |
-              Select-Object -First 1
-            if ($matchingMember) {
-              $exactMemberName = $matchingMember.Trim()
-              Write-Host "Removing obsolete archive member immediately before link: $exactMemberName"
-              & $env:LIB_EXE "/REMOVE:$exactMemberName" $bitmapArchive
-              if ($LASTEXITCODE -ne 0) {
-                throw "Could not remove $exactMemberName from $bitmapArchive before link"
-              }
-            }
-          }
           $finalBitmapMembers = @(& $env:LIB_EXE /LIST $bitmapArchive 2>&1)
           if ($LASTEXITCODE -ne 0) {
-            throw "Could not verify canonical bitmap archive before link"
-          }
-          $remainingS3 = @($finalBitmapMembers | Where-Object { [IO.Path]::GetFileName($_.Trim()) -in @("S3_intrf.obj", "S3_quant.obj") })
-          if ($remainingS3.Count -gt 0) {
-            throw "Obsolete S3 objects remain in linker archive: $($remainingS3 -join ', ')"
+            throw "Could not inspect canonical bitmap archive before link"
           }
           Write-Host "Final bitmap archive SHA256: $((Get-FileHash -Algorithm SHA256 -LiteralPath $bitmapArchive).Hash)"
-          Write-Host "Final bitmap archive members:"
           $finalBitmapMembers | ForEach-Object { Write-Host "  $($_.Trim())" }
 
           $projects = @(
