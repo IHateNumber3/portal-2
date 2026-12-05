@@ -380,7 +380,7 @@ jobs:
               $options = $xml.CreateElement("AdditionalOptions", "http://schemas.microsoft.com/developer/msbuild/2003")
               [void]$link.AppendChild($options)
             }
-            if ($options.InnerText -notmatch "(^|\\s)/VERBOSE:LIB(\\s|$)") {
+            if ($options.InnerText -notmatch "(^|\s)/VERBOSE:LIB(\s|$)") {
               $options.InnerText = ($options.InnerText.TrimEnd() + " /VERBOSE:LIB %(AdditionalOptions)").Trim()
             }
             $patched++
