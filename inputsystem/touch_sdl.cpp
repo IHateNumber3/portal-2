@@ -80,6 +80,10 @@ void CInputSystem::InitializeTouch( void )
 	memset( m_touchAccumX, 0, sizeof(m_touchAccumX) );
 	memset( m_touchAccumY, 0, sizeof(m_touchAccumY) );
 
+	// The Portal 2 Puzzle Maker is a VGUI mouse-driven editor. Make sure
+	// iOS/SDL finger taps are also exposed to VGUI as mouse input.
+	SDL_SetHint( SDL_HINT_TOUCH_MOUSE_EVENTS, "1" );
+
 	m_bJoystickInitialized = true;
 	SDL_AddEventWatch(TouchSDLWatcher, this);
 }
