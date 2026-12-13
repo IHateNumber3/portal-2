@@ -14,6 +14,10 @@
 #include "viewrender.h"
 #include "inputsystem/inputenums.h"
 
+#if defined( PORTAL2_PUZZLEMAKER )
+#include "puzzlemaker/puzzlemaker.h"
+#endif
+
 #define STB_RECT_PACK_IMPLEMENTATION
 #include "stb_rect_pack.h"
 
@@ -59,6 +63,17 @@ extern IVEngineClient *engine;
 CTouchControls gTouch;
 static VTouchPanel g_TouchPanel;
 VTouchPanel *touch_panel = &g_TouchPanel;
+
+// Puzzle Maker is a full-screen VGUI editor. Keep gameplay touch controls
+// from drawing over it or consuming its finger events.
+static bool IsPuzzleMakerTouchMode()
+{
+#if defined( PORTAL2_PUZZLEMAKER )
+	return g_pPuzzleMaker && g_pPuzzleMaker->IsVisible();
+#else
+	return false;
+#endif
+}
 
 CTouchPanel::CTouchPanel( vgui::VPANEL parent ) : BaseClass( NULL, "TouchPanel" )
 {
@@ -630,6 +645,27 @@ void CTouchControls::Frame()
 	if (!initialized)
 		return;
 
+	if ( IsPuzzleMakerTouchMode() )
+	{
+		// Release any gameplay touch state when entering the map editor.
+		for ( int i = btns.Head(); i != btns.InvalidIndex(); i = btns.Next( i ) )
+		{
+			CTouchButton *btn = btns[i];
+			if ( btn->finger != -1 && btn->command[0] == '+' )
+			{
+				char releaseCommand[256];
+				Q_snprintf( releaseCommand, sizeof( releaseCommand ), "%s", btn->command );
+				releaseCommand[0] = '-';
+				engine->ClientCmd_Unrestricted( releaseCommand );
+			}
+			btn->finger = -1;
+		}
+		move_finger = look_finger = resize_finger = wheel_finger = -1;
+		selection = NULL;
+		forward = side = yaw = pitch = 0.0f;
+		return;
+	}
+
 	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
 
 	if( pPlayer && (pPlayer->GetFlags() & FL_FROZEN || g_pIntroData != NULL) )
@@ -933,7 +969,7 @@ CTouchButton *CTouchControls::FindButton( const char *name )
 
 void CTouchControls::ProcessEvent(touch_event_t *ev)
 {
-	if( !touch_enable.GetBool() )
+	if( !touch_enable.GetBool() || IsPuzzleMakerTouchMode() )
 		return;
 
 	if( state == state_edit )
